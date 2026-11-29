@@ -1,9 +1,11 @@
 // Rendu image par image de index.html (Playwright/Chromium) — déterministe, piloté par renderFrame(t).
 // Usage : node render.js stills <outDir> t1 t2 ...      (aperçus PNG)
+//   Version verticale : PAGE=index_vertical.html VW=1080 VH=1920 node render.js ...
 //         node render.js frames <outDir> [fps=30] [dur=45] [workers=4]
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
+const PAGE = process.env.PAGE || 'index.html', VW = +(process.env.VW || 1920), VH = +(process.env.VH || 1080);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.css': 'text/css' };
 function serve() {
   return new Promise(res => {
@@ -15,10 +17,10 @@ function serve() {
   });
 }
 async function openPage(browser, port) {
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 });
   page.on('console', m => { if (m.type() === 'error') console.error('PAGE:', m.text()); });
   page.on('pageerror', e => console.error('PAGEERR:', e.message));
-  await page.goto(`http://127.0.0.1:${port}/src/index.html`);
+  await page.goto(`http://127.0.0.1:${port}/src/${PAGE}`);
   await page.waitForFunction(() => window.READY === true, null, { timeout: 60000 });
   return page;
 }

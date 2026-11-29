@@ -3,8 +3,16 @@
 Vidéo institutionnelle de 45 s célébrant la distinction de **M. Magueye Boye, maire de Khombole**,
 réalisée à partir de l'affiche originale (portraits, trophée et fond « Hôtel de ville » conservés tels quels).
 
-**Rendu final :** `output/Khombole_Meilleur_Maire_2026.mp4`.
-Format : 1920×1080, 30 i/s, H.264 High, AAC 48 kHz stéréo, −14,5 LUFS.
+**Rendus finaux :**
+
+| Fichier | Format | Usage |
+|---|---|---|
+| `output/Khombole_Meilleur_Maire_2026.mp4` | 1920×1080 (16:9) | YouTube, Facebook, écrans, TV |
+| `output/Khombole_Meilleur_Maire_2026_vertical.mp4` | 1080×1920 (9:16) | Reels, TikTok, Stories, Shorts, statut WhatsApp |
+
+Les deux : 45 s, 30 i/s, H.264 High, AAC 48 kHz stéréo, −14,5 LUFS, même bande son et même minutage.
+La version verticale est recomposée scène par scène (pas un recadrage) et garde les textes hors des zones
+masquées par l'interface des réseaux (haut ≈ 250 px, bas ≈ 300 px).
 
 ## Découpage
 
@@ -24,6 +32,7 @@ Les bornes des scènes 3 à 6 ont été décalées de moins de 1,5 s par rapport
 | Fichier | Rôle |
 |---|---|
 | `src/index.html` | Animation complète (HTML/CSS/Canvas), pilotée par `renderFrame(t)` : rendu déterministe image par image |
+| `src/index_vertical.html` | Même animation recomposée en 1080×1920 (`PAGE=index_vertical.html VW=1080 VH=1920 node render.js frames <dir>`) |
 | `src/render.js` | Capture Playwright/Chromium (`node render.js frames <dir>`, ou `stills <dir> t1 t2…` pour des aperçus) |
 | `src/audio_mix.py` | Montage musical, placement de la voix off, ducking, SFX synthétisés (whoosh, golden shimmer, impact), export |
 | `src/key.py`, `src/trophy2.py`, `src/bgplate.py`, `src/finalize_assets.py` | Extraction des calques depuis l'affiche : détourage des portraits par incrustation (fond vert), trophée agrandi ×4 (LapSRN), fond inpainté |
