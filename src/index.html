@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Khombole — Meilleur Maire 2026</title>
+<style>
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:block;src:url('../assets/fonts/Montserrat-normal.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:block;src:url('../assets/fonts/Montserrat-italic.woff2') format('woff2');}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:block;src:url('../assets/fonts/PlayfairDisplay-normal.woff2') format('woff2');}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:block;src:url('../assets/fonts/PlayfairDisplay-italic.woff2') format('woff2');}
+:root{
+  --g0:#061f17; --g1:#0b2e22; --g2:#0f3d2e; --g3:#165440;
+  --gold:#d9b54a; --gold-l:#f6e3a1; --gold-d:#a67c1f; --cream:#f5efe3;
+  --sn-g:#00853f; --sn-y:#fdef42; --sn-r:#e31b23;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#000}
+#world{position:absolute;inset:0;overflow:hidden;background:var(--g1)}
+.abs{position:absolute}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.scene{position:absolute;left:0;top:0;width:1920px;height:1080px;visibility:hidden}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:50% 50%}
+#bg{background:radial-gradient(ellipse 75% 85% at 62% 42%, #17533f 0%, #0f3d2e 42%, #0a2c21 75%, #061d16 100%)}
+.mont{font-family:'Montserrat',sans-serif}
+.play{font-family:'Playfair Display',serif}
+.gold-t,.gold-t .ch{background:linear-gradient(180deg,#fbeebc 0%,#ecd07a 30%,#d4a93c 58%,#b58a2a 78%,#e8c96c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ch{display:inline-block;white-space:pre}
+.line{display:block;overflow:hidden;padding:.2em .08em .14em;margin:-.2em -.08em -.14em}
+.sweep{position:absolute;left:0;top:0;pointer-events:none}
+.sweep .ch{color:transparent;-webkit-background-clip:text;background-clip:text;background-repeat:no-repeat;
+  background-image:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,0) 44%,rgba(255,250,228,.95) 50%,rgba(255,255,255,0) 56%,rgba(255,255,255,0) 100%)}
+.rays{position:absolute;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,222,140,.20) 0deg 2.2deg,rgba(255,222,140,0) 2.2deg 7deg,rgba(255,222,140,.10) 7deg 8.5deg,rgba(255,222,140,0) 8.5deg 15deg);
+  -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 0%,rgba(0,0,0,.55) 28%,rgba(0,0,0,0) 66%);mask-image:radial-gradient(circle,rgba(0,0,0,1) 0%,rgba(0,0,0,.55) 28%,rgba(0,0,0,0) 66%)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55) 0%,rgba(230,180,70,.22) 30%,rgba(200,150,50,0) 68%)}
+.rule{position:absolute;height:2px;background:linear-gradient(90deg,#f3dc8e,#c9a23e 70%,rgba(201,162,62,0))}
+.rule-c{position:absolute;height:2px;background:linear-gradient(90deg,rgba(201,162,62,0),#f3dc8e 50%,rgba(201,162,62,0))}
+canvas{position:absolute;left:0;top:0}
+#grain{background:url('../assets/img/grain.png');mix-blend-mode:overlay;opacity:.10}
+#vignette{background:radial-gradient(ellipse 80% 75% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+#black{background:#000}
+/* frame & tricolour */
+#frame div{position:absolute;background:rgba(217,181,74,.55)}
+#tri{position:absolute;left:0;top:0;width:1920px;height:9px}
+#tri div{position:absolute;top:0;height:9px;width:640px;transform-origin:0 50%}
+/* ribbons */
+.rib{position:absolute;top:-120px;height:1320px;transform-origin:50% 50%}
+/* scene 1 */
+#t1a{left:0;width:1920px;top:560px;text-align:center;font:600 56px 'Montserrat';color:#fff;letter-spacing:.3em}
+#t1b{left:0;width:1920px;top:678px;text-align:center;font:400 30px 'Montserrat';color:rgba(255,255,255,.86);letter-spacing:.1em}
+#t1c{left:0;width:1920px;top:742px;text-align:center;font:italic 600 46px 'Playfair Display';letter-spacing:.16em}
+/* scene 2 */
+#s2label{left:206px;top:402px;font:600 24px 'Montserrat';color:var(--gold);letter-spacing:.42em;white-space:nowrap}
+#s2t1{left:140px;top:448px;font:700 92px/1.12 'Playfair Display';color:#fff;white-space:nowrap}
+#s2t2{left:140px;top:555px;font:700 92px/1.12 'Playfair Display';white-space:nowrap}
+/* scene 3 */
+#s3big{left:640px;top:120px;font:900 560px/1 'Playfair Display';color:transparent;-webkit-text-stroke:2px rgba(217,181,74,.30);white-space:nowrap}
+#s3shade{background:linear-gradient(90deg,rgba(6,29,22,.94) 0%,rgba(6,29,22,.80) 26%,rgba(6,29,22,.35) 42%,rgba(6,29,22,0) 56%)}
+.namel{font:700 86px/1.1 'Playfair Display';white-space:nowrap}
+#s3role{left:124px;top:500px;font:600 26px 'Montserrat';color:#fff;letter-spacing:.36em;white-space:nowrap}
+.val{position:absolute;left:124px;height:44px;display:flex;align-items:center;white-space:nowrap}
+.val .dia{width:12px;height:12px;background:linear-gradient(135deg,#fbe9a8,#c99a33);transform:rotate(45deg);margin-right:24px;flex:none}
+.val .tx{font:600 27px 'Montserrat';color:#fff;letter-spacing:.17em}
+.val .ul{position:absolute;left:36px;bottom:-4px;height:2px;background:linear-gradient(90deg,#f3dc8e,rgba(201,162,62,0))}
+/* scene 4 */
+#medal{position:absolute;left:0;top:0;width:620px;height:620px}
+#medal .ph{position:absolute;left:50px;top:50px;width:520px;height:520px;border-radius:50%;overflow:hidden;background:#0b2e22}
+#medal .ph img{position:absolute;left:0;top:0;width:520px;height:520px}
+#medal svg{position:absolute;left:0;top:0}
+#s4label{left:0;width:1920px;top:812px;text-align:center;font:600 26px 'Montserrat';color:var(--gold);letter-spacing:.5em}
+#s4kick{left:930px;top:318px;font:600 24px 'Montserrat';color:var(--gold);letter-spacing:.45em;white-space:nowrap}
+.s4l{left:930px;font:700 60px/1.12 'Playfair Display';color:#fff;white-space:nowrap}
+#s4q{left:930px;top:655px;font:italic 500 40px 'Playfair Display';color:#f1e3b5;white-space:nowrap}
+/* scene 5 */
+#s5band{left:0;top:870px;width:1920px;height:230px;background:linear-gradient(180deg,#f7f2e8,#efe6d4)}
+#s5band .bl{position:absolute;left:0;top:0;width:1920px;height:7px;background:linear-gradient(90deg,#b98d2c,#f0d985 30%,#d4ab45 60%,#f3df98 80%,#b98d2c)}
+#s5q{left:0;width:1920px;top:907px;text-align:center;font:italic 600 42px/1.38 'Playfair Display';color:#0f3d2e}
+#s5q .w{display:inline-block}
+/* scene 6 */
+.c6{left:0;width:1920px;text-align:center;white-space:nowrap}
+#s6t1{top:372px;font:800 128px/1.15 'Playfair Display'}
+#s6t2{top:540px;font:700 70px/1.15 'Playfair Display'}
+#s6t3{top:694px;font:600 40px 'Montserrat';color:#fff;letter-spacing:.3em}
+#s6t4{top:768px;font:italic 600 58px/1.2 'Playfair Display';letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div id="world">
+  <div id="bg" class="full"></div>
+  <div id="plateWrap" class="full" style="overflow:hidden">
+    <img id="plate" class="abs" src="../assets/img/hotel_de_ville.jpg" style="width:1560px;left:470px;top:60px;transform-origin:70% 30%;
+      -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.85) 30%,#000 55%),linear-gradient(180deg,#000 70%,rgba(0,0,0,0));-webkit-mask-composite:source-in;mask-composite:intersect">
+  </div>
+  <div id="frame" class="full">
+    <div id="fT" style="left:44px;top:44px;width:1832px;height:1px;transform-origin:0 0"></div>
+    <div id="fB" style="left:44px;top:1035px;width:1832px;height:1px;transform-origin:100% 0"></div>
+    <div id="fL" style="left:44px;top:44px;width:1px;height:992px;transform-origin:0 100%"></div>
+    <div id="fR" style="left:1875px;top:44px;width:1px;height:992px;transform-origin:0 0"></div>
+  </div>
+  <canvas id="cBack" width="1920" height="1080"></canvas>
+
+  <!-- SCENE 1 -->
+  <div id="s1" class="scene"><div id="s1cam" class="cam">
+    <div id="s1rays" class="rays" style="left:60px;top:-500px;width:1800px;height:1800px"></div>
+    <div id="s1glow" class="glow" style="left:610px;top:50px;width:700px;height:700px"></div>
+    <svg id="emb1" class="abs" width="260" height="260" viewBox="-130 -130 260 260" style="left:830px;top:270px;overflow:visible"></svg>
+    <div id="flare1" class="abs" style="left:260px;top:398px;width:1400px;height:4px;background:linear-gradient(90deg,rgba(255,230,160,0),rgba(255,240,200,.95) 50%,rgba(255,230,160,0))"></div>
+    <div id="flare1b" class="abs" style="left:460px;top:370px;width:1000px;height:60px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,215,120,.45),rgba(255,215,120,0) 70%)"></div>
+    <div id="t1a" class="abs">COMMUNE DE KHOMBOLE</div>
+    <div id="t1line" class="rule-c" style="left:830px;top:650px;width:260px"></div>
+    <div id="t1b" class="abs">Département de Thiès – Sénégal</div>
+    <div id="t1c" class="abs gold-t"><span class="split" data-text="FIERTÉ DU SÉNÉGAL"></span></div>
+  </div></div>
+
+  <!-- SCENE 2 -->
+  <div id="s2" class="scene"><div id="s2cam" class="cam">
+    <div id="s2glow" class="glow" style="left:360px;top:120px;width:1200px;height:900px;opacity:0"></div>
+    <div id="s2block" class="abs" style="left:0;top:0;width:1920px;height:1080px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.35))">
+      <div id="s2lab0" class="rule" style="left:140px;top:416px;width:46px"></div>
+      <div id="s2label" class="abs">DISTINCTION – ÉDITION 2026</div>
+      <div id="s2t1" class="abs"><span class="line split" data-text="MEILLEUR MAIRE DU SÉNÉGAL"></span></div>
+      <div id="s2t2" class="abs gold-t"><span class="line split" data-text="DE L’ANNÉE 2026"></span></div>
+      <div id="s2rule" class="rule" style="left:142px;top:700px;width:190px"></div>
+    </div>
+  </div></div>
+
+  <!-- SCENE 3 -->
+  <div id="s3" class="scene"><div id="s3cam" class="cam">
+    <div id="s3big" class="abs">2026</div>
+    <div id="s3light" class="glow" style="left:600px;top:-150px;width:1500px;height:1300px"></div>
+    <div id="s3p" class="abs" style="left:688px;top:302px;width:1232px;height:778px;transform-origin:100% 100%">
+      <img id="s3glowimg" class="abs" src="../assets/img/people_glow.png" data-x="" style="left:-101px;top:-101px;width:1434px;height:980px">
+      <img class="abs" src="../assets/img/people.png" style="left:0;top:0;width:1232px;height:778px">
+    </div>
+    <div id="s3shade" class="full"></div>
+    <div id="s3col" class="full">
+      <svg id="s3orn" class="abs" width="200" height="30" style="left:124px;top:238px;overflow:visible"></svg>
+      <div id="s3n1" class="abs namel gold-t" style="left:124px;top:276px"><span class="line split" data-text="M. MAGUEYE"></span></div>
+      <div id="s3n2" class="abs namel gold-t" style="left:124px;top:372px"><span class="line split" data-text="BOYE"></span></div>
+      <div id="s3role" class="abs">MAIRE DE KHOMBOLE</div>
+      <div id="s3rule" class="rule" style="left:126px;top:560px;width:150px"></div>
+      <div class="val" id="v1" style="top:604px"><div class="dia"></div><div class="tx">ENGAGEMENT</div><div class="ul"></div></div>
+      <div class="val" id="v2" style="top:664px"><div class="dia"></div><div class="tx">LEADERSHIP</div><div class="ul"></div></div>
+      <div class="val" id="v3" style="top:724px"><div class="dia"></div><div class="tx">EXCELLENCE</div><div class="ul"></div></div>
+      <div class="val" id="v4" style="top:784px"><div class="dia"></div><div class="tx">SERVICE AUX POPULATIONS</div><div class="ul"></div></div>
+    </div>
+  </div></div>
+
+  <!-- SCENE 4 -->
+  <div id="s4" class="scene"><div id="s4cam" class="cam">
+    <div id="s4rays" class="rays" style="width:2100px;height:2100px"></div>
+    <div id="s4halo" class="glow" style="width:1100px;height:1100px"></div>
+    <div id="medal">
+      <div class="ph"><img id="trophy" src="../assets/img/trophy.png"><div id="glare" style="position:absolute;inset:0;mix-blend-mode:screen;background-image:linear-gradient(115deg,rgba(255,250,230,0) 38%,rgba(255,248,220,.55) 50%,rgba(255,250,230,0) 62%);background-size:300% 100%;background-repeat:no-repeat"></div></div>
+      <svg width="620" height="620" viewBox="0 0 620 620">
+        <defs>
+          <linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+            <stop offset="0" stop-color="#8a6417"/><stop offset=".25" stop-color="#f7e39d"/><stop offset=".45" stop-color="#c99a33"/>
+            <stop offset=".62" stop-color="#fff3c4"/><stop offset=".8" stop-color="#b88a28"/><stop offset="1" stop-color="#e9cd78"/>
+          </linearGradient>
+        </defs>
+        <circle id="ringA" cx="310" cy="310" r="265" fill="none" stroke="url(#ringG)" stroke-width="11"/>
+        <circle id="ringB" cx="310" cy="310" r="292" fill="none" stroke="#d9b54a" stroke-opacity=".7" stroke-width="2"/>
+        <circle id="ringC" cx="310" cy="310" r="302" fill="none" stroke="#d9b54a" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="2 9"/>
+      </svg>
+    </div>
+    <div id="s4label" class="abs">LA CONSÉCRATION</div>
+    <div id="s4lab1" class="rule-c" style="left:520px;top:829px;width:200px"></div>
+    <div id="s4lab2" class="rule-c" style="left:1200px;top:829px;width:200px"></div>
+    <div id="s4kick" class="abs">LA CONSÉCRATION</div>
+    <div id="s4t1" class="abs s4l" style="top:366px"><span class="line split" data-text="LAURÉAT DU GRAND PRIX" data-gold="11-21"></span></div>
+    <div id="s4t2" class="abs s4l" style="top:440px"><span class="line split" data-text="DES MEILLEURS MAIRES"></span></div>
+    <div id="s4t3" class="abs s4l" style="top:514px"><span class="line split" data-text="DU SÉNÉGAL"></span></div>
+    <div id="s4rule" class="rule" style="left:932px;top:628px;width:170px"></div>
+    <div id="s4q" class="abs"><span class="words" data-text="Une distinction qui honore toute une commune."></span></div>
+  </div></div>
+
+  <!-- SCENE 5 -->
+  <div id="s5" class="scene"><div id="s5cam" class="cam" style="transform-origin:50% 100%">
+    <div id="s5rays" class="rays" style="left:500px;top:-650px;width:1900px;height:1900px"></div>
+    <div id="s5glow" class="glow" style="left:820px;top:-80px;width:1200px;height:1100px"></div>
+    <svg id="seal" class="abs" width="480" height="480" viewBox="-240 -240 480 480" style="left:210px;top:215px;overflow:visible"></svg>
+    <div id="s5p" class="abs" style="left:834px;top:185px;width:1086px;height:685px;transform-origin:100% 100%">
+      <img class="abs" src="../assets/img/people_glow.png" style="left:-89px;top:-89px;width:1264px;height:864px;opacity:.32">
+      <img class="abs" src="../assets/img/people.png" style="left:0;top:0;width:1086px;height:685px">
+    </div>
+    <div id="s5band" class="abs"><div class="bl"></div></div>
+    <div id="s5q" class="abs"><span class="words" data-text="« Une distinction méritée pour un engagement constant|au service des populations. »"></span></div>
+  </div></div>
+
+  <!-- SCENE 6 -->
+  <div id="s6" class="scene"><div id="s6cam" class="cam">
+    <div id="s6rays" class="rays" style="left:-90px;top:-510px;width:2100px;height:2100px"></div>
+    <div id="s6glow" class="glow" style="left:310px;top:40px;width:1300px;height:1000px"></div>
+    <svg id="emb6" class="abs" width="200" height="200" viewBox="-100 -100 200 200" style="left:860px;top:206px;overflow:visible"></svg>
+    <div id="s6t1" class="abs c6 gold-t"><span class="split" data-text="FÉLICITATIONS"></span></div>
+    <div id="s6t2" class="abs c6 gold-t"><span class="split" data-text="MONSIEUR LE MAIRE !"></span></div>
+    <div id="s6div" class="abs" style="left:560px;top:664px;width:800px;height:6px">
+      <div id="s6dl" class="rule-c" style="left:0;top:2px;width:320px;background:linear-gradient(90deg,rgba(201,162,62,0),#e7cc78)"></div>
+      <div id="s6dg" class="abs" style="left:331px;top:0;width:44px;height:6px;background:var(--sn-g)"></div>
+      <div id="s6dy" class="abs" style="left:378px;top:0;width:44px;height:6px;background:var(--sn-y)"></div>
+      <div id="s6dr" class="abs" style="left:425px;top:0;width:44px;height:6px;background:var(--sn-r)"></div>
+      <div id="s6dr2" class="rule-c" style="left:480px;top:2px;width:320px;background:linear-gradient(90deg,#e7cc78,rgba(201,162,62,0))"></div>
+    </div>
+    <div id="s6t3" class="abs c6">KHOMBOLE À L’HONNEUR</div>
+    <div id="s6t4" class="abs c6 gold-t"><span class="split" data-text="FIERTÉ DU SÉNÉGAL"></span></div>
+  </div></div>
+
+  <canvas id="cFront" width="1920" height="1080"></canvas>
+  <div id="tri"><div id="triG" style="left:0;background:var(--sn-g)"></div><div id="triY" style="left:640px;background:var(--sn-y)"></div><div id="triR" style="left:1280px;background:var(--sn-r)"></div></div>
+  <div id="ribbons" class="full" style="pointer-events:none">
+    <div id="ribG" class="rib" style="width:150px;background:linear-gradient(90deg,#006a32,#00853f 40%,#14a356)"></div>
+    <div id="ribY" class="rib" style="width:110px;background:linear-gradient(90deg,#e8d52c,#fdef42 50%,#fff38a)"></div>
+    <div id="ribR" class="rib" style="width:150px;background:linear-gradient(90deg,#b8121a,#e31b23 50%,#f04a50)"></div>
+    <div id="ribL" class="rib" style="width:6px;background:#f6e3a1;box-shadow:0 0 24px 6px rgba(246,227,161,.6)"></div>
+  </div>
+  <div id="flash" class="full" style="background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(255,226,150,.85),rgba(255,210,110,.35) 45%,rgba(255,200,100,0) 80%);opacity:0"></div>
+  <div id="grain" class="full" style="width:2432px;height:1592px"></div>
+  <div id="vignette" class="full"></div>
+  <div id="black" class="full"></div>
+</div>
+
+<script>
+// ---------- helpers ----------
+const W=1920,H=1080;
+const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const P=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const Ez={
+  oc:p=>1-Math.pow(1-p,3), oq:p=>1-Math.pow(1-p,4), ox:p=>p>=1?1:1-Math.pow(2,-10*p),
+  ioc:p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2, ios:p=>-(Math.cos(Math.PI*p)-1)/2,
+  ob:p=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2)}, ic:p=>p*p*p
+};
+const $=id=>document.getElementById(id);
+function vis(t,a,b,c,d){return Math.min(Ez.ioc(P(t,a,b)),1-Ez.ioc(P(t,c,d)))}
+function S(el,o){ // o: {op,x,y,s,sx,sy,r,blur,ori,f}
+  if(typeof el==='string') el=$(el);
+  const op=o.op===undefined?1:o.op;
+  el.style.opacity=op;
+  el.style.visibility=op<=0.002?'hidden':'';
+  const sx=o.sx!==undefined?o.sx:(o.s!==undefined?o.s:1), sy=o.sy!==undefined?o.sy:(o.s!==undefined?o.s:1);
+  el.style.transform=`translate(${(o.x||0).toFixed(2)}px,${(o.y||0).toFixed(2)}px) scale(${sx.toFixed(4)},${sy.toFixed(4)}) rotate(${(o.r||0).toFixed(3)}deg)`;
+  const f=[]; if(o.blur&&o.blur>0.05)f.push(`blur(${o.blur.toFixed(2)}px)`); if(o.f)f.push(o.f);
+  el.style.filter=f.length?f.join(' '):'';
+}
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+
+// ---------- text splitting ----------
+const SPLITS={};
+function buildSplits(){
+  document.querySelectorAll('.split').forEach((sp,k)=>{
+    const txt=sp.dataset.text; sp.textContent='';
+    let gold=null; if(sp.dataset.gold){const [a,b]=sp.dataset.gold.split('-').map(Number);gold=[a,b]}
+    const chars=[];
+    [...txt].forEach((c,i)=>{const s=document.createElement('span');s.className='ch';s.textContent=c===' '?' ':c;
+      if(gold&&i>=gold[0]&&i<gold[1])s.classList.add('gold-t');sp.appendChild(s);chars.push(s)});
+    // sweep duplicate
+    const host=sp.parentElement; host.style.position=host.style.position||'absolute';
+    const sw=sp.cloneNode(true); sw.classList.add('sweep'); sw.classList.remove('split');
+    sw.querySelectorAll('.ch').forEach(c=>c.classList.remove('gold-t'));
+    if(sp.classList.contains('line')){ // keep same box model
+      sw.style.position='absolute';sw.style.left='0';sw.style.top='0';
+    } else { sw.style.position='absolute';sw.style.left='0';sw.style.top='0';sw.style.width='100%'; }
+    host.appendChild(sw);
+    SPLITS[host.id]={chars,sw:[...sw.querySelectorAll('.ch')],line:sp};
+  });
+  document.querySelectorAll('.words').forEach(sp=>{
+    const lines=sp.dataset.text.split('|'); sp.textContent=''; const words=[];
+    lines.forEach((ln,li)=>{ if(li>0) sp.appendChild(document.createElement('br'));
+      ln.split(' ').forEach((w,wi,arr)=>{const s=document.createElement('span');s.className='w';s.textContent=w;sp.appendChild(s);words.push(s);
+        if(wi<arr.length-1)sp.appendChild(document.createTextNode(' '))});});
+    SPLITS[sp.parentElement.id]={words};
+  });
+}
+function measureSweeps(){
+  for(const id in SPLITS){const o=SPLITS[id]; if(!o.sw)continue;
+    const L=o.line.getBoundingClientRect().width; o.L=L;
+    const x0=o.chars[0].offsetLeft; o.offs=o.chars.map(c=>c.offsetLeft-x0);
+    o.sw.forEach(c=>{c.style.backgroundSize=`${3*L}px 100%`});
+  }
+}
+function sweep(id,t,t0,dur){ // bright band travelling across text
+  const o=SPLITS[id]; const p=P(t,t0,t0+dur);
+  const on=p>0&&p<1; o.sw[0].parentElement.style.visibility=on?'':'hidden'; if(!on)return;
+  const L=o.L, bandX=lerp(-0.35*L,1.35*L,Ez.ios(p)), pos=bandX-1.5*L;
+  o.sw.forEach((c,i)=>{c.style.backgroundPosition=`${(pos-o.offs[i]).toFixed(1)}px 0`});
+}
+function reveal(id,t,t0,stagger,dur,mode,amt){
+  const o=SPLITS[id]; const arr=o.chars||o.words; const n=arr.length;
+  arr.forEach((c,i)=>{
+    const p=P(t,t0+i*stagger,t0+i*stagger+dur);
+    if(mode==='rise'){const e=Ez.oq(p);c.style.transform=`translateY(${((1-e)*108).toFixed(2)}%)`;c.style.opacity=p>0?1:0;
+      c.style.filter=p<1&&p>0?`blur(${((1-e)*3).toFixed(2)}px)`:'';}
+    else if(mode==='fade'){const e=Ez.oc(p);c.style.opacity=e.toFixed(3);c.style.transform=`translateY(${((1-e)*(amt||22)).toFixed(2)}px)`;
+      c.style.filter=p<1?`blur(${((1-e)*7).toFixed(2)}px)`:'';}
+    else if(mode==='zoom'){const e=Ez.ox(p);c.style.opacity=cl(p*2.2).toFixed(3);c.style.transform=`scale(${(1+(1-e)*(amt||0.5)).toFixed(4)})`;
+      c.style.filter=p<1?`blur(${((1-e)*10).toFixed(2)}px)`:'';}
+  });
+}
+
+// ---------- SVG builders ----------
+function starPath(R,r,n=5){let d='';for(let i=0;i<2*n;i++){const a=-Math.PI/2+i*Math.PI/n,rr=i%2?r:R;d+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(2)+' '+(Math.sin(a)*rr).toFixed(2)}return d+'Z'}
+const GOLDDEF=(id)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".35" stop-color="#ecc962"/><stop offset=".7" stop-color="#c39130"/><stop offset="1" stop-color="#e9cb72"/></linearGradient>`;
+function buildEmblem(svg,R,id){
+  svg.innerHTML=`<defs>${GOLDDEF(id+'g')}<radialGradient id="${id}d" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#17533f"/><stop offset="1" stop-color="#0b2e22"/></radialGradient></defs>
+  <circle id="${id}disc" r="${R-4}" fill="url(#${id}d)"/>
+  <circle id="${id}ring" r="${R}" fill="none" stroke="url(#${id}g)" stroke-width="${R*0.065}" transform="rotate(-90)"/>
+  <circle id="${id}ring2" r="${R*1.16}" fill="none" stroke="#d9b54a" stroke-opacity=".45" stroke-width="1.2" transform="rotate(-90)"/>
+  <g id="${id}star"><path d="${starPath(R*0.56,R*0.56*0.4)}" fill="url(#${id}g)"/></g>`;
+}
+function buildSeal(){
+  const s=$('seal');
+  s.innerHTML=`<defs>${GOLDDEF('sg')}<radialGradient id="sd" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#17533f"/><stop offset="1" stop-color="#0a2b20"/></radialGradient>
+   <path id="sp" d="M0,-182 A182,182 0 1 1 -0.1,-182"/></defs>
+  <circle r="214" fill="none" stroke="url(#sg)" stroke-width="3"/>
+  <circle r="204" fill="none" stroke="#d9b54a" stroke-opacity=".5" stroke-width="1"/>
+  <g id="sealtext"><text font-family="Montserrat" font-weight="600" font-size="21" letter-spacing="2" fill="#e2c264">
+    <textPath href="#sp" textLength="1128" lengthAdjust="spacing">COMMUNE DE KHOMBOLE • MEILLEUR MAIRE DU SÉNÉGAL 2026 •</textPath></text></g>
+  <circle r="156" fill="url(#sd)" stroke="url(#sg)" stroke-width="5"/>
+  <circle r="142" fill="none" stroke="#d9b54a" stroke-opacity=".4" stroke-width="1"/>
+  <path d="${starPath(92,36)}" fill="url(#sg)"/>`;
+}
+function buildOrn(){
+  $('s3orn').innerHTML=`<defs>${GOLDDEF('og')}</defs><path d="${starPath(11,4.5)}" transform="translate(11,15)" fill="url(#og)"/>
+   <rect id="ornl" x="32" y="14.5" width="120" height="1.5" fill="#d9b54a"/>`;
+}
+
+// ---------- particles ----------
+let spark,bokeh,cb,cf;
+const R1=rng(1234),R2=rng(987),R3=rng(4242);
+const dust=[...Array(170)].map(()=>({x:R1()*W,y:R1()*1240,v:10+R1()*34,a:15+R1()*55,w:.15+R1()*.5,ph:R1()*6.3,s:.18+R1()*.5,tw:.8+R1()*2.6,tp:R1()*6.3,b:.35+R1()*.65}));
+const bok=[...Array(22)].map(()=>({x:R2()*W,y:R2()*1300,v:8+R2()*22,vx:-6+R2()*12,s:50+R2()*150,b:.05+R2()*.13,ph:R2()*6.3}));
+const orb=[...Array(70)].map(()=>({r:285+R3()*120,a0:R3()*6.3,w:(.12+R3()*.35)*(R3()<.5?1:-1),s:.15+R3()*.4,tw:1+R3()*3,tp:R3()*6.3,e:.85+R3()*.2}));
+function dustIntensity(t){
+  return 0.55*vis(t,0.2,1.5,4.6,5.2)+0.40*vis(t,5.4,6.5,11.6,12.2)+0.55*vis(t,12,13,21.8,22.4)+0.85*vis(t,22.2,23.4,33.2,33.9)+0.6*vis(t,33.6,34.4,38.6,39.1)+0.95*vis(t,38.9,39.6,44.4,45.2);
+}
+function bokehIntensity(t){return 0.6*vis(t,0.3,2,4.5,5.1)+0.8*vis(t,12,13.2,21.8,22.4)+1.0*vis(t,22.3,23.5,33.2,33.9)+0.7*vis(t,33.7,34.5,38.6,39.1)+1.0*vis(t,39,40,44.3,45)}
+function glint(ctx,x,y,size,a){
+  if(a<=0.01)return; ctx.globalAlpha=a;
+  ctx.drawImage(spark,x-size,y-size*0.045,size*2,size*0.09);
+  ctx.drawImage(spark,x-size*0.03,y-size*0.6,size*0.06,size*1.2);
+  ctx.drawImage(spark,x-size*0.22,y-size*0.22,size*0.44,size*0.44);
+}
+const GL=[ // time, x, y, size  (sparkles synced with reveals)
+  [0.78,960,400,230],[3.95,1240,770,90],[9.05,1010,610,160],[10.5,1250,500,110],[13.9,520,330,110],[15.65,136,626,60],[17.05,136,686,60],[18.45,136,746,60],[19.85,136,806,60],
+  [23.2,0,0,140,'m',-40],[24.7,0,0,110,'m',35],[26.3,0,0,130,'m',150],[27.6,0,0,100,'m',-120],[29.9,0,0,110,'m',60],[31.2,0,0,120,'m',-30],[32.6,0,0,100,'m',200],
+  [34.9,450,240,110],[36.6,1500,905,80],[39.2,1430,450,170],[40.3,520,440,120],[41.0,1360,667,100],[43.2,1230,806,120],[44.0,690,420,90]
+];
+function drawParticles(t,mc){
+  cb.clearRect(0,0,W,H); cf.clearRect(0,0,W,H);
+  cb.globalCompositeOperation='lighter'; cf.globalCompositeOperation='lighter';
+  const I=dustIntensity(t);
+  if(I>0.01) for(const d of dust){
+    const y=((d.y-d.v*t)%1240+1240)%1240-80, x=d.x+d.a*Math.sin(d.w*t+d.ph);
+    const a=I*d.b*(0.55+0.45*Math.sin(d.tw*t+d.tp)); if(a<0.01)continue;
+    const sz=64*d.s; cb.globalAlpha=a; cb.drawImage(spark,x-sz/2,y-sz/2,sz,sz);
+  }
+  // orbit sparkles around the medal (scene 4)
+  const IO=vis(t,22.6,24,33.1,33.8);
+  if(IO>0.01) for(const o of orb){
+    const ang=o.a0+o.w*(t-22)*1.0, rr=o.r*mc.s;
+    const x=mc.x+Math.cos(ang)*rr, y=mc.y+Math.sin(ang)*rr*o.e;
+    const a=IO*(0.35+0.65*Math.max(0,Math.sin(o.tw*t+o.tp)));
+    const sz=64*o.s*mc.s; cb.globalAlpha=a; cb.drawImage(spark,x-sz/2,y-sz/2,sz,sz);
+  }
+  const IB=bokehIntensity(t);
+  if(IB>0.01) for(const b of bok){
+    const y=((b.y-b.v*t)%1300+1300)%1300-120, x=b.x+b.vx*t+18*Math.sin(.3*t+b.ph);
+    cf.globalAlpha=IB*b.b*(0.7+0.3*Math.sin(.8*t+b.ph)); cf.drawImage(bokeh,x-b.s/2,y-b.s/2,b.s,b.s);
+  }
+  for(const g of GL){
+    const dt=t-g[0]; if(dt<-0.25||dt>0.7)continue;
+    const a=dt<0?1-(-dt/0.25):Math.exp(-dt*5);
+    let x=g[1],y=g[2];
+    if(g[4]==='m'){const ang=g[5]*Math.PI/180;x=mc.x+Math.cos(ang)*265*mc.s;y=mc.y+Math.sin(ang)*265*mc.s}
+    glint(cf,x,y,g[3]*(0.7+0.3*Math.sin(dt*9)),Math.max(0,a));
+  }
+  cb.globalAlpha=1;cf.globalAlpha=1;
+}
+
+// ---------- timeline ----------
+const SC={s1:[0,5.65],s2:[4.6,11.8],s3:[11.45,22.3],s4:[21.9,34.0],s5:[33.3,39.2],s6:[38.6,45.1]};
+const ON=(k,t)=>t>=SC[k][0]&&t<=SC[k][1];
+function wipeX(t){return lerp(-500,W+520,Ez.ioc(P(t,4.62,5.62)))}
+const SL=393; // slant offset
+function renderFrame(t){
+  // scene visibility
+  for(const k in SC){const [a,b]=SC[k];$(k).style.visibility=(t>=a&&t<=b)?'visible':'hidden'}
+  // global shake (impacts)
+  let shx=0,shy=0,env=0; for(const [ti,amp] of [[8.95,6],[39.05,5]]){const d=t-ti;if(d>0&&d<0.7){const k=amp*Math.exp(-d*9);env+=k;shx+=k*Math.sin(d*83);shy+=k*Math.cos(d*71)}}
+  $('world').style.transform=env>0.01?`translate(${shx.toFixed(2)}px,${shy.toFixed(2)}px) scale(${(1+env*0.0017).toFixed(5)})`:'';
+
+  // ===== global layers =====
+  const plateOp=0.95*vis(t,5.3,6.6,21.7,22.3)+0.0;
+  S('plate',{op:plateOp,x:lerp(0,-70,P(t,5,22.3)),s:lerp(1.0,1.12,Ez.ios(P(t,5,22.3))),blur:lerp(0,2.2,P(t,11.4,13))});
+  $('plateWrap').style.visibility=plateOp>0.002?'visible':'hidden';
+  // frame draw-on
+  const fp=Ez.ioc(P(t,5.6,6.8)), fo=vis(t,5.6,5.8,44.3,45);
+  S('fT',{op:fo*0.9,sx:fp});S('fB',{op:fo*0.9,sx:fp});S('fL',{op:fo*0.9,sy:fp});S('fR',{op:fo*0.9,sy:fp});
+  // tricolour top bar
+  [['triG',5.25],['triY',5.38],['triR',5.51]].forEach(([id,a])=>S(id,{op:t<a?0:1*(1-P(t,44.3,45)),sx:Ez.oq(P(t,a,a+0.5))}));
+  // ribbons (flag wipe scene1->2)
+  const X=wipeX(t), ribOn=t>4.55&&t<5.75;
+  $('ribbons').style.visibility=ribOn?'visible':'hidden';
+  if(ribOn){[['ribL',-20],['ribR',-180],['ribY',-300],['ribG',-460]].forEach(([id,off])=>{S(id,{x:X+off,op:1,f:'',r:0});$(id).style.transform+=` skewX(-20deg)`;$(id).style.left='0px'})}
+  // clip scenes 1/2 by wipe
+  if(t>4.55&&t<5.75){
+    const xe=X-480; // trailing edge of red ribbon
+    $('s1').style.clipPath=`polygon(${xe+SL/2}px 0, 2400px 0, 2400px 1080px, ${xe-SL/2}px 1080px)`;
+    $('s2').style.clipPath=`polygon(-400px 0, ${xe+SL/2}px 0, ${xe-SL/2}px 1080px, -400px 1080px)`;
+  } else {$('s1').style.clipPath='';$('s2').style.clipPath='';}
+
+  // ===== SCENE 1 =====
+  if(ON('s1',t)){
+    S('s1cam',{s:lerp(1.0,1.05,Ez.ios(P(t,0,5.3)))});
+    S('s1rays',{op:0.75*Ez.ioc(P(t,0.3,2.2)),r:t*5,s:lerp(0.85,1,Ez.oc(P(t,0.3,2.5)))});
+    const hit=Math.exp(-Math.pow((t-0.78)/0.25,2));
+    S('s1glow',{op:Ez.oc(P(t,0.2,1.2))*0.55+0.55*hit,s:1+0.25*hit});
+    // emblem
+    const ring=$('e1ring'),circ=2*Math.PI*92; ring.setAttribute('stroke-dasharray',circ); ring.setAttribute('stroke-dashoffset',(circ*(1-Ez.ioc(P(t,0.15,1.15)))).toFixed(2));
+    $('e1ring2').setAttribute('stroke-dasharray',2*Math.PI*92*1.16); $('e1ring2').setAttribute('stroke-dashoffset',(2*Math.PI*92*1.16*(1-Ez.ioc(P(t,0.45,1.6)))).toFixed(2));
+    $('e1disc').setAttribute('opacity',Ez.oc(P(t,0.3,1.0)).toFixed(3));
+    const sp=P(t,0.45,1.35); $('e1star').setAttribute('transform',`scale(${(0.2+0.8*Ez.ob(sp)).toFixed(4)}) rotate(${((1-Ez.oc(sp))*-144).toFixed(2)})`);
+    $('e1star').setAttribute('opacity',cl(sp*3).toFixed(3));
+    S('emb1',{op:1,f:`drop-shadow(0 0 ${(14+30*hit).toFixed(1)}px rgba(240,200,100,${(0.35+0.5*hit).toFixed(2)}))`});
+    const fl=P(t,0.62,1.7); S('flare1',{op:Math.sin(Math.PI*fl)*0.95,sx:lerp(0.1,1.15,Ez.oc(fl))}); S('flare1b',{op:Math.sin(Math.PI*fl)*0.8,sx:lerp(0.2,1.2,Ez.oc(fl))});
+    // texts
+    const a=P(t,1.15,2.5), ea=Ez.oc(a); const ls=lerp(0.62,0.3,ea);
+    const t1a=$('t1a'); t1a.style.letterSpacing=ls+'em'; t1a.style.paddingLeft=ls+'em';
+    S(t1a,{op:Ez.oc(P(t,1.15,2.0)),blur:(1-ea)*6});
+    S('t1line',{op:Ez.oc(P(t,1.9,2.4)),sx:Ez.ioc(P(t,1.9,2.7))});
+    S('t1b',{op:Ez.oc(P(t,2.1,2.9)),y:(1-Ez.oc(P(t,2.1,2.9)))*16,blur:(1-Ez.oc(P(t,2.1,2.9)))*4});
+    reveal('t1c',t,2.85,0.04,0.7,'fade',18); sweep('t1c',t,3.75,1.0);
+  }
+
+  // ===== SCENE 2 =====
+  if(ON('s2',t)){
+    S('s2cam',{s:lerp(1.0,1.035,Ez.ios(P(t,5,12.3)))});
+    const ex=Ez.ic(P(t,11.1,11.7));
+    S('s2block',{op:1-ex,x:-90*ex+lerp(6,-6,P(t,6,11.3)),blur:ex*6,f:'drop-shadow(0 6px 22px rgba(0,0,0,.35))'});
+    S('s2lab0',{op:Ez.oc(P(t,5.7,6.25)),sx:Ez.oc(P(t,5.7,6.45))});
+    const la=P(t,5.8,6.8), lb=Ez.oc(la); const l2=$('s2label'); const lls=lerp(0.75,0.42,lb); l2.style.letterSpacing=lls+'em';
+    S(l2,{op:Ez.oc(P(t,5.8,6.4)),x:(1-lb)*-10,blur:(1-lb)*5});
+    reveal('s2t1',t,6.55,0.042,0.8,'rise');
+    reveal('s2t2',t,8.93,0.018,0.55,'zoom',0.35);
+    const fl=Math.exp(-Math.pow((t-9.05)/0.18,2)); S('s2glow',{op:fl*0.9,s:1+0.2*fl});
+    S('s2rule',{op:Ez.oc(P(t,9.3,9.7)),sx:Ez.ioc(P(t,9.3,10.0))});
+    sweep('s2t1',t,9.8,1.15); sweep('s2t2',t,9.95,1.15);
+  }
+
+  // ===== SCENE 3 =====
+  if(ON('s3',t)){
+    const ent=Ez.oc(P(t,11.5,12.9)), ext=Ez.ic(P(t,21.7,22.2));
+    S('s3cam',{s:1+0.012*ext});
+    S('s3big',{op:0.75*vis(t,12.0,13.5,21.6,22.1),x:lerp(60,-80,P(t,12,22.2))});
+    S('s3light',{op:(0.42+0.08*Math.sin(t*1.3))*vis(t,11.8,13.2,21.7,22.2),x:lerp(0,-30,P(t,12,22.2))});
+    S('s3p',{op:ent*(1-ext),y:(1-ent)*80,x:ext*40,s:lerp(1.0,1.065,Ez.ios(P(t,12,22.2))),blur:(1-ent)*6});
+    S("s3glowimg",{op:0.30+0.08*Math.sin(t*1.7)});
+    S('s3shade',{op:Ez.oc(P(t,11.5,12.4))*(1-ext)});
+    S('s3col',{op:1-ext,x:-50*ext});
+    S('s3orn',{op:Ez.oc(P(t,12.15,12.7)),x:(1-Ez.oc(P(t,12.15,12.9)))*-12});
+    $('ornl').setAttribute('width',(120*Ez.ioc(P(t,12.2,13.0))).toFixed(1));
+    reveal('s3n1',t,12.33,0.035,0.7,'rise'); reveal('s3n2',t,12.75,0.05,0.7,'rise');
+    sweep('s3n1',t,13.65,1.1); sweep('s3n2',t,13.8,1.1);
+    const rl=P(t,13.55,14.5), rle=Ez.oc(rl); const ro=$('s3role'); ro.style.letterSpacing=lerp(0.6,0.36,rle)+'em';
+    S(ro,{op:Ez.oc(P(t,13.55,14.1)),blur:(1-rle)*5});
+    S('s3rule',{op:Ez.oc(P(t,14.0,14.4)),sx:Ez.ioc(P(t,14.0,14.7))});
+    [['v1',15.6],['v2',17.0],['v3',18.4],['v4',19.8]].forEach(([id,a])=>{
+      const el=$(id),p=P(t,a,a+0.75),e=Ez.oq(p);
+      S(el,{op:p>0?1:0});
+      S(el.querySelector('.dia'),{op:cl(p*3),s:Ez.ob(P(t,a,a+0.4))*1,r:45+(1-Ez.oc(P(t,a,a+0.5)))*180});
+      const tx=el.querySelector('.tx'); tx.style.clipPath=`inset(0 ${((1-e)*100).toFixed(2)}% 0 0)`;
+      S(tx,{op:Ez.oc(P(t,a+0.05,a+0.5)),x:(1-e)*-24});
+      const u=el.querySelector('.ul'); u.style.width=tx.offsetWidth+'px';
+      S(u,{op:vis(t,a+0.2,a+0.45,a+1.1,a+1.6),sx:Ez.ioc(P(t,a+0.2,a+1.0))});
+      u.style.transformOrigin='0 50%';
+    });
+  }
+
+  // ===== SCENE 4 =====
+  let mc={x:960,y:470,s:1};
+  if(ON('s4',t)){
+    const mv=Ez.ioc(P(t,28.55,29.55));
+    mc={x:lerp(960,560,mv),y:lerp(470,540,mv),s:lerp(1,0.80,mv)*lerp(0.86,1,Ez.oc(P(t,22.15,23.6)))*lerp(1,1.035,P(t,23,33.5))};
+    const ent=Ez.oc(P(t,22.1,23.3)), ext=Ez.ic(P(t,33.15,33.85));
+    S('s4cam',{s:1+0.06*ext,op:1-ext,blur:ext*4});
+    const m=$('medal'); m.style.left=(mc.x-310)+'px'; m.style.top=(mc.y-310)+'px';
+    S(m,{op:ent,s:mc.s,blur:(1-ent)*10});
+    const ryy=(1-ent)*-28+5*Math.sin((t-22)*0.55)*(1-mv), rxx=2.5*Math.sin((t-22)*0.4+1)*(1-mv);
+    m.style.transform=`perspective(1600px) rotateY(${ryy.toFixed(3)}deg) rotateX(${rxx.toFixed(3)}deg) scale(${mc.s.toFixed(4)})`;
+    let gp=-1; for(const g0 of [24.0,27.0,31.3]){const q=P(t,g0,g0+1.3); if(q>0&&q<1) gp=q;}
+    const gl=$('glare'); gl.style.visibility=gp<0?'hidden':''; if(gp>=0) gl.style.backgroundPosition=`${lerp(130,-30,Ez.ios(gp)).toFixed(2)}% 0`;
+    const rA=$('ringA'),cA=2*Math.PI*265; rA.setAttribute('stroke-dasharray',cA); rA.setAttribute('stroke-dashoffset',(cA*(1-Ez.ioc(P(t,22.2,23.4)))).toFixed(1));
+    rA.setAttribute('transform',`rotate(-90 310 310)`);
+    $('ringG').setAttribute('gradientTransform',`rotate(${(t*40)%360} .5 .5)`);
+    $('ringC').setAttribute('transform',`rotate(${(t*6).toFixed(2)} 310 310)`);
+    S('ringB',{op:Ez.oc(P(t,22.8,23.8)),s:1});
+    $('trophy').style.transform=`scale(${lerp(1.04,1.14,Ez.ios(P(t,22.2,33.6))).toFixed(4)}) translateY(${lerp(6,-8,P(t,22.2,33.6)).toFixed(2)}px)`;
+    const hs=$('s4halo'); hs.style.left=(mc.x-550)+'px'; hs.style.top=(mc.y-550)+'px';
+    S(hs,{op:ent*(0.75+0.15*Math.sin(t*2.1)),s:mc.s*(1+0.04*Math.sin(t*1.3))});
+    const ry=$('s4rays'); ry.style.left=(mc.x-1050)+'px'; ry.style.top=(mc.y-1050)+'px';
+    S(ry,{op:0.85*ent,r:t*4,s:mc.s});
+    // label phase A
+    const la=vis(t,22.45,23.4,28.15,28.6), lae=Ez.oc(P(t,22.45,23.6));
+    const lb=$('s4label'); lb.style.letterSpacing=lerp(0.85,0.5,lae)+'em'; lb.style.paddingLeft=lerp(0.85,0.5,lae)+'em';
+    S(lb,{op:la,blur:(1-lae)*5});
+    S('s4lab1',{op:la,sx:lae}); S('s4lab2',{op:la,sx:lae});
+    // phase B
+    const kb=P(t,28.85,29.6); const kk=$('s4kick'); kk.style.letterSpacing=lerp(0.7,0.45,Ez.oc(kb))+'em';
+    S(kk,{op:Ez.oc(kb),blur:(1-Ez.oc(kb))*4});
+    reveal('s4t1',t,28.85,0.026,0.7,'rise'); reveal('s4t2',t,29.25,0.026,0.7,'rise'); reveal('s4t3',t,29.6,0.03,0.7,'rise');
+    sweep('s4t1',t,30.5,1.1); sweep('s4t2',t,30.62,1.1); sweep('s4t3',t,30.74,1.1);
+    S('s4rule',{op:Ez.oc(P(t,30.2,30.6)),sx:Ez.ioc(P(t,30.2,30.95))});
+    reveal('s4q',t,31.6,0.12,0.6,'fade',16);
+  }
+
+  // ===== SCENE 5 =====
+  if(ON('s5',t)){
+    const ent=Ez.oc(P(t,33.55,34.5)), ext=Ez.ioc(P(t,38.45,39.05));
+    const bandY=(1-ent)*230+ext*240;
+    S('s5cam',{s:lerp(1.0,1.03,Ez.ios(P(t,33.6,39)))});
+    S('s5band',{y:bandY,op:1});
+    S('s5q',{y:bandY,op:1});
+    S('s5p',{y:bandY,op:Ez.oc(P(t,33.5,34.3))*(1-Ez.ioc(P(t,38.4,38.9))),x:(1-ent)*50,s:lerp(1,1.025,P(t,33.6,39))});
+    S('s5rays',{op:0.6*vis(t,33.6,34.6,38.4,39),r:-t*3});
+    S('s5glow',{op:0.55*vis(t,33.6,34.6,38.4,39)});
+    const se=Ez.oc(P(t,33.75,34.9));
+    S('seal',{op:vis(t,33.75,34.6,38.4,38.95),s:lerp(0.86,1,se)*lerp(1,1.03,P(t,34,39)),blur:(1-se)*8});
+    $('sealtext').setAttribute('transform',`rotate(${lerp(-30,12,P(t,33.7,39)).toFixed(2)})`);
+    reveal('s5q',t,34.25,0.16,0.55,'fade',14);
+  }
+
+  // ===== SCENE 6 =====
+  if(ON('s6',t)){
+    const ent=P(t,38.75,39.4), fin=Ez.ioc(P(t,44.15,45));
+    S('s6cam',{s:lerp(1.04,1.0,Ez.oc(P(t,38.8,41)))*lerp(1,0.985,P(t,42,45)),blur:fin*3});
+    S('s6rays',{op:0.8*Ez.oc(ent),r:t*3.5});
+    S('s6glow',{op:Ez.oc(ent)*(0.6+0.25*Math.exp(-Math.pow((t-39.1)/0.3,2)))});
+    const ring=$('e6ring'),circ=2*Math.PI*62; ring.setAttribute('stroke-dasharray',circ); ring.setAttribute('stroke-dashoffset',(circ*(1-Ez.ioc(P(t,38.8,39.7)))).toFixed(2));
+    $('e6ring2').setAttribute('stroke-dasharray',circ*1.16); $('e6ring2').setAttribute('stroke-dashoffset',(circ*1.16*(1-Ez.ioc(P(t,39.0,40.0)))).toFixed(2));
+    $('e6disc').setAttribute('opacity',Ez.oc(ent).toFixed(3));
+    const sp=P(t,38.9,39.8); $('e6star').setAttribute('transform',`scale(${(0.3+0.7*Ez.ob(sp)).toFixed(4)}) rotate(${((1-Ez.oc(sp))*-144).toFixed(2)})`);
+    S('emb6',{op:Ez.oc(ent),f:'drop-shadow(0 0 16px rgba(240,200,100,.45))'});
+    reveal('s6t1',t,39.05,0.035,0.75,'zoom',0.4);
+    reveal('s6t2',t,39.95,0.028,0.6,'fade',20);
+    sweep('s6t1',t,40.6,1.1); sweep('s6t2',t,40.75,1.1);
+    S('s6dl',{op:Ez.oc(P(t,40.55,41.0)),sx:Ez.ioc(P(t,40.55,41.3))}); $('s6dl').style.transformOrigin='100% 50%';
+    S('s6dr2',{op:Ez.oc(P(t,40.55,41.0)),sx:Ez.ioc(P(t,40.55,41.3))}); $('s6dr2').style.transformOrigin='0 50%';
+    [['s6dg',40.6],['s6dy',40.68],['s6dr',40.76]].forEach(([id,a])=>S(id,{op:Ez.oc(P(t,a,a+0.25)),sy:Ez.ob(P(t,a,a+0.4))}));
+    const k=P(t,40.9,41.9), ke=Ez.oc(k); const t3=$('s6t3'); t3.style.letterSpacing=lerp(0.55,0.3,ke)+'em'; t3.style.paddingLeft=lerp(0.55,0.3,ke)+'em';
+    S(t3,{op:Ez.oc(P(t,40.9,41.5)),blur:(1-ke)*5});
+    reveal('s6t4',t,42.3,0.035,0.7,'fade',18); sweep('s6t4',t,43.1,1.0);
+  }
+
+  // ===== overlays =====
+  const fl2=Math.exp(-Math.pow((t-22.12)/0.2,2))*0.95 + Math.exp(-Math.pow((t-39.0)/0.16,2))*0.55 + Math.exp(-Math.pow((t-33.62)/0.2,2))*0.45;
+  S('flash',{op:fl2});
+  drawParticles(t,mc);
+  const gr=rng(Math.floor(t*30)+77); $('grain').style.transform=`translate(${-(gr()*512)|0}px,${-(gr()*512)|0}px)`;
+  const blk=Math.max(1-Ez.oc(P(t,0,0.7)), Ez.ioc(P(t,44.2,45.0)));
+  $('black').style.opacity=blk.toFixed(4);
+}
+
+// ---------- init ----------
+async function init(){
+  buildSplits(); buildEmblem($('emb1'),92,'e1'); buildEmblem($('emb6'),62,'e6'); buildSeal(); buildOrn();
+  const ld=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src});
+  spark=await ld('../assets/img/spark.png'); bokeh=await ld('../assets/img/bokeh.png');
+  cb=$('cBack').getContext('2d'); cf=$('cFront').getContext('2d');
+  await document.fonts.ready;
+  await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
+  measureSweeps();
+  const q=new URLSearchParams(location.search); renderFrame(parseFloat(q.get('t')||'0'));
+  window.READY=true;
+}
+init();
+</script>
+</body>
+</html>
