@@ -1,7 +1,7 @@
 """Prérendu des plans vidéo de l'EDL en séquences JPEG 1080 × 1920 étalonnées (rendu final du 9:16).
 
 Pour chaque plan vidéo : extrait exact du rush (in → out) + poignées de H images de chaque côté pour les transitions,
-rotation si `rot`, stabilisation (vid.stab, 2 passes) si demandée, correction primaire du rush (grading/primaires.tsv),
+rotation si `rot`, stabilisation (vid.stab, 2 passes) si `stab`, arrêt sur image à `hold`, correction primaire du rush (grading/primaires.tsv),
 look commun (LUT SST_Look_Navy_Gold.cube), ralenti par interpolation de mouvement (minterpolate, compensation de mouvement
 bidirectionnelle) si speed < 1. Les zooms (poussées, recadrages), voiles et flous sont faits au compositing (render/index.html).
 
@@ -14,7 +14,6 @@ from concurrent.futures import ProcessPoolExecutor
 
 FPS = 30
 H = 10                      # poignées (images) avant et après chaque plan
-STAB = {7, 24, 33}          # plans à stabiliser (plan de montage, section 7)
 LUT = 'grading/SST_Look_Navy_Gold.cube'
 TORGB = 'scale=in_color_matrix=bt709:in_range=tv:out_range=full,format=gbrp'  # décodage Rec.709 explicite
 MI = 'minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:me=epzs:vsbmc=1:scd=none'
@@ -39,13 +38,14 @@ def job(s, outroot):
     b = s['in'] + (nout + H) * sp / FPS + 2 / FPS   # marge d'une image pour l'interpolation
     pad0 = max(0, round(-a * FPS / sp)) if a < 0 else 0
     a = max(0.0, a); b = min(D, b)
+    if 'hold' in s: b = min(b, s['hold'] + 0.5 / FPS)   # arrêt sur image : la dernière image est répétée (tpad)
     d = f'{outroot}/s{n:02d}'
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     pre = ('transpose=1,' if s.get('rot') == 'cw' else '')
     chain = [TORGB]
     if s.get('rot') == 'cw':
         chain.insert(0, 'transpose=1')
-    if n in STAB:
+    if s.get('stab'):
         trf = f'{d}/stab.trf'
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a:.4f}', '-t', f'{b - a:.4f}', '-i', src, '-vf',
                         pre + f'vidstabdetect=shakiness=8:accuracy=15:stepsize=6:result={trf}', '-f', 'null', '-'], check=True)

@@ -6,7 +6,7 @@
 |---|---|
 | **Durée** | **1 min 36 s** (96,47 s), sur l'hymne JOJ Dakar 2026 raccourci d'une phrase de 8 mesures par une coupe invisible |
 | **Master** | **1080 × 1920 (9:16)**, 30 i/s : 15 rushes sur 16 sont verticaux. Une adaptation 16:9 est décrite à la section 8 |
-| **Plans** | 36 (8 cartons tirés de l'affiche et 28 plans réels) |
+| **Plans** | 37 (8 cartons tirés de l'affiche et 29 plans réels) |
 | **Voix réelles** | 6 extraits, soit environ 32 s de prises de parole originales, sous-titrées |
 | **Images** | 100 % réelles : rushes de la formation et affiche officielle. Aucune image ni aucun visage généré |
 | **Storyboard** | `sst/storyboard_v1.jpg` (une vignette étalonnée par plan) |
@@ -71,33 +71,34 @@ La coupe musicale (32,13 s → 54,19 s, fondu de 40 ms) tombe **sous la voix de 
 
 | # | TC entrée → sortie | Durée | Source [in → out] | Vitesse | Image | Transition d'entrée | Texte animé / sous-titre | Son | Effets sonores | Effets image |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 20 | 00:45:28 → 00:48:20 | 2,76 s | `17_43_02` [21,35 → 22,73] | 50 % | Plan de coupe pendant que la voix de Dr Ndiaye remercie ses intervenants | Volet en vague | Sous-titre : « …d'avoir accepté mon invitation : » | SB3 17_26_23 [0,00–9,24] placé de 45,92 à 55,16 · hymne −15 dB | — | Ralenti 50 %. On évite l'image de 17_26_23 entre 0 et 2,5 s, où le vidéoprojecteur teinte Dr Ndiaye en vert : seule sa voix est utilisée |
-| 21 | 00:48:20 → 00:51:13 | 2,76 s | Carton (affiche) | — | Carte M. Folly (portrait de l'affiche) | Entrée latérale verte | « M. Folly » / « Kinésithérapeute » + pastille « Rééducation périnéale » · sous-titre SB3 : « Monsieur Folly, qui est kinésithérapeute… » (à valider) | SB3 continue (sa voix présente M. Folly) | — | Fond vert #2C6128 → #8BBD3D, poussée 100→106 % |
-| 22 | 00:51:13 → 00:55:09 | 3,86 s | Carton (affiche) | — | Carte Dr Gueye (portrait de l'affiche) | Entrée latérale bleue | « Dr Gueye Mame Cheikh » / « Pharmacien, écrivain, coach en développement personnel et art oratoire » · sous-titre : « …et Dr Gueye, qui est aussi mon promotionnaire. » (à valider) | SB3 se termine à 55,16 | — | Fond bleu #102A84 → #477FE9 |
-| 23 | 00:55:09 → 00:59:21 | 4,41 s | `17_53_44` [8,70 → 13,11] | 100 % | La maîtresse de cérémonie annonce Dr Gueye | Cut sur le temps | Synthé : « Maîtresse de cérémonie » / [Nom] · sous-titre : « Nous allons donner la parole à Docteur Gueye, pharmacien, coach et écrivain. » | SB4 17_53_44 [8,70–16,70] placé de 55,30 à 63,30 · hymne −15 dB | — | — |
-| 24 | 00:59:21 → 01:03:09 | 3,59 s | `17_54_21` [0,00 → 1,79] | 50 % | Dr Gueye, micro en main (portrait au ralenti) | Cut sur le temps | Synthé : « Dr Gueye Mame Cheikh » / « Pharmacien · Écrivain · Coach » + pastille « Gestion du stress » · sous-titre : « Il va nous parler de la gestion du stress. » | SB4 continue (L-cut : on le voit pendant qu'on l'annonce) | — | Ralenti 50 % sur [0,00–1,80], où il ne parle pas : pas de faux synchronisme labial. Stabilisation |
-| 25 | 01:03:09 → 01:05:07 | 1,92 s | `17_43_42` [0,90 → 2,82] | 100 % | Dépliant « Maison du Kiné » (rééducation périnéale, Thiès), si lien avec M. Folly confirmé | Cut sur le temps | Pastille verte : « Rééducation périnéale » | Hymne remonte | — | Rotation de 90° dans le sens horaire : le dépliant devient vertical et remplit le cadre 9:16. Poussée 100→110 %. Ne pas s'attarder sur les numéros de téléphone |
-| 26 | 01:05:07 → 01:07:29 | 2,76 s | `17_43_02` [6,10 → 7,48] | 50 % | Ralenti : la table des intervenants | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
+| 20 | 00:45:28 → 00:47:09 | 1,38 s | `17_43_02` [21,35 → 22,04] | 50 % | Plan de coupe pendant que la voix de Dr Ndiaye remercie ses intervenants | Volet en vague | Sous-titre : « …d'avoir accepté mon invitation : » | SB3 17_26_23 [0,00–9,24] placé de 45,92 à 55,16 · hymne −15 dB | — | Ralenti 50 %. On évite l'image de 17_26_23 entre 0 et 2,5 s, où le vidéoprojecteur teinte Dr Ndiaye en vert : seule sa voix est utilisée |
+| 21 | 00:47:09 → 00:48:20 | 1,38 s | `17_23_28` [26,55 → 27,24] | 50 % | M. Folly (chemise à motifs) et Dr Gueye (boubou blanc) à la table des intervenants | Cut sur le temps | Étiquettes : « M. Folly » · « Dr Gueye » (identification confirmée par la production) | SB3 continue (plan de coupe : ils ne parlent pas) | — | Contrechamp filé pendant le mot de bienvenue : ralenti 50 % puis arrêt sur image à 27,00 (seul passage net, 0,4 s) ; poussée 106→116 % |
+| 22 | 00:48:20 → 00:51:13 | 2,76 s | Carton (affiche) | — | Carte M. Folly (portrait de l'affiche) | Entrée latérale verte | « M. Folly » / « Kinésithérapeute » + pastille « Rééducation périnéale » · sous-titre SB3 : « Monsieur Folly, qui est kinésithérapeute… » (à valider) | SB3 continue (sa voix présente M. Folly) | — | Fond vert #2C6128 → #8BBD3D, poussée 100→106 % |
+| 23 | 00:51:13 → 00:55:09 | 3,86 s | Carton (affiche) | — | Carte Dr Gueye (portrait de l'affiche) | Entrée latérale bleue | « Dr Gueye Mame Cheikh » / « Pharmacien, écrivain, coach en développement personnel et art oratoire » · sous-titre : « …et Dr Gueye, qui est aussi mon promotionnaire. » (à valider) | SB3 se termine à 55,16 | — | Fond bleu #102A84 → #477FE9 |
+| 24 | 00:55:09 → 00:59:21 | 4,41 s | `17_53_44` [8,70 → 13,11] | 100 % | La maîtresse de cérémonie annonce Dr Gueye | Cut sur le temps | Synthé : « Maîtresse de cérémonie » / [Nom] · sous-titre : « Nous allons donner la parole à Docteur Gueye, pharmacien, coach et écrivain. » | SB4 17_53_44 [8,70–16,70] placé de 55,30 à 63,30 · hymne −15 dB | — | — |
+| 25 | 00:59:21 → 01:03:09 | 3,59 s | `17_54_21` [0,00 → 1,79] | 50 % | Dr Gueye, micro en main (portrait au ralenti) | Cut sur le temps | Synthé : « Dr Gueye Mame Cheikh » / « Pharmacien · Écrivain · Coach » + pastille « Gestion du stress » · sous-titre : « Il va nous parler de la gestion du stress. » | SB4 continue (L-cut : on le voit pendant qu'on l'annonce) | — | Ralenti 50 % sur [0,00–1,80], où il ne parle pas : pas de faux synchronisme labial. Stabilisation |
+| 26 | 01:03:09 → 01:05:07 | 1,92 s | `17_43_42` [0,90 → 2,82] | 100 % | Dépliant « Maison du Kiné » (rééducation périnéale, Thiès), si lien avec M. Folly confirmé | Cut sur le temps | Pastille verte : « Rééducation périnéale » | Hymne remonte | — | Rotation de 90° dans le sens horaire : le dépliant devient vertical et remplit le cadre 9:16. Poussée 100→110 %. Ne pas s'attarder sur les numéros de téléphone |
+| 27 | 01:05:07 → 01:07:29 | 2,76 s | `17_43_02` [6,10 → 7,48] | 50 % | Ralenti : la table des intervenants | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
 
 ### Chapitre 5 · Formation, échanges, moments collectifs
 
 | # | TC entrée → sortie | Durée | Source [in → out] | Vitesse | Image | Transition d'entrée | Texte animé / sous-titre | Son | Effets sonores | Effets image |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 27 | 01:07:29 → 01:10:22 | 2,76 s | `17_43_02` [13,00 → 14,38] | 50 % | Ralenti : panoramique sur l'assistance | Filé dans le sens du panoramique | Petit titre en haut : « ÉCHANGES » (Montserrat ExtraBold 40, or, interlettrage +300) | Hymne plein | Souffle (−22 dB) | Ralenti 50 % |
-| 28 | 01:10:22 → 01:14:16 | 3,81 s | `17_54_40` [2,14 → 5,95] | 100 % | Une participante prend la parole | Cut sur le temps | Sous-titre : « Je vous remercie pour cette initiative. » | SB5 17_54_40 [2,60–5,95] placé à 71,20 · hymne −14 dB | — | Retrait de la dominante magenta |
-| 29 | 01:14:16 → 01:16:08 | 1,70 s | `17_43_02` [20,50 → 21,35] | 50 % | Ralenti : participantes attentives | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
-| 30 | 01:16:08 → 01:19:00 | 2,76 s | `17_55_19` [2,00 → 4,76] | 100 % | Question d'une participante (gros plan) | Cut sur le temps | Pastille : « Questions – réponses » | Sa voix en ambiance sous l'hymne baissé de −5 dB (sans sous-titre) | — | Retrait du magenta |
-| 31 | 01:19:00 → 01:21:23 | 2,76 s | `17_32_51` [8,30 → 9,68] | 50 % | Ralenti : des participantes se lèvent | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
-| 32 | 01:21:23 → 01:24:16 | 2,76 s | `17_43_02` [23,50 → 24,88] | 50 % | Ralenti : rangée de participantes | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
-| 33 | 01:24:16 → 01:27:08 | 2,75 s | `17_53_38` [2,20 → 3,58] | 50 % | Ralenti : applaudissements | Cut sur le temps | — | Applaudissements réels −20 dB sous l'hymne | — | Ralenti 50 % ; stabilisation forte |
-| 34 | 01:27:08 → 01:30:01 | 2,76 s | `17_43_02` [27,45 → 29,66] | 80 % | Participantes (plan stable, ralenti léger) | Cut sur le temps | — | Hymne | — | Ralenti 80 % |
+| 28 | 01:07:29 → 01:10:22 | 2,76 s | `17_43_02` [13,00 → 14,38] | 50 % | Ralenti : panoramique sur l'assistance | Filé dans le sens du panoramique | Petit titre en haut : « ÉCHANGES » (Montserrat ExtraBold 40, or, interlettrage +300) | Hymne plein | Souffle (−22 dB) | Ralenti 50 % |
+| 29 | 01:10:22 → 01:14:16 | 3,81 s | `17_54_40` [2,14 → 5,95] | 100 % | Une participante prend la parole | Cut sur le temps | Sous-titre : « Je vous remercie pour cette initiative. » | SB5 17_54_40 [2,60–5,95] placé à 71,20 · hymne −14 dB | — | Retrait de la dominante magenta |
+| 30 | 01:14:16 → 01:16:08 | 1,70 s | `17_43_02` [20,50 → 21,35] | 50 % | Ralenti : participantes attentives | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
+| 31 | 01:16:08 → 01:19:00 | 2,76 s | `17_55_19` [2,00 → 4,76] | 100 % | Question d'une participante (gros plan) | Cut sur le temps | Pastille : « Questions – réponses » | Sa voix en ambiance sous l'hymne baissé de −5 dB (sans sous-titre) | — | Retrait du magenta |
+| 32 | 01:19:00 → 01:21:23 | 2,76 s | `17_32_51` [8,30 → 9,68] | 50 % | Ralenti : des participantes se lèvent | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
+| 33 | 01:21:23 → 01:24:16 | 2,76 s | `17_43_02` [23,50 → 24,88] | 50 % | Ralenti : rangée de participantes | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
+| 34 | 01:24:16 → 01:27:08 | 2,75 s | `17_53_38` [2,20 → 3,58] | 50 % | Ralenti : applaudissements | Cut sur le temps | — | Applaudissements réels −20 dB sous l'hymne | — | Ralenti 50 % ; stabilisation forte |
+| 35 | 01:27:08 → 01:30:01 | 2,76 s | `17_43_02` [27,45 → 29,66] | 80 % | Participantes (plan stable, ralenti léger) | Cut sur le temps | — | Hymne | — | Ralenti 80 % |
 
 ### Chapitre 6 · Conclusion
 
 | # | TC entrée → sortie | Durée | Source [in → out] | Vitesse | Image | Transition d'entrée | Texte animé / sous-titre | Son | Effets sonores | Effets image |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 35 | 01:30:01 → 01:32:24 | 2,76 s | `17_43_02` [14,40 → 15,78] | 50 % | Slogan sur l'assistance assombrie | Fondu enchaîné 12 images | « Prenez soin de vous, » (Dancing Script 76, blanc) / « pour une vie saine et épanouie ! » (Dancing Script 62, or) — slogan de l'affiche | Hymne (montée finale) | Montée douce (−24 dB) | Voile bleu marine 45 %, flou léger 4 px |
-| 36 | 01:32:24 → 01:36:14 | 3,67 s | Carton (affiche) | — | Carton final : logos Alliance et SST | Passage par le bleu marine | Logo Alliance des Entrepreneures de Thiès + « en partenariat avec SST Consulting » et logo Santé Sans Tabou · « Formation · Samedi 5 décembre 2026 · École Performic, Thiès » · filet or qui se dessine | Dernier accord de l'hymne, extinction naturelle | Impact doux + scintillement à 92,80 (−20 dB) | Fondu au noir 95,90 → 96,47 |
+| 36 | 01:30:01 → 01:32:24 | 2,76 s | `17_43_02` [14,40 → 15,78] | 50 % | Slogan sur l'assistance assombrie | Fondu enchaîné 12 images | « Prenez soin de vous, » (Dancing Script 76, blanc) / « pour une vie saine et épanouie ! » (Dancing Script 62, or) — slogan de l'affiche | Hymne (montée finale) | Montée douce (−24 dB) | Voile bleu marine 45 %, flou léger 4 px |
+| 37 | 01:32:24 → 01:36:14 | 3,67 s | Carton (affiche) | — | Carton final : logos Alliance et SST | Passage par le bleu marine | Logo Alliance des Entrepreneures de Thiès + « en partenariat avec SST Consulting » et logo Santé Sans Tabou · « Formation · Samedi 5 décembre 2026 · École Performic, Thiès » · filet or qui se dessine | Dernier accord de l'hymne, extinction naturelle | Impact doux + scintillement à 92,80 (−20 dB) | Fondu au noir 95,90 → 96,47 |
 
 
 ---
@@ -176,6 +177,7 @@ Couleurs de l'affiche : bleu marine `#071857`, bleu roi `#102A84`, rouge `#BB2C2
 | 00:19,30 → 21,00 | Synthé : **Mot de bienvenue** · [nom de l'oratrice] · Alliance des Entrepreneures de Thiès |
 | 00:24,20 → 29,30 | Synthé : **Dr Ndèye Khoudia Ndiaye** · Pharmacienne · Coach en santé et bien-être · pastille « Présentation » |
 | 00:48,68 → 51,44 | Carte : **M. Folly** · Kinésithérapeute · pastille « Rééducation périnéale » |
+| 00:47,42 → 48,80 | Étiquettes de nom sur le plan 21 : **M. Folly** (cartouche vert) · **Dr Gueye** (cartouche bleu roi), reliées à chacun par un filet or |
 | 00:51,44 → 55,30 | Carte : **Dr Gueye Mame Cheikh** · Pharmacien, écrivain et coach en développement personnel et art oratoire |
 | 00:55,60 → 59,40 | Synthé : **Maîtresse de cérémonie** · [nom] |
 | 00:59,90 → 01:03,10 | Synthé : **Dr Gueye Mame Cheikh** · Pharmacien · Écrivain · Coach · pastille « Gestion du stress » |
@@ -210,8 +212,8 @@ La règle : **coupe franche sur le temps** dans 80 % des cas. Les transitions ma
    `17_30_17` et `17_30_32` : **+6 de teinte** pour compenser le vert du vidéoprojecteur.
 2. **Look commun** : LUT `sst/grading/SST_Look_Navy_Gold.cube`, en calque de réglage sur toute la séquence, **opacité 70–100 %**. Contraste doux, noirs teintés bleu marine, hautes lumières légèrement dorées, saturation +8 % qui épargne les tons chair.
 3. **Ralentis** : les rushes sont en 30 i/s natifs, donc l'interpolation de mouvement est obligatoire. Premiere : « Flux optique ». DaVinci : « Speed Warp ». CapCut : « Ralenti fluide ».
-   **50 % maximum**, sur les plans 19, 20, 24, 26, 27, 29, 31, 32, 33 et 35, et 80 % sur le plan 34.
-4. **Stabilisation** (Premiere : Stabilisation de déformation, 5 %) sur les plans 7 (programme), 24 (Dr Gueye) et 33 (applaudissements, très mobiles).
+   **50 % maximum**, sur les plans 19, 20, 21, 25, 27, 28, 30, 32, 33, 34 et 36, et 80 % sur le plan 35. Le plan 21 finit par un **arrêt sur image** : son passage net ne dure que 0,4 s.
+4. **Stabilisation** (Premiere : Stabilisation de déformation, 5 %) sur les plans 7 (programme), 25 (Dr Gueye) et 34 (applaudissements, très mobiles).
 
 ## 8. Version 16:9 (1920 × 1080)
 
@@ -241,7 +243,6 @@ Avec ces médias, le chapitre 4 passe à deux phrases musicales (44 s : une pour
 
 **À confirmer :**
 - Le nom de l'organisatrice du mot de bienvenue et celui de la maîtresse de cérémonie.
-- L'homme au boubou blanc à lunettes (`17_54_21`) est-il bien Dr Gueye ?
 - Le dépliant « Maison du Kiné » est-il celui de M. Folly, et peut-on le montrer ?
 - Les mots de SB2 et SB3, à valider à l'écoute.
 - Les logos en haute définition, et l'affiche originale du graphiste.
@@ -252,7 +253,7 @@ Avec ces médias, le chapitre 4 passe à deux phrases musicales (44 s : une pour
 
 | Étape | Script | Ce qu'il fait |
 |---|---|---|
-| 1. Prérendu des plans | `scripts/prerender_shots.py` | Pour chacun des 28 plans vidéo : extrait exact du rush avec 10 images de marge de chaque côté pour les transitions, rotation du dépliant, stabilisation vid.stab des plans 7, 24 et 33, correction primaire puis LUT SST, ralentis par interpolation de mouvement (compensation bidirectionnelle) |
+| 1. Prérendu des plans | `scripts/prerender_shots.py` | Pour chacun des 29 plans vidéo : extrait exact du rush avec 10 images de marge de chaque côté pour les transitions, rotation du dépliant, stabilisation vid.stab des plans 7, 25 et 34, arrêt sur image du plan 21, correction primaire puis LUT SST, ralentis par interpolation de mouvement (compensation bidirectionnelle) |
 | 2. Habillage et montage image | `render/index.html` + `render/render.js` | Compositing image par image : cartons de l'affiche, vagues, flash, filés, fondus, poussées et recadrages, synthés, pastilles, titres, sous-titres, slogan, carton final, grain léger |
 | 3. Mixage | `scripts/mix_audio.py` | Voix SB1 → SB5 nettoyées, à −16 LUFS avant master, son direct, hymne avec baisse automatique de −15 dB sous les voix, effets synthétisés, master à −14 LUFS et −1 dBTP |
 | 4. Encodage | `scripts/encode.sh` | H.264 High en 2 passes (16 Mb/s), Rec.709, AAC 320 kb/s, version WhatsApp |
@@ -262,4 +263,7 @@ Tout est rejouable dans l'ordre. Une correction (texte, nom, minutage) se fait d
 **Choix provisoires de la V1, à valider :**
 - Synthé du mot de bienvenue : « Mot de bienvenue · Alliance des Entrepreneures de Thiès », sans nom. Synthé « Maîtresse de cérémonie », sans nom.
 - Sous-titres de SB2 et SB3 : meilleure transcription disponible.
-- Dr Gueye (`17_54_21`) et le dépliant « Maison du Kiné » sont montrés comme prévu au plan.
+- Le dépliant « Maison du Kiné » est montré comme prévu au plan (son lien avec M. Folly reste à confirmer).
+
+**Confirmé par la production (6 décembre) :** l'homme au boubou blanc est **Dr Gueye** (plans 25 et 27), l'homme en chemise à motifs est **M. Folly**.
+Ajout du plan 21 : M. Folly et Dr Gueye côte à côte à la table des intervenants (`17_23_28` [26,55 → 27,00]), avec leurs étiquettes de nom, sous la voix de Dr Ndiaye qui les remercie.

@@ -10,8 +10,8 @@ Z = {'logo': (40, 15, 660, 175), 'sst': (280, 185, 660, 285), 'formation': (25, 
 P = []
 
 
-def add(ch, t0, t1, label, src=None, i=None, speed=1.0, zone=None, trans='Cut sur le temps', texte='', audio='', sfx='', fx=''):
-    d = dict(n=len(P) + 1, ch=ch, t0=round(t0, 2), t1=round(t1, 2), label=label, trans=trans, texte=texte, audio=audio, sfx=sfx, fx=fx)
+def add(ch, t0, t1, label, src=None, i=None, speed=1.0, zone=None, trans='Cut sur le temps', texte='', audio='', sfx='', fx='', **extra):
+    d = dict(n=len(P) + 1, ch=ch, t0=round(t0, 2), t1=round(t1, 2), label=label, trans=trans, texte=texte, audio=audio, sfx=sfx, fx=fx, **extra)
     if src:
         d.update(src=V + src, speed=speed, **{'in': round(i, 2), 'out': round(i + (t1 - t0) * speed, 2)})
     else:
@@ -66,9 +66,13 @@ add(C3, 40.41, 43.17, 'Dr Ndiaye au micro, plan moyen', '17_30_32', 14.20, audio
 add(C3, 43.17, 45.92, 'Ralenti : de la salle vers l\'estrade', '17_32_51', 4.00, speed=0.5, audio='Hymne',
     fx='Ralenti 50 % par interpolation de mouvement (optical flow)')
 # ---------------- 4. INTERVENANTS ----------------
-add(C4, 45.92, 48.68, 'Plan de coupe pendant que la voix de Dr Ndiaye remercie ses intervenants', '17_43_02', 21.35, speed=0.5, trans='Volet en vague',
+add(C4, 45.92, 47.30, 'Plan de coupe pendant que la voix de Dr Ndiaye remercie ses intervenants', '17_43_02', 21.35, speed=0.5, trans='Volet en vague',
     texte='Sous-titre : « …d\'avoir accepté mon invitation : »', audio='SB3 17_26_23 [0,00–9,24] placé de 45,92 à 55,16 · hymne −15 dB',
     fx='Ralenti 50 %. On évite l\'image de 17_26_23 entre 0 et 2,5 s, où le vidéoprojecteur teinte Dr Ndiaye en vert : seule sa voix est utilisée')
+add(C4, 47.30, 48.68, 'M. Folly (chemise à motifs) et Dr Gueye (boubou blanc) à la table des intervenants', '17_23_28', 26.55, speed=0.5,
+    hold=27.00, texte='Étiquettes : « M. Folly » · « Dr Gueye » (identification confirmée par la production)',
+    audio='SB3 continue (plan de coupe : ils ne parlent pas)',
+    fx='Contrechamp filé pendant le mot de bienvenue : ralenti 50 % puis arrêt sur image à 27,00 (seul passage net, 0,4 s) ; poussée 106→116 %')
 add(C4, 48.68, 51.44, 'Carte M. Folly (portrait de l\'affiche)', zone='folly', trans='Entrée latérale verte',
     texte='« M. Folly » / « Kinésithérapeute » + pastille « Rééducation périnéale » · sous-titre SB3 : « Monsieur Folly, qui est kinésithérapeute… » (à valider)',
     audio='SB3 continue (sa voix présente M. Folly)', fx='Fond vert #2C6128 → #8BBD3D, poussée 100→106 %')
@@ -110,6 +114,7 @@ add(C6, 92.80, 96.47, 'Carton final : logos Alliance et SST', zone='logo', trans
     audio='Dernier accord de l\'hymne, extinction naturelle', sfx='Impact doux + scintillement à 92,80 (−20 dB)', fx='Fondu au noir 95,90 → 96,47')
 for p in P:
     if p['src'].endswith('17_43_42'): p['rot'] = 'cw'  # dépliant filmé couché
+    if p['src'][13:] in ('17_33_18', '17_54_21', '17_53_38'): p['stab'] = True   # stabilisation (section 7)
 json.dump(dict(version='V1', duree=96.47, fps=30, format='1080x1920', plans=P), open('edl_v1.json', 'w'), ensure_ascii=False, indent=1)
 for p in P:
     assert p['t1'] > p['t0']

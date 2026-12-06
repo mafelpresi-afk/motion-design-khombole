@@ -39,7 +39,7 @@ Notes : **N** = netteté, **S** = stabilité, **E** = exposition, sur 5. « Fen�
 
 | # | Rush | Durée | Contenu | N/S/E | Son | Fenêtres utiles | Verdict |
 |---|---|---|---|---|---|---|---|
-| 1 | `17_23_28` | 74,6 s | **Mot de bienvenue** : une organisatrice (robe à motifs beige et noir) lit son texte devant le kakémono Alliance « Ensemble, entreprendre au féminin, impacter demain ». Contrechamp sur la table des intervenants (25–28 s) | 4/4/4 | Voix sans micro, faible (−28,9 LUFS) | 7–25, 29–38, 39–75 s | ✅ Extrait parlé court + images du kakémono |
+| 1 | `17_23_28` | 74,6 s | **Mot de bienvenue** : une organisatrice (robe à motifs beige et noir) lit son texte devant le kakémono Alliance « Ensemble, entreprendre au féminin, impacter demain ». Contrechamp sur la table des intervenants (25–28 s) : **M. Folly** (chemise à motifs) et **Dr Gueye** (boubou blanc) côte à côte, net seulement de 26,6 à 27,0 s | 4/4/4 | Voix sans micro, faible (−28,9 LUFS) | 7–25, 29–38, 39–75 s | ✅ Extrait parlé court + images du kakémono |
 | 2 | `17_26_23` | 35,7 s | **Dr Ndèye Khoudia Ndiaye** en plan rapproché (foulard et robe noir et or, boucles dorées), sans micro. Elle **remercie et présente M. Folly et Dr Gueye**. Début teinté de vert par le vidéoprojecteur (0–1,5 s) | 5/3/4 | Voix sans micro, faible | 4–6, 8–23, 24–26, 33–36 s | ✅ **Clé** : sa voix présente les deux intervenants |
 | 3 | `17_29_11` | 4,5 s | Participante en foulard rose, **écoute attentive**, programme sur la table | 4/4/4 | Bavardage | 0–4,5 s | ✅ Plan de coupe |
 | 4 | `17_29_39` | 1,4 s | Participante en gilet vert anis, écoute | 4/5/4 | — | 0–1,4 s | ✅ Plan de coupe très court |
@@ -52,7 +52,7 @@ Notes : **N** = netteté, **S** = stabilité, **E** = exposition, sur 5. « Fen�
 | 11 | `17_43_42` | 2,8 s | **Dépliant « Maison du Kiné — Des soins adaptés à vos besoins »** (Thiès), seul plan **horizontal** | 4/3/4 | — | 1–2,8 s | ⚠️ Lien avec M. Folly **à confirmer** |
 | 12 | `17_53_38` | 4,1 s | **Applaudissements** de l'assistance, caméra très mobile | 1/1/4 | Applaudissements | 2,2–4 s seulement | ⚠️ Un seul fragment net, à ralentir |
 | 13 | `17_53_44` | 20,4 s | **Maîtresse de cérémonie** (gilet vert anis, jupe fleurie) au micro : **annonce Dr Gueye** et le thème « gestion du stress » | 4/5/4 | Micro de salle, bon (15 dB) | 1–21 s | ✅ **Clé** : transition vers Dr Gueye |
-| 14 | `17_54_21` | 9,8 s | Homme jeune à lunettes, grand boubou blanc à rayures noires, **assis avec un micro**. Il était aussi à la table des intervenants (`17_43_02` à 7 s) | 4/3/4 | Micro, faible | 0–2, 7–10 s | ✅ **Très probablement Dr Gueye Mame Cheikh**, à confirmer |
+| 14 | `17_54_21` | 9,8 s | Homme jeune à lunettes, grand boubou blanc à rayures noires, **assis avec un micro**. Il était aussi à la table des intervenants (`17_43_02` à 7 s) | 4/3/4 | Micro, faible | 0–2, 7–10 s | ✅ **Dr Gueye Mame Cheikh** (confirmé par la production) |
 | 15 | `17_54_40` | 10,2 s | **Participante au micro** (voile blanc, robe saumon) : remercie pour l'initiative | 4/4/4 | Micro, moyen | 2–10 s | ✅ **Échange** avec l'assistance |
 | 16 | `17_55_19` | 12,1 s | Même participante en gros plan : question sur l'hygiène (serviettes hygiéniques), en partie en wolof | 4/4/4 | Micro, moyen | 1–7, 8–12 s | ✅ **Échange**, avec sous-titres |
 
@@ -71,8 +71,8 @@ Notes : **N** = netteté, **S** = stabilité, **E** = exposition, sur 5. « Fen�
 | Personne | Identification | Fiabilité |
 |---|---|---|
 | **Dr Ndèye Khoudia Ndiaye** | Oratrice des rushes 2, 5, 6 et 10 : la diapositive affiche « Présentatrice : Dr Ndèye Khoudia NDIAYE », et l'horaire correspond au programme | **Élevée** (son visage diffère toutefois de la photo retouchée de l'affiche) |
-| **Dr Gueye Mame Cheikh** | Rush 14 : annoncé par la maîtresse de cérémonie 37 s plus tôt, lunettes, assis à la table des intervenants | **Probable**, à confirmer |
-| **M. Folly** | Aucun plan identifiable (peut-être en partie à la table des intervenants, rush 1, à 6 s) | **Absent des images** |
+| **Dr Gueye Mame Cheikh** | L'homme au boubou blanc à lunettes : rush 14 (micro en main), table des intervenants (rush 1 à 26–27 s, rush 10 à 6–8 s) | **Confirmé** par la production |
+| **M. Folly** | L'homme en chemise à motifs, barbu : à la table des intervenants (rush 1 à 26–27 s, à côté de Dr Gueye ; aussi en arrière-plan derrière l'oratrice, vers 6 s et 34 s ; rush 10 vers 8,6 s, à l'ordinateur). Son intervention n'a pas été filmée | **Confirmé** par la production |
 | Oratrice du mot de bienvenue | Organisatrice de l'Alliance (rush 1) | **Nom à fournir** |
 | Maîtresse de cérémonie | Gilet vert anis (rushes 4 et 13) | **Nom à fournir** |
 

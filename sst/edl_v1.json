@@ -123,7 +123,8 @@
    "src": "V_05-12-2026_17_33_18",
    "speed": 1.0,
    "in": 1.8,
-   "out": 3.87
+   "out": 3.87,
+   "stab": true
   },
   {
    "n": 8,
@@ -321,7 +322,7 @@
    "n": 20,
    "ch": "4 · Dr Gueye et M. Folly",
    "t0": 45.92,
-   "t1": 48.68,
+   "t1": 47.3,
    "label": "Plan de coupe pendant que la voix de Dr Ndiaye remercie ses intervenants",
    "trans": "Volet en vague",
    "texte": "Sous-titre : « …d'avoir accepté mon invitation : »",
@@ -331,10 +332,27 @@
    "src": "V_05-12-2026_17_43_02",
    "speed": 0.5,
    "in": 21.35,
-   "out": 22.73
+   "out": 22.04
   },
   {
    "n": 21,
+   "ch": "4 · Dr Gueye et M. Folly",
+   "t0": 47.3,
+   "t1": 48.68,
+   "label": "M. Folly (chemise à motifs) et Dr Gueye (boubou blanc) à la table des intervenants",
+   "trans": "Cut sur le temps",
+   "texte": "Étiquettes : « M. Folly » · « Dr Gueye » (identification confirmée par la production)",
+   "audio": "SB3 continue (plan de coupe : ils ne parlent pas)",
+   "sfx": "",
+   "fx": "Contrechamp filé pendant le mot de bienvenue : ralenti 50 % puis arrêt sur image à 27,00 (seul passage net, 0,4 s) ; poussée 106→116 %",
+   "hold": 27.0,
+   "src": "V_05-12-2026_17_23_28",
+   "speed": 0.5,
+   "in": 26.55,
+   "out": 27.24
+  },
+  {
+   "n": 22,
    "ch": "4 · Dr Gueye et M. Folly",
    "t0": 48.68,
    "t1": 51.44,
@@ -353,7 +371,7 @@
    ]
   },
   {
-   "n": 22,
+   "n": 23,
    "ch": "4 · Dr Gueye et M. Folly",
    "t0": 51.44,
    "t1": 55.3,
@@ -372,7 +390,7 @@
    ]
   },
   {
-   "n": 23,
+   "n": 24,
    "ch": "4 · Dr Gueye et M. Folly",
    "t0": 55.3,
    "t1": 59.71,
@@ -388,7 +406,7 @@
    "out": 13.11
   },
   {
-   "n": 24,
+   "n": 25,
    "ch": "4 · Dr Gueye et M. Folly",
    "t0": 59.71,
    "t1": 63.3,
@@ -401,10 +419,11 @@
    "src": "V_05-12-2026_17_54_21",
    "speed": 0.5,
    "in": 0.0,
-   "out": 1.79
+   "out": 1.79,
+   "stab": true
   },
   {
-   "n": 25,
+   "n": 26,
    "ch": "4 · Dr Gueye et M. Folly",
    "t0": 63.3,
    "t1": 65.22,
@@ -421,7 +440,7 @@
    "rot": "cw"
   },
   {
-   "n": 26,
+   "n": 27,
    "ch": "4 · Dr Gueye et M. Folly",
    "t0": 65.22,
    "t1": 67.98,
@@ -437,7 +456,7 @@
    "out": 7.48
   },
   {
-   "n": 27,
+   "n": 28,
    "ch": "5 · Formation, échanges, moments collectifs",
    "t0": 67.98,
    "t1": 70.74,
@@ -453,7 +472,7 @@
    "out": 14.38
   },
   {
-   "n": 28,
+   "n": 29,
    "ch": "5 · Formation, échanges, moments collectifs",
    "t0": 70.74,
    "t1": 74.55,
@@ -469,7 +488,7 @@
    "out": 5.95
   },
   {
-   "n": 29,
+   "n": 30,
    "ch": "5 · Formation, échanges, moments collectifs",
    "t0": 74.55,
    "t1": 76.25,
@@ -485,7 +504,7 @@
    "out": 21.35
   },
   {
-   "n": 30,
+   "n": 31,
    "ch": "5 · Formation, échanges, moments collectifs",
    "t0": 76.25,
    "t1": 79.01,
@@ -501,7 +520,7 @@
    "out": 4.76
   },
   {
-   "n": 31,
+   "n": 32,
    "ch": "5 · Formation, échanges, moments collectifs",
    "t0": 79.01,
    "t1": 81.77,
@@ -517,7 +536,7 @@
    "out": 9.68
   },
   {
-   "n": 32,
+   "n": 33,
    "ch": "5 · Formation, échanges, moments collectifs",
    "t0": 81.77,
    "t1": 84.53,
@@ -533,7 +552,7 @@
    "out": 24.88
   },
   {
-   "n": 33,
+   "n": 34,
    "ch": "5 · Formation, échanges, moments collectifs",
    "t0": 84.53,
    "t1": 87.28,
@@ -546,10 +565,11 @@
    "src": "V_05-12-2026_17_53_38",
    "speed": 0.5,
    "in": 2.2,
-   "out": 3.58
+   "out": 3.58,
+   "stab": true
   },
   {
-   "n": 34,
+   "n": 35,
    "ch": "5 · Formation, échanges, moments collectifs",
    "t0": 87.28,
    "t1": 90.04,
@@ -565,7 +585,7 @@
    "out": 29.66
   },
   {
-   "n": 35,
+   "n": 36,
    "ch": "6 · Conclusion",
    "t0": 90.04,
    "t1": 92.8,
@@ -581,7 +601,7 @@
    "out": 15.78
   },
   {
-   "n": 36,
+   "n": 37,
    "ch": "6 · Conclusion",
    "t0": 92.8,
    "t1": 96.47,

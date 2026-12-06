@@ -58,8 +58,9 @@ const MOVE = {
   6: u => ({ sc: lerp(1, 1.08, u), cx: 540, cy: 900 }),       // poussée 100 → 108 %
   7: u => ({ sc: lerp(1, 1.10, u), cx: 540, cy: 760 }),       // programme : poussée 100 → 110 %
   10: u => ({ sc: 1.15, cx: 430, cy: 640 }),                   // recadrage ×1,15 sur le visage (coupe dans le même plan)
-  25: u => ({ sc: lerp(1, 1.10, u), cx: 540, cy: 960 }),      // dépliant : poussée 100 → 110 %
-  35: u => ({ sc: 1.03, cx: 540, cy: 960 }),                   // marge pour le flou
+  21: u => ({ sc: lerp(1.06, 1.16, u), cx: 1000, cy: 1000 }),  // M. Folly et Dr Gueye : poussée 106 → 116 %
+  26: u => ({ sc: lerp(1, 1.10, u), cx: 540, cy: 960 }),      // dépliant : poussée 100 → 110 %
+  36: u => ({ sc: 1.03, cx: 540, cy: 960 }),                   // marge pour le flou
 };
 async function V(n, t, o = {}) {
   const img = await frame(n, t);
@@ -67,11 +68,38 @@ async function V(n, t, o = {}) {
   const mv = Object.assign({ sc: 1, cx: 540, cy: 960 }, MOVE[n] ? MOVE[n](u) : {});
   ctx.save();
   if (o.alpha != null) ctx.globalAlpha = o.alpha;
-  if (n === 35) ctx.filter = 'blur(4px)';
+  if (n === 36) ctx.filter = 'blur(4px)';
   ctx.drawImage(img, mv.cx - mv.cx * mv.sc, mv.cy - mv.cy * mv.sc, W * mv.sc, H * mv.sc);
   ctx.restore();
-  if (n === 35) { ctx.fillStyle = `rgba(7,24,87,${0.45 * eIO(seg(t, 90.04, 90.70)) * (o.alpha ?? 1)})`; ctx.fillRect(0, 0, W, H); }
+  if (n === 36) { ctx.fillStyle = `rgba(7,24,87,${0.45 * eIO(seg(t, 90.04, 90.70)) * (o.alpha ?? 1)})`; ctx.fillRect(0, 0, W, H); }
+  if (n === 21) nameTags(t, mv);
   ctx.save(); if (o.alpha != null) ctx.globalAlpha = o.alpha; ctx.drawImage(VIGN, 0, 0); ctx.restore();
+}
+
+// étiquettes de noms sur le plan 21 (contrechamp de la table des intervenants) ; ancres = haut de la tête dans l'image source
+const TAGS = [
+  { txt: 'M. Folly', x: 315, y: 918, t: 47.42, bg: C.green },
+  { txt: 'Dr Gueye', x: 965, y: 832, t: 47.60, bg: C.royal },
+];
+function nameTags(t, mv) {
+  for (const g of TAGS) {
+    const u = (t - g.t) * FPS, v = (48.80 - t) * FPS; if (u < 0 || v <= 0) continue;
+    const hx = mv.cx + (g.x - mv.cx) * mv.sc, hy = mv.cy + (g.y - mv.cy) * mv.sc;   // tête à l'écran
+    reset(); ctx.save(); ctx.font = 'italic 700 46px Montserrat';
+    const w = ctx.measureText(g.txt).width + 52, h = 72, ly = hy - 160;
+    const bx = clamp(hx - w / 2, 40, W - 40 - w), e = eOut(clamp(u / 8)), a = clamp(v / 6);
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = goldGrad(0, ly, 0, hy); ctx.lineWidth = 3; ctx.beginPath();
+    ctx.moveTo(hx, ly + h / 2); ctx.lineTo(hx, ly + h / 2 + (hy - 28 - ly - h / 2) * e); ctx.stroke();
+    ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(hx, ly + h / 2 + (hy - 28 - ly - h / 2) * e, 6, 0, 7); ctx.fill();
+    const s = u < 6 ? lerp(0.6, 1.06, eOut(u / 6)) : u < 10 ? lerp(1.06, 1, (u - 6) / 4) : 1;
+    ctx.translate(bx + w / 2, ly + h / 2); ctx.scale(s, s);
+    ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
+    ctx.fillStyle = g.bg; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 12); ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = goldGrad(-w / 2, 0, w / 2, 0); ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(g.txt, 0, 2);
+    ctx.restore();
+  }
 }
 
 // ------------------------------------------------------------------ transitions
@@ -360,7 +388,7 @@ function card(t, who) {
 async function cards(t) {
   if (t < 51.44) {
     const p = seg(t, 48.68, 48.68 + 8 / FPS);
-    if (p < 1) await V(20, t);
+    if (p < 1) await V(21, t);
     ctx.save(); ctx.translate(W * (1 - eOut(p)), 0); card(t, 'folly');
     if (p < 1) { ctx.fillStyle = goldGrad(0, 0, 0, H); ctx.fillRect(-6, 0, 6, H); } ctx.restore();
   } else {
@@ -418,8 +446,8 @@ async function scene(t) {
   if (t < 12.83) return wave(seg(t, 12.50, 12.83), async () => S5(t), () => V(6, t));
   if (t >= 45.75 && t < 46.09) return wave(seg(t, 45.75, 46.09), () => V(19, t), () => V(20, t));
   if (t >= 48.68 && t < 55.30) return cards(t);
-  if (t >= 67.88 && t < 68.08) return push(seg(t, 67.88, 68.08), () => V(26, t), () => V(27, t), -1080, 0, 320);   // le contenu défile vers la droite
-  if (t >= 89.84 && t < 90.24) { await V(34, t); return V(35, t, { alpha: eIO(seg(t, 89.84, 90.24)) }); }
+  if (t >= 67.88 && t < 68.08) return push(seg(t, 67.88, 68.08), () => V(27, t), () => V(28, t), -1080, 0, 320);   // le contenu défile vers la droite
+  if (t >= 89.84 && t < 90.24) { await V(35, t); return V(36, t, { alpha: eIO(seg(t, 89.84, 90.24)) }); }
   if (t >= 92.80) return S36(t);
   const s = EDL.plans.find(s => t >= s.t0 && t < s.t1);
   return V(s.n, t);
