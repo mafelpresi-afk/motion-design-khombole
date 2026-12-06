@@ -79,10 +79,11 @@ add(C5, 70.74, 72.81, 'M. Folly parle debout, parmi les participantes', 'IMG_482
     audio='F1 IMG_4826 [0,00–3,55] de 70,74 à 74,29 (synchro) : « On va discuter en détail et à fond de ce problème. » · hymne −15 dB')
 add(C5, 72.81, 76.25, 'Une participante écoute (même prise)', 'IMG_4826', 4.35, speed=0.45, trans='Coupe sur le temps, avant que la caméra ne quitte M. Folly',
     audio='F1 se termine, l\'hymne remonte', fx='Ralenti 45 %, stabilisation')
-add(C5, 76.25, 81.77, 'M. Folly en gros plan', 'IMG_4826', 11.99,
+add(C5, 76.25, 81.36, 'M. Folly en gros plan', 'IMG_4826', 11.99, trans='Cut sur le temps',
     texte='Synthé « M. Folly · Kinésithérapeute » + pastille « Rééducation périnéale »', audio='F2 IMG_4826 [12,05–17,10] de 76,31 à 81,36 (synchro) : « On a dit dans le programme : '
     'la rééducation périnéale. Donc, c\'est dans un contexte global. » · hymne −15 dB', fx='Stabilisation')
-add(C5, 81.77, 84.52, 'Une participante prend la parole', 'IMG_4812', 7.00, texte='Pastille « Questions – réponses »',
+add(C5, 81.36, 84.52, 'Une participante prend la parole', 'IMG_4812', 6.59, trans='Cut à la fin de la phrase de M. Folly (avant que la caméra ne le quitte)',
+    texte='Pastille « Questions – réponses »',
     audio='Q1 : sa voix au micro (synchro, wolof), hymne −10 dB')
 add(C5, 84.52, 87.28, 'Une participante remercie pour l\'initiative', '17_54_40', 2.14,
     audio='SB5 17_54_40 [2,60–5,95] de 84,98 à 88,33 (synchro) : « Je vous remercie pour cette initiative. » · hymne −14 dB', fx='Retrait du magenta')
@@ -95,7 +96,7 @@ add(C6, 94.18, 95.55, 'Les téléphones se lèvent', 'IMG_4821', 0.20, audio='Hy
 add(C6, 95.55, 98.31, 'Ralenti : l\'assistance sourit et filme', 'IMG_4818', 0.00, speed=0.5, audio='Hymne', fx='Ralenti 50 %, stabilisation')
 add(C6, 98.31, 99.69, 'Regard attentif', 'IMG_4791', 2.05, audio='Hymne')
 add(C6, 99.69, 101.07, 'Participante en noir, attentive', 'IMG_4794', 0.50, audio='Hymne')
-add(C6, 101.07, 102.45, 'Ralenti : une participante rit', 'IMG_4822', 5.25, speed=0.5, audio='Hymne', fx='Ralenti 50 %')
+add(C6, 101.07, 102.45, 'Ralenti : une participante rit', 'IMG_4822', 5.49, speed=0.44, audio='Hymne', fx='Ralenti 44 % (partie nette du filé)')
 add(C6, 102.45, 103.83, 'Panoramique lent sur l\'assistance', 'IMG_4798', 5.80, audio='Hymne')
 add(C6, 103.83, 106.58, 'Ralenti : des participantes se lèvent', '17_32_51', 8.30, speed=0.5, audio='Hymne', fx='Ralenti 50 %')
 add(C6, 106.58, 109.34, 'Ralenti : rangée de participantes', '17_43_02', 23.50, speed=0.5, audio='Hymne', fx='Ralenti 50 %')

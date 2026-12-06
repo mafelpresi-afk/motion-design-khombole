@@ -1,4 +1,4 @@
-# Aftermovie SST — Plan de montage V2 (≈ 2 min, 9:16, sans sous-titres, marque SST en valeur)
+# Aftermovie SST — Plan de montage V2, version finale (≈ 2 min, 9:16, sans sous-titres, marque SST en valeur)
 
 **Demande :** reprendre le montage avec les interventions de Dr Gueye et de M. Folly et les réactions du public (lot 2),
 mettre en valeur le logo et la marque **SST** (Santé Sans Tabou · SST Consulting) en vue du lancement de l'entreprise,
@@ -100,8 +100,8 @@ Les coordonnées de SST (téléphone, réseaux, site) pourront aussi être ajout
 | 28 | 01:07:29 → 01:10:22 | 2,76 s | Carton (affiche) | — | Carte M. Folly (portrait de l'affiche) | Entrée latérale verte | Cartouche de l'affiche + pastille « Rééducation périnéale » | Hymne plein (section la plus lumineuse) | — | Fond vert #2C6128 → #8BBD3D |
 | 29 | 01:10:22 → 01:12:24 | 2,07 s | `IMG_4826` [0,00 → 2,07] | 100 % | M. Folly parle debout, parmi les participantes | Filé latéral | — | F1 IMG_4826 [0,00–3,55] de 70,74 à 74,29 (synchro) : « On va discuter en détail et à fond de ce problème. » · hymne −15 dB | — | — |
 | 30 | 01:12:24 → 01:16:08 | 3,44 s | `IMG_4826` [4,35 → 5,90] | 45 % | Une participante écoute (même prise) | Coupe sur le temps, avant que la caméra ne quitte M. Folly | — | F1 se termine, l'hymne remonte | — | Ralenti 45 %, stabilisation |
-| 31 | 01:16:08 → 01:21:23 | 5,52 s | `IMG_4826` [11,99 → 17,51] | 100 % | M. Folly en gros plan | Cut sur le temps | Synthé « M. Folly · Kinésithérapeute » + pastille « Rééducation périnéale » | F2 IMG_4826 [12,05–17,10] de 76,31 à 81,36 (synchro) : « On a dit dans le programme : la rééducation périnéale. Donc, c'est dans un contexte global. » · hymne −15 dB | — | Stabilisation |
-| 32 | 01:21:23 → 01:24:16 | 2,75 s | `IMG_4812` [7,00 → 9,75] | 100 % | Une participante prend la parole | Cut sur le temps | Pastille « Questions – réponses » | Q1 : sa voix au micro (synchro, wolof), hymne −10 dB | — | — |
+| 31 | 01:16:08 → 01:21:11 | 5,11 s | `IMG_4826` [11,99 → 17,10] | 100 % | M. Folly en gros plan | Cut sur le temps | Synthé « M. Folly · Kinésithérapeute » + pastille « Rééducation périnéale » | F2 IMG_4826 [12,05–17,10] de 76,31 à 81,36 (synchro) : « On a dit dans le programme : la rééducation périnéale. Donc, c'est dans un contexte global. » · hymne −15 dB | — | Stabilisation |
+| 32 | 01:21:11 → 01:24:16 | 3,16 s | `IMG_4812` [6,59 → 9,75] | 100 % | Une participante prend la parole | Cut à la fin de la phrase de M. Folly (avant que la caméra ne le quitte) | Pastille « Questions – réponses » | Q1 : sa voix au micro (synchro, wolof), hymne −10 dB | — | — |
 | 33 | 01:24:16 → 01:27:08 | 2,76 s | `17_54_40` [2,14 → 4,90] | 100 % | Une participante remercie pour l'initiative | Cut sur le temps | — | SB5 17_54_40 [2,60–5,95] de 84,98 à 88,33 (synchro) : « Je vous remercie pour cette initiative. » · hymne −14 dB | — | Retrait du magenta |
 | 34 | 01:27:08 → 01:30:01 | 2,76 s | `17_53_38` [2,20 → 3,58] | 50 % | Ralenti : applaudissements | Cut sur le temps | — | Applaudissements réels, hymne −4 dB | — | Ralenti 50 %, stabilisation forte |
 
@@ -115,7 +115,7 @@ Les coordonnées de SST (téléphone, réseaux, site) pourront aussi être ajout
 | 38 | 01:35:16 → 01:38:09 | 2,76 s | `IMG_4818` [0,00 → 1,38] | 50 % | Ralenti : l'assistance sourit et filme | Cut sur le temps | — | Hymne | — | Ralenti 50 %, stabilisation |
 | 39 | 01:38:09 → 01:39:21 | 1,38 s | `IMG_4791` [2,05 → 3,43] | 100 % | Regard attentif | Cut sur le temps | — | Hymne | — | — |
 | 40 | 01:39:21 → 01:41:02 | 1,38 s | `IMG_4794` [0,50 → 1,88] | 100 % | Participante en noir, attentive | Cut sur le temps | — | Hymne | — | — |
-| 41 | 01:41:02 → 01:42:14 | 1,38 s | `IMG_4822` [5,25 → 5,94] | 50 % | Ralenti : une participante rit | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
+| 41 | 01:41:02 → 01:42:14 | 1,38 s | `IMG_4822` [5,49 → 6,10] | 44 % | Ralenti : une participante rit | Cut sur le temps | — | Hymne | — | Ralenti 44 % (partie nette du filé) |
 | 42 | 01:42:14 → 01:43:25 | 1,38 s | `IMG_4798` [5,80 → 7,18] | 100 % | Panoramique lent sur l'assistance | Cut sur le temps | — | Hymne | — | — |
 | 43 | 01:43:25 → 01:46:17 | 2,75 s | `17_32_51` [8,30 → 9,68] | 50 % | Ralenti : des participantes se lèvent | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
 | 44 | 01:46:17 → 01:49:10 | 2,76 s | `17_43_02` [23,50 → 24,88] | 50 % | Ralenti : rangée de participantes | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
@@ -146,16 +146,23 @@ Script : `scripts/mix_audio_v2.py`.
 3. Encodage :
    - commande : `FR=media/render/frames_v2 AU=media/render/mix_SST_V2.wav NAME=SST_Aftermovie_2026_V2 bash scripts/encode.sh` ;
    - les débits sont calculés d'après la durée : 5,96 Mb/s pour le master, 0,89 Mb/s pour la variante WhatsApp ;
-   - master `output/SST_Aftermovie_2026_V2_9x16.mp4` : H.264 High 4.2, 1080 × 1920, Rec.709, 93 Mo ;
-   - variante WhatsApp `output/SST_Aftermovie_2026_V2_WhatsApp.mp4` : 720 × 1280, 15,4 Mo.
+   - commande de la version finale : `NAME=SST_Aftermovie_2026_Final` (mêmes images et même mixage) ;
+   - master `output/SST_Aftermovie_2026_Final_9x16.mp4` : H.264 High 4.2, 1080 × 1920, Rec.709, 93 Mo ;
+   - variante WhatsApp `output/SST_Aftermovie_2026_Final_WhatsApp.mp4` : 720 × 1280, 15,4 Mo.
 4. Contrôle :
    - 3585 images, 119,5 s ;
    - −14,0 LUFS intégrés, crête vraie −1,4 dBTP (−1,2 sur la variante WhatsApp) ;
    - aucune image noire hors fondu d'ouverture, aucune image figée.
 5. Storyboard tiré des images finales : `storyboard_v2.jpg`, avec la commande `python3 scripts/storyboard_frames.py edl_v2.json media/render/frames_v2 30 storyboard_v2.jpg`.
 
-## 6. À confirmer par la production
+## 6. Décisions de la production (version finale, 6 décembre 2026)
 
-- **Logo officiel SST** en haute définition, et éventuellement les coordonnées à afficher sur le carton final.
-- Les noms de l'organisatrice qui prononce le mot de bienvenue et de la maîtresse de cérémonie, s'il faut les ajouter aux synthés.
-- Les fonctions affichées : « Pharmacienne · Coach en santé et bien-être » pour Dr Ndiaye, « Pharmacien · Écrivain · Coach » pour Dr Gueye, « Kinésithérapeute » pour M. Folly. Elles viennent de l'affiche et des présentations filmées.
+- **Logo :** la production valide le logo SST reconstitué d'après l'affiche (`render/sst_logo.js`) pour la version finale.
+  Si le fichier officiel est fourni plus tard, il suffira de le substituer dans `drawSSTLogo` et de relancer le rendu.
+- **Carton final :** pas de coordonnées de SST.
+- **Synthés :** l'organisatrice du mot de bienvenue et la maîtresse de cérémonie restent désignées par leur rôle, sans nom ;
+  les fonctions des intervenants sont celles de l'affiche et des présentations filmées.
+- **Finitions après la V2 :**
+  - plan 31 : coupé à 81,36 s, sur la fin de la phrase de M. Folly, avant que la caméra ne le quitte (images floues retirées) ;
+  - plan 32 : commence 0,41 s plus tôt (6,59 s du rush, sur un silence), son direct décalé d'autant ;
+  - plan 41 : ne garde que la partie nette du filé (5,49 → 6,10 s, ralenti 44 %).

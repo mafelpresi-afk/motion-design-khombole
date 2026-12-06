@@ -508,7 +508,7 @@
    "n": 31,
    "ch": "5 · M. Folly et échanges",
    "t0": 76.25,
-   "t1": 81.77,
+   "t1": 81.36,
    "label": "M. Folly en gros plan",
    "trans": "Cut sur le temps",
    "texte": "Synthé « M. Folly · Kinésithérapeute » + pastille « Rééducation périnéale »",
@@ -518,23 +518,23 @@
    "src": "IMG_4826",
    "speed": 1.0,
    "in": 11.99,
-   "out": 17.51,
+   "out": 17.1,
    "stab": true
   },
   {
    "n": 32,
    "ch": "5 · M. Folly et échanges",
-   "t0": 81.77,
+   "t0": 81.36,
    "t1": 84.52,
    "label": "Une participante prend la parole",
-   "trans": "Cut sur le temps",
+   "trans": "Cut à la fin de la phrase de M. Folly (avant que la caméra ne le quitte)",
    "texte": "Pastille « Questions – réponses »",
    "audio": "Q1 : sa voix au micro (synchro, wolof), hymne −10 dB",
    "sfx": "",
    "fx": "",
    "src": "IMG_4812",
    "speed": 1.0,
-   "in": 7.0,
+   "in": 6.59,
    "out": 9.75
   },
   {
@@ -677,11 +677,11 @@
    "texte": "",
    "audio": "Hymne",
    "sfx": "",
-   "fx": "Ralenti 50 %",
+   "fx": "Ralenti 44 % (partie nette du filé)",
    "src": "IMG_4822",
-   "speed": 0.5,
-   "in": 5.25,
-   "out": 5.94
+   "speed": 0.44,
+   "in": 5.49,
+   "out": 6.1
   },
   {
    "n": 42,

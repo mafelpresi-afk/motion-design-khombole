@@ -3,7 +3,8 @@
 // Géométrie relevée au pixel près sur l'affiche (unités = pixels de l'affiche, origine = coin du recadrage) :
 //   croix bleue en contour (bras de 24 u, trait de 6 u), feuille verte inclinée avec nervures claires et liseré blanc,
 //   « SANTÉ » en capitales noires très grasses, « SANS TABOU » en petites capitales grises de même largeur.
-// À remplacer par le fichier officiel du logo dès qu'il est fourni : seules les couleurs et les proportions sont reprises.
+// Validé par la production pour la version finale (6 décembre 2026). Si le fichier officiel du logo est fourni plus tard,
+// le substituer ici : seules les couleurs et les proportions de l'affiche sont reprises.
 const SST = {
   blue: '#2F6F9F', leafTip: '#8DC63F', leafMid: '#5EAD35', leafBase: '#3B9231', vein: '#EEF8DC', ink: '#1B232C', sub: '#3B4148',
   box: [8, 3, 68.5, 84],   // emprise : x0, y0, x1, y1
