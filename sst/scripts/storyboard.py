@@ -19,7 +19,7 @@ def thumb(s):
         k = s['src'][13:]
         f = f"media/dropbox/videos/{s['src']}.mov"
         t = (s['in'] + s['out']) / 2
-        vf = prim.get(k, 'null') + ',lut3d=grading/SST_Look_Navy_Gold.cube'
+        vf = ('transpose=1,' if s.get('rot') == 'cw' else '') + prim.get(k, 'null') + ',lut3d=grading/SST_Look_Navy_Gold.cube'
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.2f}', '-i', f, '-frames:v', '1', '-vf', vf,
                               '-f', 'image2pipe', '-vcodec', 'png', '-'], capture_output=True).stdout
         im = cv2.imdecode(np.frombuffer(raw, np.uint8), 1)

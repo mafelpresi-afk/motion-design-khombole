@@ -77,3 +77,10 @@ Notes : **N** = netteté, **S** = stabilité, **E** = exposition, sur 5. « Fen�
 | Maîtresse de cérémonie | Gilet vert anis (rushes 4 et 13) | **Nom à fournir** |
 
 Scripts : `scripts/contact_sheets.sh`, `scripts/video_qc.py`, `scripts/audio_qc.py`, `scripts/transcribe_v3.py`.
+
+## 5. Transcriptions
+
+Méthode : détection de la parole (Silero), puis Whisper large-v3, turbo et small recoupés (scripts `transcribe_v3.py` et `transcribe_spans.py`), et découpage au mot près sur les pauses (`pauses.py`).
+Les passages en **wolof** ou sans micro ne sont pas transcrits de façon fiable : ils ne sont pas sous-titrés.
+Les 6 extraits retenus (SB1 à SB5) et leur degré de fiabilité sont dans `04_plan_de_montage.md`, section 3.
+Pour les valider à l'écoute : `output/SST_validation_prises_de_parole.mp4`.
