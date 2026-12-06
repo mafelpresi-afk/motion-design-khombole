@@ -1,0 +1,16 @@
+# rush	filtre_ffmpeg_correction_primaire	(Température/Teinte équivalent NLE)
+17_23_28	colortemperature=temperature=7000,colorbalance=gm=0.01:rm=-0.02,eq=contrast=1.04:saturation=1.02	-300K, teinte -3
+17_26_23	colortemperature=temperature=6900,eq=contrast=1.05:gamma=1.02	-250K
+17_29_11	colortemperature=temperature=7600,colorbalance=rm=-0.03:gm=0.02,eq=saturation=0.97	-600K, teinte -6
+17_29_39	colortemperature=temperature=7700,eq=saturation=0.96	-650K
+17_30_17	colorbalance=gm=-0.035:rm=0.01:bm=0.01,colortemperature=temperature=6900,eq=contrast=1.05	+250K froid, teinte +6 (magenta)
+17_30_32	colorbalance=gm=-0.03:rm=0.01,colortemperature=temperature=6900,eq=contrast=1.05	-250K, teinte +5
+17_32_51	colortemperature=temperature=6800,eq=contrast=1.06:brightness=0.03:gamma=1.06	-200K, expo +0.3
+17_33_18	colortemperature=temperature=7000,eq=contrast=1.03	-300K
+17_43_02	colortemperature=temperature=7300,colorbalance=rm=-0.02,eq=contrast=1.05:gamma=1.03	-450K, teinte -3
+17_43_42	eq=contrast=1.03	—
+17_53_38	colortemperature=temperature=7500,colorbalance=rm=-0.03:gm=0.02,eq=contrast=1.04	-550K, teinte -5
+17_53_44	colortemperature=temperature=7700,eq=contrast=1.04:gamma=0.98	-650K, expo -0.1
+17_54_21	colortemperature=temperature=6900,eq=contrast=1.05:gamma=0.97	-250K, expo -0.15
+17_54_40	colorbalance=rm=-0.06:gm=0.05:bm=0.01:rs=-0.03:gs=0.02,colortemperature=temperature=7300,eq=contrast=1.04	-450K, teinte -10 (retirer le magenta)
+17_55_19	colorbalance=rm=-0.06:gm=0.05:bm=0.01:rs=-0.03:gs=0.02,colortemperature=temperature=7300,eq=contrast=1.04	-450K, teinte -10
