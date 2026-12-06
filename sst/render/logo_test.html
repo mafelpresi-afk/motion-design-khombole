@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:block;src:url('fonts/Montserrat-normal.woff2') format('woff2');}
+html,body{margin:0;background:#fff}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="sst_logo.js"></script><script>
+const ctx=document.getElementById('c').getContext('2d');
+async function renderFrame(t){
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,1080,1920);
+  const im=new Image(); im.src='../media/dropbox/photos/affiche_SST_crop.png'; await im.decode();
+  ctx.imageSmoothingQuality='high'; ctx.drawImage(im,590,185,75,100,20,40,75*6.6,100*6.6);
+  drawSSTLogo(ctx, 560+252, 40, 6.6);
+  // petit format
+  ctx.drawImage(im,590,185,75,100,100,900,75*2,100*2); drawSSTLogo(ctx, 420, 900+0, 2);
+  // animation
+  [0.15,0.35,0.55,0.75,1].forEach((p,i)=>drawSSTLogo(ctx, 110+i*215, 1300, 2.6,{cross:Math.min(1,p*2),leaf:Math.max(0,(p-.3)/.5),vein:Math.max(0,(p-.6)/.4),word:Math.max(0,(p-.7)/.3),sub:Math.max(0,(p-.8)/.2)}));
+}
+(async()=>{await document.fonts.load('900 40px Montserrat');await document.fonts.load('600 40px Montserrat');window.READY=true;})();
+</script></body></html>

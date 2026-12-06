@@ -14,3 +14,16 @@
 17_54_21	colortemperature=temperature=6900,eq=contrast=1.05:gamma=0.97	-250K, expo -0.15
 17_54_40	colorbalance=rm=-0.06:gm=0.05:bm=0.01:rs=-0.03:gs=0.02,colortemperature=temperature=7300,eq=contrast=1.04	-450K, teinte -10 (retirer le magenta)
 17_55_19	colorbalance=rm=-0.06:gm=0.05:bm=0.01:rs=-0.03:gs=0.02,colortemperature=temperature=7300,eq=contrast=1.04	-450K, teinte -10
+IMG_4791	colortemperature=temperature=7300,colorbalance=rm=-0.02:gm=0.01,eq=contrast=1.04	-400K, teinte -3
+IMG_4792	colortemperature=temperature=7600,colorbalance=rm=-0.03:gm=0.02,eq=contrast=1.04:gamma=1.04	-600K, teinte -5, expo +0.1
+IMG_4793	colortemperature=temperature=7200,colorbalance=rm=-0.02,eq=contrast=1.04:gamma=1.06	-350K, teinte -2, expo +0.2
+IMG_4794	colortemperature=temperature=7000,eq=contrast=1.04:gamma=1.07	-300K, expo +0.2
+IMG_4795	colortemperature=temperature=7100,eq=contrast=1.04	-300K
+IMG_4798	colortemperature=temperature=7100,colorbalance=rm=-0.01,eq=contrast=1.05	-300K, teinte -1
+IMG_4812	colortemperature=temperature=7300,colorbalance=rm=-0.02:gm=0.015,eq=contrast=1.05:gamma=1.10:brightness=0.015	-400K, teinte -3, expo +0.35
+IMG_4817	colortemperature=temperature=7100,eq=contrast=1.05	-300K
+IMG_4818	colortemperature=temperature=7000,colorbalance=rm=-0.01,eq=contrast=1.05	-300K, teinte -1
+IMG_4819	colortemperature=temperature=6700,eq=contrast=1.05:gamma=0.97	-150K, expo -0.1
+IMG_4821	colortemperature=temperature=7400,colorbalance=rm=-0.02,eq=contrast=1.04	-500K, teinte -2
+IMG_4822	colortemperature=temperature=7200,eq=contrast=1.05	-350K
+IMG_4826	colortemperature=temperature=6900,colorbalance=rm=-0.03:gm=0.02,eq=contrast=1.05	-250K, teinte -5 (retirer le magenta)

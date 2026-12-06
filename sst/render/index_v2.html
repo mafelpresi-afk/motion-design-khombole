@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Aftermovie SST V2 — compositing 9:16</title>
+<!-- Compositing de la V2 (1080 × 1920, 30 i/s, 119,5 s) piloté par renderFrame(t), rendu image par image par render.js
+     (PAGE=index_v2.html). Sources : plans vidéo prérendus et étalonnés (media/render/shots_v2), affiche officielle
+     (media/dropbox/photos), logo Santé Sans Tabou redessiné en vectoriel d'après l'affiche (sst_logo.js), montage : ../edl_v2.json.
+     Aucune image générée : uniquement les rushes, l'affiche, du texte et des formes. Aucun sous-titre. -->
+<style>
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:block;src:url('fonts/Montserrat-normal.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:block;src:url('fonts/Montserrat-italic.woff2') format('woff2');}
+@font-face{font-family:'Dancing Script';font-style:normal;font-weight:700;font-display:block;src:url('fonts/DancingScript-700.woff2') format('woff2');}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="sst_logo.js"></script>
+<script>
+const W = 1080, H = 1920, FPS = 30;
+const C = { navy: '#071857', royal: '#102A84', light: '#477FE9', red: '#BB2C21', red2: '#DA352A', gold: '#E9D06F',
+  gold2: '#A67B45', green: '#2C6128', green2: '#8BBD3D', white: '#FAF9FE' };
+// zones de l'affiche (affiche_SST_crop.png, 1284 × 1606) : x0, y0, x1, y1
+const Z = { logo: [40, 15, 660, 175], sst: [280, 185, 660, 285], formation: [25, 270, 680, 470], themes: [85, 470, 600, 735],
+  ndiaye: [700, 0, 1284, 700], gueye: [10, 760, 640, 1190], folly: [650, 760, 1280, 1190], infos: [25, 1190, 1262, 1330] };
+
+const MAIN = document.getElementById('c').getContext('2d');
+let ctx = MAIN;
+const OFF = document.createElement('canvas'); OFF.width = W; OFF.height = H; const OFFX = OFF.getContext('2d');
+let EDL, MAN, POSTER, POSTER_BG, VIGN, SPARK, GRAIN = [], PARTS = [], SLOGAN = [], RETOUR;
+const SH = {};
+
+// ------------------------------------------------------------------ outils
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eOut = x => 1 - Math.pow(1 - x, 3), eIn = x => x * x * x;
+const eIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eSine = x => -(Math.cos(Math.PI * x) - 1) / 2;
+const eBack = x => 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2);
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const cache = new Map();
+function loadImg(url) {
+  if (cache.has(url)) return cache.get(url);
+  const p = new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('image ' + url)); im.src = url; });
+  cache.set(url, p); if (cache.size > 40) cache.delete(cache.keys().next().value);
+  return p;
+}
+function goldGrad(x0, y0, x1, y1) { const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  g.addColorStop(0, '#F6E7A6'); g.addColorStop(.45, C.gold); g.addColorStop(1, C.gold2); return g; }
+function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function reset() { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  ctx.filter = 'none'; ctx.shadowColor = 'transparent'; ctx.letterSpacing = '0px'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; }
+
+// ------------------------------------------------------------------ plans vidéo
+async function frame(n, t) {
+  const s = SH[n], m = MAN[n];
+  const k = clamp(m.H + Math.round((t - s.t0) * FPS), 0, m.count - 1);
+  return loadImg(`../media/render/shots_v2/${m.dir}/f_${String(k + 1).padStart(4, '0')}.jpg`);
+}
+// mouvements de caméra du plan de montage (u = avancement dans le plan, 0 → 1)
+const MOVE = {
+  6: u => ({ sc: lerp(1, 1.08, u), cx: 540, cy: 900 }),       // fond de salle : poussée 100 → 108 %
+  7: u => ({ sc: lerp(1, 1.10, u), cx: 540, cy: 760 }),       // programme : poussée 100 → 110 %
+  10: u => ({ sc: 1.15, cx: 430, cy: 640 }),                   // recadrage ×1,15 (coupe dans le même plan)
+  21: u => ({ sc: lerp(1.06, 1.16, u), cx: 1000, cy: 1000 }),  // M. Folly et Dr Gueye : poussée 106 → 116 %
+  23: u => ({ sc: lerp(1.00, 1.05, u), cx: 640, cy: 700 }),   // Dr Gueye debout : poussée légère
+  25: u => ({ sc: lerp(1.02, 1.08, u), cx: 560, cy: 640 }),   // Dr Ndiaye rit : poussée vers le visage
+  31: u => ({ sc: lerp(1.00, 1.05, u), cx: 560, cy: 560 }),   // M. Folly, gros plan : poussée légère
+  45: u => ({ sc: 1.03, cx: 540, cy: 960 }),                   // marge pour le flou (slogan)
+};
+async function V(n, t, o = {}) {
+  const img = await frame(n, t);
+  const s = SH[n], u = clamp((t - s.t0) / (s.t1 - s.t0));
+  const mv = Object.assign({ sc: 1, cx: 540, cy: 960 }, MOVE[n] ? MOVE[n](u) : {});
+  ctx.save();
+  if (o.alpha != null) ctx.globalAlpha = o.alpha;
+  if (n === 45) ctx.filter = 'blur(4px)';
+  ctx.drawImage(img, mv.cx - mv.cx * mv.sc, mv.cy - mv.cy * mv.sc, W * mv.sc, H * mv.sc);
+  ctx.restore();
+  if (n === 45) { ctx.fillStyle = `rgba(7,24,87,${0.45 * eIO(seg(t, 109.34, 110.00)) * (o.alpha ?? 1)})`; ctx.fillRect(0, 0, W, H); }
+  if (n === 21) nameTags(t, mv);
+  ctx.save(); if (o.alpha != null) ctx.globalAlpha = o.alpha; ctx.drawImage(VIGN, 0, 0); ctx.restore();
+}
+
+// étiquettes de noms sur le plan 21 (contrechamp de la table des intervenants) ; ancres = haut de la tête dans l'image source
+const TAGS = [
+  { txt: 'M. Folly', x: 315, y: 918, t: 48.80, bg: C.green },
+  { txt: 'Dr Gueye', x: 965, y: 832, t: 48.98, bg: C.royal },
+];
+function nameTags(t, mv) {
+  for (const g of TAGS) {
+    const u = (t - g.t) * FPS, v = (50.06 - t) * FPS; if (u < 0 || v <= 0) continue;
+    const hx = mv.cx + (g.x - mv.cx) * mv.sc, hy = mv.cy + (g.y - mv.cy) * mv.sc;   // tête à l'écran
+    reset(); ctx.save(); ctx.font = 'italic 700 46px Montserrat';
+    const w = ctx.measureText(g.txt).width + 52, h = 72, ly = hy - 160;
+    const bx = clamp(hx - w / 2, 40, W - 40 - w), e = eOut(clamp(u / 8)), a = clamp(v / 6);
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = goldGrad(0, ly, 0, hy); ctx.lineWidth = 3; ctx.beginPath();
+    ctx.moveTo(hx, ly + h / 2); ctx.lineTo(hx, ly + h / 2 + (hy - 28 - ly - h / 2) * e); ctx.stroke();
+    ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(hx, ly + h / 2 + (hy - 28 - ly - h / 2) * e, 6, 0, 7); ctx.fill();
+    const s = u < 6 ? lerp(0.6, 1.06, eOut(u / 6)) : u < 10 ? lerp(1.06, 1, (u - 6) / 4) : 1;
+    ctx.translate(bx + w / 2, ly + h / 2); ctx.scale(s, s);
+    ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
+    ctx.fillStyle = g.bg; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 12); ctx.fill(); ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = goldGrad(-w / 2, 0, w / 2, 0); ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(g.txt, 0, 2);
+    ctx.restore();
+  }
+}
+
+// ------------------------------------------------------------------ transitions
+function wavePath(base, off, close) {   // frontière de la vague (pente montante vers la droite, comme le ruban de l'affiche)
+  const y = x => base + off + 0.22 * (540 - x) + 55 * Math.sin(x / W * Math.PI * 1.6 + 0.6);
+  ctx.beginPath(); ctx.moveTo(-10, y(-10));
+  for (let x = 0; x <= W + 10; x += 20) ctx.lineTo(x, y(x));
+  if (close === 'below') { ctx.lineTo(W + 10, H + 600); ctx.lineTo(-10, H + 600); ctx.closePath(); }
+  return y;
+}
+async function wave(p, A, B) {        // volet en vague rouge + bleu marine, liseré or
+  const base = lerp(2100, -340, eIO(p));
+  await A();
+  ctx.save();
+  wavePath(base, 0, 'below'); const gr = ctx.createLinearGradient(0, 0, W, 0); gr.addColorStop(0, C.red); gr.addColorStop(1, C.red2);
+  ctx.fillStyle = gr; ctx.fill();
+  wavePath(base, 46, 'below'); ctx.fillStyle = C.navy; ctx.fill();
+  wavePath(base, 150, 'below'); ctx.clip(); await B();
+  ctx.restore();
+  ctx.save(); ctx.strokeStyle = goldGrad(0, 0, W, 0); ctx.lineWidth = 5; ctx.shadowColor = 'rgba(233,208,111,.8)'; ctx.shadowBlur = 18;
+  wavePath(base, 0); ctx.stroke(); ctx.lineWidth = 2.5; wavePath(base, 46); ctx.stroke(); ctx.restore();
+}
+async function mb(draw, dx, dy, spread, ux, uy) {   // flou de mouvement : moyenne de N copies décalées
+  const saved = ctx; ctx = OFFX; reset(); OFFX.clearRect(0, 0, W, H); await draw(); ctx = saved;
+  const N = spread > 3 ? 9 : 1;
+  for (let i = 0; i < N; i++) {
+    const k = N === 1 ? 0 : i / (N - 1) - .5;
+    ctx.globalAlpha = 1 / (i + 1);
+    ctx.drawImage(OFF, dx + ux * spread * k, dy + uy * spread * k);
+  }
+  ctx.globalAlpha = 1;
+}
+async function push(p, A, B, vx, vy, spreadMax) {   // filé : A sort, B entre, avec flou de mouvement
+  const e = eIO(p), sp = spreadMax * Math.sin(Math.PI * p), L = Math.hypot(vx, vy), ux = vx / L, uy = vy / L;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  await mb(A, -vx * e, -vy * e, sp, ux, uy);
+  await mb(B, vx * (1 - e), vy * (1 - e), sp, ux, uy);
+}
+
+// ------------------------------------------------------------------ affiche
+function drawPoster(px, py, sc, sx = 540, sy = 960, shadow = true) {
+  const x = sx - px * sc, y = sy - py * sc, w = 1284 * sc, h = 1606 * sc;
+  ctx.save();
+  if (shadow) { ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 18 * sc); ctx.fill(); ctx.shadowColor = 'transparent'; }
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, 18 * sc); ctx.clip(); ctx.drawImage(POSTER, x, y, w, h);
+  ctx.restore();
+  return { map: (X, Y) => [x + X * sc, y + Y * sc], x, y, w, h, sc };
+}
+function sweep(rect, p, alpha = .55, width = 220) {   // reflet lumineux diagonal sur un rectangle
+  const [x, y, w, h, r] = rect; const cx = lerp(x - width * 2, x + w + width * 2, p);
+  ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, r || 0); ctx.clip();
+  ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = alpha;
+  ctx.translate(cx, y + h / 2); ctx.rotate(-0.35);
+  const g = ctx.createLinearGradient(-width, 0, width, 0);
+  g.addColorStop(0, 'rgba(255,240,200,0)'); g.addColorStop(.5, 'rgba(255,246,220,1)'); g.addColorStop(1, 'rgba(255,240,200,0)');
+  ctx.fillStyle = g; ctx.fillRect(-width, -h * 2 - 400, width * 2, h * 4 + 800);
+  ctx.restore();
+}
+function particles(t, alpha, ymin = 0, ymax = H) {
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const p of PARTS) {
+    const y = ((p.y - p.v * t * 60) % H + H) % H; if (y < ymin || y > ymax) continue;
+    const x = p.x + 18 * Math.sin(t * p.f + p.ph);
+    const a = alpha * p.a * (0.55 + 0.45 * Math.sin(t * p.f * 3 + p.ph));
+    if (a <= 0.01) continue;
+    ctx.globalAlpha = a; ctx.drawImage(SPARK, x - p.s, y - p.s, p.s * 2, p.s * 2);
+  }
+  ctx.restore();
+}
+function navyBg(glowY = 900) {
+  ctx.fillStyle = C.navy; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(540, glowY, 40, 540, glowY, 1100);
+  g.addColorStop(0, 'rgba(16,42,132,.95)'); g.addColorStop(1, 'rgba(7,24,87,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+// ------------------------------------------------------------------ textes
+function words(str, font, x, y, u, start, fill, rise = 20) {
+  ctx.font = font; const sp = ctx.measureText(' ').width; let cx = x;
+  str.split(' ').forEach((w, i) => {
+    const e = eOut(clamp((u - start - 2 * i) / 8));
+    ctx.globalAlpha = e; ctx.fillStyle = fill; ctx.fillText(w, cx, y + rise * (1 - e)); cx += ctx.measureText(w).width + sp;
+  });
+  ctx.globalAlpha = 1;
+}
+function pill(txt, x, y, u, v, o = {}) {      // pastille : rebond 0 → 108 → 100 % (10 images)
+  if (u < 0 || v <= 0) return;
+  const size = o.size || 26; reset(); ctx.save();
+  ctx.font = `800 ${size}px Montserrat`; ctx.letterSpacing = '3px';
+  const T = txt.toUpperCase(), tw = ctx.measureText(T).width - 3, w = tw + 48, h = size + 24;
+  const s = u < 6 ? lerp(0, 1.08, eOut(u / 6)) : u < 10 ? lerp(1.08, 1, (u - 6) / 4) : 1;
+  const cx = o.center ? x : x + w / 2;
+  ctx.translate(cx, y); ctx.scale(s, s); ctx.globalAlpha = clamp(v / 6);
+  ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = o.bg === 'gold' || !o.bg ? goldGrad(-w / 2, -h / 2, w / 2, h / 2) : o.bg;
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.fillStyle = o.fg || C.navy; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(T, 1.5, 2);
+  ctx.restore();
+}
+function synthe(t, a, b, name, fn, pillTxt) {   // bandeau nom + fonction
+  if (t < a || t >= b) return;
+  const u = (t - a) * FPS, v = (b - t) * FPS, X = 64, Y = 1214;
+  reset(); ctx.save();
+  ctx.font = 'italic 700 52px Montserrat'; const wn = ctx.measureText(name).width;
+  ctx.font = '600 30px Montserrat'; const wf = fn ? ctx.measureText(fn).width : 0;
+  const bw = Math.max(wn, wf) + 64, bh = fn ? 146 : 92;
+  const pin = eOut(clamp(u / 8)), pout = eIn(clamp(1 - v / 8));
+  ctx.beginPath(); ctx.rect(X + (bw + 30) * pout, Y - 100, W, bh + 130); ctx.clip();
+  ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 6;
+  ctx.fillStyle = 'rgba(16,42,132,.94)'; ctx.beginPath(); ctx.roundRect(X, Y, Math.max(2, bw * pin), bh, [10, 10, 0, 0]); ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = goldGrad(X, 0, X + bw, 0); ctx.fillRect(X, Y + bh, bw * pin, 5);
+  ctx.save(); ctx.beginPath(); ctx.rect(X, Y, bw * pin, bh); ctx.clip();
+  words(name, 'italic 700 52px Montserrat', X + 32, Y + 64, u, 3, C.white, 26);
+  if (fn) words(fn, '600 30px Montserrat', X + 32, Y + 114, u, 7, C.gold, 20);
+  ctx.restore(); ctx.restore();
+  if (pillTxt) pill(pillTxt, X, Y - 42, u - 6, v, { size: 29 });
+}
+function wrap(text, maxW) {
+  const out = [];
+  for (const para of text.split('\n')) {
+    let line = '';
+    for (const w of para.split(' ')) { const tr = line ? line + ' ' + w : w; if (ctx.measureText(tr).width > maxW && line) { out.push(line); line = w; } else line = tr; }
+    out.push(line);
+  }
+  if (out.length === 2 && text.indexOf('\n') < 0) {   // équilibre les deux lignes
+    const ws = text.split(' '); let best = null;
+    for (let i = 1; i < ws.length; i++) { const l1 = ws.slice(0, i).join(' '), l2 = ws.slice(i).join(' ');
+      const m = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width); if (m <= maxW && (!best || m < best[0])) best = [m, l1, l2]; }
+    if (best) return [best[1], best[2]];
+  }
+  return out;
+}
+function subtitle(text) {
+  reset(); ctx.save(); ctx.font = '600 44px Montserrat';
+  const lines = wrap(text, 930), lh = 58;
+  const bw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 60, bh = lines.length * lh + 30, y0 = 1480 - bh / 2;
+  ctx.fillStyle = 'rgba(7,24,87,.75)'; ctx.beginPath(); ctx.roundRect(540 - bw / 2, y0, bw, bh, 14); ctx.fill();
+  ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lines.forEach((l, i) => ctx.fillText(l, 540, y0 + 15 + lh * (i + .5) + 2));
+  ctx.restore();
+}
+function letters(str, font, cx, y, u, v, o = {}) {   // titre lettre par lettre (1 image d'écart)
+  if (u < 0 || v <= 0) return;
+  reset(); ctx.save(); ctx.font = font;
+  const sp = o.spacing || 0, ch = [...str], ws = ch.map(c => ctx.measureText(c).width);
+  let x = cx - (ws.reduce((a, b) => a + b, 0) + sp * (ch.length - 1)) / 2;
+  const out = clamp(v / 8);
+  if (o.shadow) { ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 4; }
+  ch.forEach((c, i) => { const k = eOut(clamp((u - i * (o.stagger ?? 1)) / 8));
+    ctx.globalAlpha = k * out; ctx.fillStyle = o.fill || C.white; ctx.fillText(c, x, y + (o.rise ?? 26) * (1 - k)); x += ws[i] + sp; });
+  ctx.restore();
+}
+function scriptLine(text, size, fill) {     // ligne manuscrite prérendue (révélée par masque)
+  const c0 = canvas(1080, Math.round(size * 1.9)), x = c0.getContext('2d');
+  x.font = `700 ${size}px "Dancing Script"`;
+  while (x.measureText(text).width > 1000) { size -= 2; x.font = `700 ${size}px "Dancing Script"`; }
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 16; x.shadowOffsetY = 4;
+  if (fill === 'gold') { const g = x.createLinearGradient(0, size * .3, 0, size * 1.5); g.addColorStop(0, '#F6E7A6'); g.addColorStop(.5, C.gold); g.addColorStop(1, '#C9A35A'); x.fillStyle = g; }
+  else x.fillStyle = fill;
+  x.fillText(text, 540, c0.height / 2); return c0;
+}
+const TMP = canvas(1080, 260), TMPX = TMP.getContext('2d');
+function reveal(img, y, p, feather = 90) {    // écriture progressive de gauche à droite
+  if (p <= 0) return;
+  TMPX.globalCompositeOperation = 'source-over'; TMPX.clearRect(0, 0, TMP.width, TMP.height); TMPX.drawImage(img, 0, 0);
+  const xr = lerp(60 - feather, 1020, p);
+  const g = TMPX.createLinearGradient(xr, 0, xr + feather, 0); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  TMPX.globalCompositeOperation = 'destination-in'; TMPX.fillStyle = g; TMPX.fillRect(0, 0, TMP.width, TMP.height);
+  ctx.drawImage(TMP, 0, 0, img.width, img.height, 0, y, img.width, img.height);
+}
+
+// ------------------------------------------------------------------ chapitre 1 : intro affiche
+const CURVE = [[-80, 1400], [260, 1660], [640, 760], [1160, 640]];
+function bez(P, u) { const a = 1 - u; return [0, 1].map(k => a * a * a * P[0][k] + 3 * a * a * u * P[1][k] + 3 * a * u * u * P[2][k] + u * u * u * P[3][k]); }
+function strokeCurve(P, p, width, style, glow) {
+  if (p <= 0) return; const N = 120, M = Math.max(2, Math.round(N * p));
+  ctx.save(); ctx.beginPath();
+  for (let i = 0; i <= M; i++) { const [x, y] = bez(P, i / N * (p * N / M)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+  ctx.lineCap = 'round'; ctx.lineWidth = width; ctx.strokeStyle = style;
+  if (glow) { ctx.shadowColor = glow; ctx.shadowBlur = 26; }
+  ctx.stroke(); ctx.restore();
+  return bez(P, p);
+}
+function S1(t) {        // 0 → 1,8 s : noir bleu marine, filet or qui dessine la vague
+  navyBg(1000);
+  const off = (P, dy) => P.map(([x, y]) => [x, y + dy]);
+  particles(t, eOut(seg(t, 0.15, 1.1)) * (1 + 0.8 * Math.exp(-Math.max(0, t - 1.2) / .25) * (t > 1.2)), 0, H);
+  strokeCurve(off(CURVE, 70), eIO(seg(t, 0.45, 1.75)), 14, C.red, 'rgba(218,53,42,.6)');
+  strokeCurve(off(CURVE, -46), eIO(seg(t, 0.38, 1.70)), 3, 'rgba(71,127,233,.85)');
+  const head = strokeCurve(CURVE, eIO(seg(t, 0.30, 1.60)), 6, goldGrad(0, 600, W, 1600), 'rgba(233,208,111,.9)');
+  if (head && t < 1.75) { const a = clamp(1 - seg(t, 1.55, 1.75)); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = a;
+    const s = 70 + 30 * Math.sin(t * 20); ctx.drawImage(SPARK, head[0] - s, head[1] - s, 2 * s, 2 * s); ctx.restore(); }
+}
+function backdrop() { ctx.drawImage(POSTER_BG, 0, 0); }
+function zoneCard(z, cx, cy, sc, border = 8) {   // zone de l'affiche dans un cadre blanc arrondi
+  const w = (z[2] - z[0]) * sc, h = (z[3] - z[1]) * sc, x = cx - w / 2, y = cy - h / 2;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 12; ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.roundRect(x - border, y - border, w + 2 * border, h + 2 * border, 22 + border); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 22); ctx.clip();
+  ctx.drawImage(POSTER, z[0], z[1], z[2] - z[0], z[3] - z[1], x, y, w, h); ctx.restore();
+  ctx.save(); ctx.strokeStyle = goldGrad(x, y, x + w, y + h); ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect(x - border, y - border, w + 2 * border, h + 2 * border, 22 + border); ctx.stroke(); ctx.restore();
+  return [x, y, w, h];
+}
+const BANDS = [
+  { z: Z.ndiaye, sc: .86, g: [C.royal, C.navy], t: 7.32, dir: -1 },
+  { z: Z.gueye, sc: 1.34, g: [C.light, C.royal], t: 8.01, dir: 1 },
+  { z: Z.folly, sc: 1.34, g: [C.green2, C.green], t: 8.70, dir: -1 },
+];
+function S4(t) {        // triptyque des 3 intervenants
+  S2b(t);
+  ctx.fillStyle = `rgba(7,24,87,${.8 * eOut(seg(t, 7.32, 7.62))})`; ctx.fillRect(0, 0, W, H);
+  BANDS.forEach((b, i) => {
+    const p = seg(t, b.t, b.t + 9 / FPS); if (p <= 0) return;
+    const dx = b.dir * W * (1 - eOut(p)), y0 = i * 640, push = lerp(1, 1.04, seg(t, b.t, 10.08));
+    ctx.save(); ctx.translate(dx, 0); ctx.beginPath(); ctx.rect(0, y0, W, 640); ctx.clip();
+    const g = ctx.createLinearGradient(0, y0, W, y0 + 640); g.addColorStop(0, b.g[0]); g.addColorStop(1, b.g[1]);
+    ctx.fillStyle = g; ctx.fillRect(0, y0, W, 640);
+    ctx.globalAlpha = .18; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(-20, y0 + 560 - k * 34); ctx.bezierCurveTo(300, y0 + 660 - k * 34, 700, y0 + 300 - k * 30, 1100, y0 + 160 - k * 30); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    zoneCard(b.z, 540, y0 + 320, b.sc * push, 6);
+    ctx.restore();
+    if (i > 0) { ctx.fillStyle = goldGrad(0, 0, W, 0); ctx.fillRect(0, y0 - 2, W * eOut(p), 4); }
+  });
+}
+function S5(t) {        // affiche entière + titre
+  backdrop();
+  const sc = lerp(.95, .60, eOut(seg(t, 10.08, 11.5))) - .015 * seg(t, 11.5, 12.83);
+  const P = drawPoster(642, 803, sc, 540, 990);
+  const g = seg(t, 11.55, 12.35); if (g > 0 && g < 1) { const [x0, y0] = P.map(Z.infos[0], Z.infos[1]), [x1, y1] = P.map(Z.infos[2], Z.infos[3]);
+    sweep([x0, y0, x1 - x0, y1 - y0, (y1 - y0) / 2], eIO(g), .6, 120); }
+  ctx.save(); const tg = ctx.createLinearGradient(0, 0, 0, 560); tg.addColorStop(0, 'rgba(7,24,87,.85)'); tg.addColorStop(1, 'rgba(7,24,87,0)');
+  ctx.globalAlpha = eOut(seg(t, 10.15, 10.6)); ctx.fillStyle = tg; ctx.fillRect(0, 0, W, 560); ctx.restore();
+  letters('SANTÉ SANS TABOU', '800 70px Montserrat', 540, 352, (t - 10.25) * FPS, 99, { spacing: 9, shadow: true });
+  reveal(RETOUR, 452 - RETOUR.height / 2, eIO(seg(t, 10.80, 11.55)));
+  ctx.save(); ctx.globalAlpha = eOut(seg(t, 11.3, 11.7)); ctx.font = '600 34px Montserrat'; ctx.textAlign = 'center';
+  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 12; ctx.fillStyle = C.white; ctx.fillText('Samedi 5 décembre 2026 · Thiès', 540, 1548 + 14 * (1 - eOut(seg(t, 11.3, 11.7)))); ctx.restore();
+}
+
+// ------------------------------------------------------------------ chapitre 4 : cartes des intervenants
+function card(t, who) {
+  const F = who === 'folly', t0 = 67.98, t1 = 70.74, u = seg(t, t0, t1);
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, F ? C.green : C.royal); g.addColorStop(1, F ? C.green2 : C.light);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const rg = ctx.createRadialGradient(540, 900, 50, 540, 900, 900); rg.addColorStop(0, 'rgba(255,255,255,.18)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+  for (let k = 0; k < 4; k++) { ctx.globalAlpha = .16 - k * .03; const d = 40 * Math.sin(t * .8 + k);
+    ctx.beginPath(); ctx.moveTo(-40, 420 - k * 46 + d); ctx.bezierCurveTo(300, 560 - k * 46, 720, 120 - k * 40, 1120, 60 - k * 40 + d); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-40, 1820 - k * 40); ctx.bezierCurveTo(380, 1900 - k * 40, 700, 1560 - k * 40 - d, 1120, 1500 - k * 40); ctx.stroke(); }
+  ctx.restore();
+  ctx.save(); ctx.strokeStyle = goldGrad(0, 0, W, 0); ctx.lineWidth = 4; ctx.globalAlpha = .9;
+  ctx.beginPath(); ctx.moveTo(-40, 380); ctx.bezierCurveTo(300, 520, 720, 80, 1120, 20); ctx.stroke(); ctx.restore();
+  particles(t, .5);
+  const [, y, , h] = zoneCard(F ? Z.folly : Z.gueye, 540, 880, lerp(1.30, 1.40, eSine(u)), 10);
+  pill(F ? 'Rééducation périnéale' : 'Gestion du stress', 540, y + h + 86, (t - t0) * FPS - 8, (t1 - t) * FPS,
+    { center: true, size: 34, bg: F ? C.white : 'gold', fg: F ? C.green : C.navy });
+}
+async function follyCard(t) {   // la carte verte glisse depuis la droite sur le plan 27, puis filé vers le plan 29
+  if (t >= 70.64) return push(seg(t, 70.64, 70.84), async () => card(t, 'folly'), () => V(29, t), 1080, 0, 320);
+  const p = seg(t, 67.98, 67.98 + 8 / FPS);
+  if (p < 1) await V(27, t);
+  ctx.save(); ctx.translate(W * (1 - eOut(p)), 0); card(t, 'folly');
+  if (p < 1) { ctx.fillStyle = goldGrad(0, 0, 0, H); ctx.fillRect(-6, 0, 6, H); } ctx.restore();
+}
+
+// ------------------------------------------------------------------ marque SST
+function logoAnim(t, a) {   // construction du logo à partir de l'instant a : croix tracée, feuille qui pousse, nervures, texte
+  return { cross: eIO(seg(t, a, a + .60)), leaf: eBack(seg(t, a + .40, a + 1.0)), vein: eOut(seg(t, a + .80, a + 1.30)),
+    word: eOut(seg(t, a + 1.0, a + 1.40)), sub: eOut(seg(t, a + 1.20, a + 1.60)) };
+}
+function whiteCard(x, y, w, h, r, sc = 1, alpha = 1) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x + w / 2, y + h / 2); ctx.scale(sc, sc); ctx.translate(-x - w / 2, -y - h / 2);
+  ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 44; ctx.shadowOffsetY = 16; ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.shadowColor = 'transparent';
+  const g = ctx.createRadialGradient(x + w / 2, y + h * .35, 20, x + w / 2, y + h * .35, w * .9);
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(7,24,87,.06)'); ctx.fillStyle = g; ctx.fill();
+  ctx.strokeStyle = goldGrad(x, y, x + w, y + h); ctx.lineWidth = 5; ctx.stroke();
+}
+function S2(t) {        // 1,80 → 4,56 : le logo Santé Sans Tabou se construit, « SST CONSULTING »
+  navyBg(860); particles(t, .75);
+  const pc = seg(t, 1.80, 2.14), sc = pc < 1 ? lerp(.82, 1, eBack(pc)) : 1 + .015 * seg(t, 2.14, 4.56);
+  whiteCard(240, 500, 600, 720, 44, sc, eOut(clamp(pc * 2)));
+  drawSSTLogo(ctx, 540, 500 + (720 - 81 * 7.0) / 2 - 4, 7.0, logoAnim(t, 1.92));   // dans le repère de la carte (whiteCard laisse la transformation active)
+  ctx.restore();
+  const sw = seg(t, 3.80, 4.40); if (sw > 0 && sw < 1) sweep([240, 500, 600, 720, 44], eIO(sw), .5);
+  letters('SST CONSULTING', '800 56px Montserrat', 540, 1352, (t - 3.30) * FPS, 99, { spacing: 14, fill: C.gold, shadow: true, stagger: 1.2 });
+  reset(); const pl = eIO(seg(t, 3.55, 4.15)); ctx.fillStyle = goldGrad(0, 0, W, 0); ctx.fillRect(540 - 230 * pl, 1392, 460 * pl, 4);
+}
+const SSTZ = [280, 185, 660, 285];
+function S2b(t) {       // 4,56 → 7,40 : affiche, logo Alliance et « en partenariat avec SST Consulting » (anneau or pulsé sur les temps)
+  backdrop();
+  const u = eSine(seg(t, 4.49, 7.40));
+  const P = drawPoster(lerp(352, 420, u), lerp(150, 215, u), lerp(1.36, 1.46, u), 540, 860);
+  const p = seg(t, 5.30, 6.20); if (p > 0 && p < 1) sweep([P.x, P.y, P.w, P.h, 18 * P.sc], eIO(p), .40);
+  for (const b of [5.25, 6.63]) {
+    if (t < b) continue; const a = Math.exp(-(t - b) / .5), s = 1 + .04 * a;
+    const [x0, y0] = P.map(SSTZ[0] - 8, SSTZ[1] - 4), [x1, y1] = P.map(SSTZ[2] + 6, SSTZ[3] - 8);
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = (x1 - x0) * s, h = (y1 - y0) * s;
+    ctx.save(); ctx.globalAlpha = .35 + .65 * a; ctx.strokeStyle = goldGrad(x0, y0, x1, y1); ctx.lineWidth = 5;
+    ctx.shadowColor = 'rgba(233,208,111,.95)'; ctx.shadowBlur = 24 + 20 * a;
+    ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 22); ctx.stroke(); ctx.restore();
+  }
+}
+function bug(t) {       // logo SST permanent, discret (haut droite, sous la zone réservée aux interfaces : y ≥ 250)
+  const A = 12.95, B = 109.34;
+  if (t < A || t > B + .5) return;
+  let al = clamp((t - A) / .3) * (1 - clamp((t - B) / .5));
+  al *= 1 - clamp((t - 67.98) / .2) * (1 - clamp((t - 70.84) / .3));     // masqué sur la carte de M. Folly
+  if (al <= 0) return;
+  const k = 1.0, w = 236, h = 84, x0 = 1040 - w, y0 = 262, e = eOut(clamp((t - A) / .45));
+  reset(); ctx.save(); ctx.globalAlpha = al;
+  ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4; ctx.fillStyle = 'rgba(255,255,255,.94)';
+  ctx.beginPath(); ctx.roundRect(x0 + w * (1 - e), y0, w * e, h, h / 2); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.beginPath(); ctx.roundRect(x0 + w * (1 - e), y0, w * e, h, h / 2); ctx.clip();
+  drawSSTLogo(ctx, x0 + 22 + 30.25 * k, y0 + 11, k, Object.assign(logoAnim(t, A + .15), { word: 0, sub: 0 }));
+  const tw = eOut(clamp((t - A - .5) / .4));
+  ctx.globalAlpha = al * tw; ctx.fillStyle = SST.ink; ctx.font = '900 31px Montserrat'; ctx.fillText('SANTÉ', x0 + 94 + 10 * (1 - tw), y0 + 45);
+  ctx.fillStyle = SST.sub; ctx.font = '700 13.5px Montserrat'; ctx.letterSpacing = '2px'; ctx.fillText('SANS TABOU', x0 + 95 + 10 * (1 - tw), y0 + 65);
+  ctx.restore(); reset();
+}
+function SEND(t) {      // 112,10 → 119,50 : carton final SST
+  navyBg(700);
+  const g = ctx.createLinearGradient(0, 1100, 0, H); g.addColorStop(0, 'rgba(16,42,132,0)'); g.addColorStop(1, 'rgba(16,42,132,.8)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  particles(t, .9);
+  const pc = seg(t, 112.14, 112.50), sc = pc < 1 ? lerp(.84, 1, eBack(pc)) : 1 + .012 * seg(t, 112.5, 119.5);
+  whiteCard(270, 300, 540, 660, 42, sc, eOut(clamp(pc * 2)));
+  drawSSTLogo(ctx, 540, 300 + (660 - 81 * 6.3) / 2 - 4, 6.3, logoAnim(t, 112.24));
+  ctx.restore();
+  const sw = seg(t, 116.30, 117.10); if (sw > 0 && sw < 1) sweep([270, 300, 540, 660, 42], eIO(sw), .55);
+  letters('SST CONSULTING', '800 54px Montserrat', 540, 1066, (t - 113.55) * FPS, 99, { spacing: 14, fill: C.gold, shadow: true, stagger: 1.2 });
+  reset(); const pl = eIO(seg(t, 114.30, 114.90)); ctx.fillStyle = goldGrad(0, 0, W, 0); ctx.fillRect(540 - 300 * pl, 1116, 600 * pl, 4);
+  const tx = (txt, font, y, a, col, sp = 0) => { const e = eOut(seg(t, a, a + .45)); ctx.save(); ctx.globalAlpha = e; ctx.font = font; ctx.letterSpacing = sp + 'px';
+    ctx.textAlign = 'center'; ctx.fillStyle = col; ctx.fillText(txt, 540 + sp / 2, y + 16 * (1 - e)); ctx.restore(); };
+  tx('ORGANISÉE PAR', '700 26px Montserrat', 1176, 114.86, '#C9D4FF', 8);
+  const la = eOut(seg(t, 115.00, 115.40)), ls = lerp(.94, 1, la), lw = 620 * .98, lh = 160 * .98, ly = 1212;
+  ctx.save(); ctx.globalAlpha = la; ctx.translate(540, ly + lh / 2); ctx.scale(ls, ls); ctx.translate(-540, -ly - lh / 2);
+  ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10; ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.roundRect(540 - lw / 2 - 18, ly - 14, lw + 36, lh + 28, 26); ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.drawImage(POSTER, Z.logo[0], Z.logo[1], 620, 160, 540 - lw / 2, ly, lw, lh);
+  ctx.strokeStyle = goldGrad(0, ly, W, ly + lh); ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(540 - lw / 2 - 18, ly - 14, lw + 36, lh + 28, 26); ctx.stroke();
+  ctx.restore();
+  tx('Formation · Samedi 5 décembre 2026', '700 40px Montserrat', 1486, 115.55, C.white);
+  tx('École Performic · Thiès', '600 34px Montserrat', 1540, 115.75, '#C9D4FF');
+}
+
+// ------------------------------------------------------------------ chronologie
+async function scene(t) {
+  if (t < 1.70) return S1(t);
+  if (t < 2.10) return wave(seg(t, 1.70, 2.10), async () => S1(t), async () => S2(t));
+  if (t < 4.49) return S2(t);
+  if (t < 4.63) return push(seg(t, 4.49, 4.63), async () => S2(t), async () => S2b(t), 0, 1100, 260);
+  if (t < 7.32) return S2b(t);
+  if (t < 10.08) return S4(t);
+  if (t < 12.50) return S5(t);
+  if (t < 12.83) return wave(seg(t, 12.50, 12.83), async () => S5(t), () => V(6, t));
+  if (t >= 45.75 && t < 46.09) return wave(seg(t, 45.75, 46.09), () => V(19, t), () => V(20, t));
+  if (t >= 67.98 && t < 70.84) return follyCard(t);
+  if (t >= 109.14 && t < 109.54) { await V(44, t); return V(45, t, { alpha: eIO(seg(t, 109.14, 109.54)) }); }
+  if (t >= 112.10) return SEND(t);
+  const s = EDL.plans.find(s => t >= s.t0 && t < s.t1);
+  return V(s.n, t);
+}
+function goldFlash(t, T) {   // flash doré 2 images + reflet de lumière
+  const fg = t >= T - .06 && t < T + .14 ? Math.max(0, 1 - Math.abs(t - T) / .1) : 0;
+  if (fg > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(233,208,111,${.95 * fg})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  const lk = seg(t, T, T + .44); if (lk > 0 && lk < 1) {
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .4 * Math.sin(Math.PI * lk);
+    const x = lerp(-300, 1400, eIO(lk)), rg = ctx.createRadialGradient(x, 700, 20, x, 700, 900);
+    rg.addColorStop(0, 'rgba(255,236,170,1)'); rg.addColorStop(.4, 'rgba(233,180,90,.6)'); rg.addColorStop(1, 'rgba(233,180,90,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+}
+function fx(t) {
+  const fw = Math.max(0, 1 - Math.abs(t - 4.56) / .075); if (fw > 0) { ctx.fillStyle = `rgba(255,255,255,${.92 * fw})`; ctx.fillRect(0, 0, W, H); }
+  goldFlash(t, 23.86); goldFlash(t, 90.04);
+}
+function texts(t) {
+  if (t >= 13.20 && t < 15.30) { const u = (t - 13.20) * FPS, v = (15.30 - t) * FPS, o = clamp(v / 8);
+    reset(); ctx.save(); ctx.globalAlpha = o; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 14;
+    words('École Performic · Thiès', '700 44px Montserrat', 64, 1540, u, 2, C.white, 22);
+    ctx.shadowColor = 'transparent'; ctx.globalAlpha = o; ctx.fillStyle = goldGrad(64, 0, 560, 0); ctx.fillRect(64, 1566, 480 * eOut(clamp(u / 12)), 5); ctx.restore(); }
+  synthe(t, 19.30, 21.00, 'Mot de bienvenue', 'Alliance des Entrepreneures de Thiès');
+  synthe(t, 24.20, 29.30, 'Dr Ndèye Khoudia Ndiaye', 'Pharmacienne · Coach en santé et bien-être', 'Hygiène');
+  synthe(t, 46.20, 48.55, 'Maîtresse de cérémonie', null);
+  synthe(t, 50.40, 53.95, 'Dr Gueye Mame Cheikh', 'Pharmacien · Écrivain · Coach', 'Gestion du stress');
+  synthe(t, 76.55, 80.30, 'M. Folly', 'Kinésithérapeute', 'Rééducation périnéale');   // sur le gros plan (plan 31)
+  if (t >= 82.00 && t < 84.40) pill('Questions – réponses', 64, 1420, (t - 82.00) * FPS, (84.40 - t) * FPS, { size: 36 });
+  if (t >= 109.60 && t < 112.10) { const a = clamp((112.10 - t) / .2);
+    ctx.save(); ctx.globalAlpha = a; reveal(SLOGAN[0], 850 - SLOGAN[0].height / 2, eIO(seg(t, 109.60, 110.60)));
+    reveal(SLOGAN[1], 990 - SLOGAN[1].height / 2, eIO(seg(t, 110.55, 111.55))); ctx.restore(); }
+  bug(t);
+}
+function post(t, i) {
+  reset();
+  const fi = 1 - seg(t, 0, .30); if (fi > 0) { ctx.fillStyle = `rgba(0,0,0,${fi})`; ctx.fillRect(0, 0, W, H); }
+  const d = t < 112.10 ? seg(t, 111.96, 112.10) : 1 - seg(t, 112.10, 112.24);
+  if (t > 111.8 && t < 112.3 && d > 0) { ctx.fillStyle = `rgba(7,24,87,${eIO(d)})`; ctx.fillRect(0, 0, W, H); }
+  const fb = seg(t, 118.70, 119.50); if (fb > 0) { ctx.fillStyle = `rgba(0,0,0,${eSine(fb)})`; ctx.fillRect(0, 0, W, H); }
+  ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .07; ctx.drawImage(GRAIN[i % GRAIN.length], 0, 0, W, H); ctx.restore();
+}
+async function renderFrame(t) {
+  const i = Math.round(t * FPS); t = i / FPS;
+  ctx = MAIN; reset(); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  await scene(t); reset(); fx(t); texts(t); post(t, i);
+}
+
+// ------------------------------------------------------------------ initialisation
+async function init() {
+  EDL = await (await fetch('../edl_v2.json')).json();
+  MAN = await (await fetch('../media/render/shots_v2/manifest.json')).json();
+  EDL.plans.forEach(s => SH[s.n] = s);
+  POSTER = await loadImg('../media/dropbox/photos/affiche_SST_crop.png');
+  for (const f of ['italic 700 52px Montserrat', '900 40px Montserrat', '800 40px Montserrat', '700 40px Montserrat', '600 40px Montserrat', '700 60px "Dancing Script"']) await document.fonts.load(f);
+  await document.fonts.ready;
+  POSTER_BG = canvas(W, H); { const x = POSTER_BG.getContext('2d'); const s = H / 1606 * 1.08;
+    x.filter = 'blur(38px)'; x.drawImage(POSTER, 540 - 642 * s, 960 - 803 * s, 1284 * s, 1606 * s); x.filter = 'none';
+    x.fillStyle = 'rgba(7,24,87,.62)'; x.fillRect(0, 0, W, H); }
+  VIGN = canvas(W, H); { const x = VIGN.getContext('2d'); const g = x.createRadialGradient(540, 900, 520, 540, 960, 1250);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.30)'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  SPARK = canvas(64, 64); { const x = SPARK.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,248,215,1)'); g.addColorStop(.18, 'rgba(240,214,120,.9)'); g.addColorStop(1, 'rgba(233,208,111,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
+  const r = rng(2026);
+  for (let k = 0; k < 4; k++) { const c = canvas(540, 960), x = c.getContext('2d'), im = x.createImageData(540, 960);
+    for (let j = 0; j < im.data.length; j += 4) { const v = 128 + (r() + r() + r() - 1.5) * 90; im.data[j] = im.data[j + 1] = im.data[j + 2] = v; im.data[j + 3] = 255; }
+    x.putImageData(im, 0, 0); GRAIN.push(c); }
+  for (let k = 0; k < 90; k++) PARTS.push({ x: r() * W, y: r() * H, v: .2 + r() * .8, s: 4 + r() * 12, a: .25 + r() * .75, f: .6 + r() * 1.6, ph: r() * 6.28 });
+  SLOGAN = [scriptLine('Prenez soin de vous,', 108, C.white), scriptLine('pour une vie saine et épanouie !', 84, 'gold')];
+  RETOUR = scriptLine('Retour en images', 84, 'gold');
+  window.READY = true;
+}
+init().catch(e => { console.error(e.stack || e); });
+</script></body></html>

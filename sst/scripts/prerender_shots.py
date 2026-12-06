@@ -6,6 +6,7 @@ look commun (LUT SST_Look_Navy_Gold.cube), ralenti par interpolation de mouvemen
 bidirectionnelle) si speed < 1. Les zooms (poussées, recadrages), voiles et flous sont faits au compositing (render/index.html).
 
 Usage (depuis sst/) : python3 scripts/prerender_shots.py edl_v1.json media/render/shots [n1 n2 ...]
+       (V2 : python3 scripts/prerender_shots.py edl_v2.json media/render/shots_v2 ; rushes du lot 2 « IMG_xxxx » lus dans media/lot2/)
 Sortie : <dossier>/sNN/f_0001.jpg … et <dossier>/manifest.json
 L'image k (0-based) d'un plan correspond au temps du film t0 + (k - H) / 30.
 """
@@ -27,10 +28,15 @@ def dur_of(f):
     return int(o.split(',')[0]) / FPS
 
 
+def src_of(s):   # (fichier, clé de correction primaire) : lot 1 = V_05-12-2026_HH_MM_SS, lot 2 = IMG_xxxx
+    if s['src'].startswith('IMG_'):
+        return f"media/lot2/{s['src']}.mov", s['src']
+    return f"media/dropbox/videos/{s['src']}.mov", s['src'][13:]
+
+
 def job(s, outroot):
     n, sp = s['n'], s.get('speed', 1.0)
-    src = f"media/dropbox/videos/{s['src']}.mov"
-    key = s['src'][13:]
+    src, key = src_of(s)
     nout = round((s['t1'] - s['t0']) * FPS)
     total = nout + 2 * H
     D = dur_of(src)
@@ -66,7 +72,7 @@ if __name__ == '__main__':
     edl = json.load(open(sys.argv[1])); outroot = sys.argv[2]
     only = set(map(int, sys.argv[3:]))
     os.makedirs(outroot, exist_ok=True)
-    shots = [s for s in edl['plans'] if s.get('src', '').startswith('V_') and (not only or s['n'] in only)]
+    shots = [s for s in edl['plans'] if s.get('src', '').startswith(('V_', 'IMG_')) and (not only or s['n'] in only)]
     mf = f'{outroot}/manifest.json'
     man = json.load(open(mf)) if os.path.exists(mf) else {}
     # les ralentis (les plus longs) d'abord
