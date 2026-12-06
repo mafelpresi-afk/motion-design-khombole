@@ -39,7 +39,7 @@ tombent sur la grille de mesures : les coupes principales seront placées sur ce
 
 ## Règles audio retenues
 
-- Musique sous les discours : **−18 à −20 dB** par rapport à la musique seule (baisse automatique déclenchée par la voix, attaque 120 ms, relâche 400 ms).
+- Musique sous les discours : **−15 dB** par rapport à la musique seule (baisse automatique déclenchée par la voix, attaque 120 ms, relâche 400 ms). Réglage retenu au mixage V1 : −20 dB faisait presque disparaître l'hymne (25 LU sous les voix).
 - Voix des intervenants : nettoyage du souffle et de la salle, filtre coupe-bas à 90 Hz, compression douce, cible ≈ −16 LUFS sur les extraits.
 - Mixage final : **−14 LUFS intégrés**, crête vraie ≤ −1 dBTP (normes Facebook, YouTube, Instagram et WhatsApp).
 - Version courte possible : on retire une phrase de 8 mesures (22,05 s), coupe invisible d'un temps fort à l'autre, ce qui donne 1 min 36 s.

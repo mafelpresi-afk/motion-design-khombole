@@ -50,7 +50,7 @@ La coupe musicale (32,13 s → 54,19 s, fondu de 40 ms) tombe **sous la voix de 
 | 6 | 00:12:25 → 00:15:18 | 2,76 s | `17_32_51` [0,20 → 2,96] | 100 % | Plan large du fond de salle, kakémono Alliance | Volet en vague (fin) | Bas gauche 13,20–15,30 : « École Performic · Thiès » + filet or | Ambiance salle −32 dB sous l'hymne | — | Poussée 100→108 % |
 | 7 | 00:15:18 → 00:17:20 | 2,07 s | `17_33_18` [1,80 → 3,87] | 100 % | Programme imprimé de la formation | Cut sur le temps | — | Hymne | — | Stabilisation + poussée 100→110 % |
 | 8 | 00:17:20 → 00:19:01 | 1,38 s | `17_29_11` [0,40 → 1,78] | 100 % | Participante attentive (foulard rose) | Cut sur le temps | — | Décalage audio (J-cut) : la voix de SB1 démarre à 18,50 | — | — |
-| 9 | 00:19:01 → 00:21:03 | 2,07 s | `17_23_28` [7,17 → 9,24] | 100 % | Mot de bienvenue : l'organisatrice | Cut sur le temps | Sous-titre : « Et tout d'abord, je vous remercie. » · Synthé 19,30–21,00 : « Mot de bienvenue » / [Nom], Alliance des Entrepreneures de Thiès | SB1a 17_23_28 [6,63–8,94] placé à 18,50 (synchro) · hymne baissé de −20 dB | — | — |
+| 9 | 00:19:01 → 00:21:03 | 2,07 s | `17_23_28` [7,17 → 9,24] | 100 % | Mot de bienvenue : l'organisatrice | Cut sur le temps | Sous-titre : « Et tout d'abord, je vous remercie. » · Synthé 19,30–21,00 : « Mot de bienvenue » / [Nom], Alliance des Entrepreneures de Thiès | SB1a 17_23_28 [6,63–8,94] placé à 18,50 (synchro) · hymne baissé de −15 dB | — | — |
 | 10 | 00:21:03 → 00:23:26 | 2,75 s | `17_23_28` [29,60 → 32,35] | 100 % | Organisatrice (suite), recadrée | Coupe franche dans le même plan masquée par un recadrage ×1,15 | Sous-titre : « Nous vous remercions pour votre présence. » | SB1b 17_23_28 [29,74–32,25] (synchro) · l'hymne remonte à 23,6 | — | Recadrage ×1,15 |
 
 ### Chapitre 3 · Dr Ndèye Khoudia Ndiaye
@@ -58,7 +58,7 @@ La coupe musicale (32,13 s → 54,19 s, fondu de 40 ms) tombe **sous la voix de 
 | # | TC entrée → sortie | Durée | Source [in → out] | Vitesse | Image | Transition d'entrée | Texte animé / sous-titre | Son | Effets sonores | Effets image |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 11 | 00:23:26 → 00:26:19 | 2,76 s | `17_30_17` [0,00 → 2,76] | 100 % | Dr Ndiaye en plan large devant sa diapositive | Flash doré 2 images + reflet lumineux | Synthé 24,20–29,30 : « Dr Ndèye Khoudia Ndiaye » (Montserrat Bold Italic 52) / « Pharmacienne · Coach en santé et bien-être » (or) + pastille « Présentation » | Hymne plein | Bruissement doux (−24 dB) | — |
-| 12 | 00:26:19 → 00:29:11 | 2,76 s | `17_30_32` [3,75 → 6,51] | 100 % | Dr Ndiaye au micro (début de SB2) | Cut sur le temps | Sous-titres SB2 (texte à valider) | SB2 17_30_32 [3,75–10,05] en continu de 26,62 à 32,92 · hymne −20 dB (la coupe musicale de 32,13 est masquée sous la voix) | — | — |
+| 12 | 00:26:19 → 00:29:11 | 2,76 s | `17_30_32` [3,75 → 6,51] | 100 % | Dr Ndiaye au micro (début de SB2) | Cut sur le temps | Sous-titres SB2 (texte à valider) | SB2 17_30_32 [3,75–10,05] en continu de 26,62 à 32,92 · hymne −15 dB (la coupe musicale de 32,13 est masquée sous la voix) | — | — |
 | 13 | 00:29:11 → 00:30:23 | 1,38 s | `17_29_39` [0,00 → 1,38] | 100 % | Plan de coupe : participante en gilet vert | Cut sur le temps | — | SB2 continue (L-cut) | — | — |
 | 14 | 00:30:23 → 00:32:28 | 2,16 s | `17_30_32` [7,89 → 10,05] | 100 % | Dr Ndiaye au micro (fin de SB2) | Cut sur le temps | — | SB2 (synchro) | — | — |
 | 15 | 00:32:28 → 00:35:25 | 2,90 s | `17_43_02` [0,10 → 3,00] | 100 % | Dr Ndiaye en pied, geste vers l'écran | Cut sur le temps | — | Hymne remonte · voix en direct −30 dB | — | — |
@@ -71,10 +71,10 @@ La coupe musicale (32,13 s → 54,19 s, fondu de 40 ms) tombe **sous la voix de 
 
 | # | TC entrée → sortie | Durée | Source [in → out] | Vitesse | Image | Transition d'entrée | Texte animé / sous-titre | Son | Effets sonores | Effets image |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 20 | 00:45:28 → 00:48:20 | 2,76 s | `17_43_02` [21,35 → 22,73] | 50 % | Plan de coupe pendant que la voix de Dr Ndiaye remercie ses intervenants | Volet en vague | Sous-titre : « …d'avoir accepté mon invitation : » | SB3 17_26_23 [0,00–9,24] placé de 45,92 à 55,16 · hymne −20 dB | — | Ralenti 50 %. On évite l'image de 17_26_23 entre 0 et 2,5 s, où le vidéoprojecteur teinte Dr Ndiaye en vert : seule sa voix est utilisée |
+| 20 | 00:45:28 → 00:48:20 | 2,76 s | `17_43_02` [21,35 → 22,73] | 50 % | Plan de coupe pendant que la voix de Dr Ndiaye remercie ses intervenants | Volet en vague | Sous-titre : « …d'avoir accepté mon invitation : » | SB3 17_26_23 [0,00–9,24] placé de 45,92 à 55,16 · hymne −15 dB | — | Ralenti 50 %. On évite l'image de 17_26_23 entre 0 et 2,5 s, où le vidéoprojecteur teinte Dr Ndiaye en vert : seule sa voix est utilisée |
 | 21 | 00:48:20 → 00:51:13 | 2,76 s | Carton (affiche) | — | Carte M. Folly (portrait de l'affiche) | Entrée latérale verte | « M. Folly » / « Kinésithérapeute » + pastille « Rééducation périnéale » · sous-titre SB3 : « Monsieur Folly, qui est kinésithérapeute… » (à valider) | SB3 continue (sa voix présente M. Folly) | — | Fond vert #2C6128 → #8BBD3D, poussée 100→106 % |
 | 22 | 00:51:13 → 00:55:09 | 3,86 s | Carton (affiche) | — | Carte Dr Gueye (portrait de l'affiche) | Entrée latérale bleue | « Dr Gueye Mame Cheikh » / « Pharmacien, écrivain, coach en développement personnel et art oratoire » · sous-titre : « …et Dr Gueye, qui est aussi mon promotionnaire. » (à valider) | SB3 se termine à 55,16 | — | Fond bleu #102A84 → #477FE9 |
-| 23 | 00:55:09 → 00:59:21 | 4,41 s | `17_53_44` [8,70 → 13,11] | 100 % | La maîtresse de cérémonie annonce Dr Gueye | Cut sur le temps | Synthé : « Maîtresse de cérémonie » / [Nom] · sous-titre : « Nous allons donner la parole à Docteur Gueye, pharmacien, coach et écrivain. » | SB4 17_53_44 [8,70–16,70] placé de 55,30 à 63,30 · hymne −20 dB | — | — |
+| 23 | 00:55:09 → 00:59:21 | 4,41 s | `17_53_44` [8,70 → 13,11] | 100 % | La maîtresse de cérémonie annonce Dr Gueye | Cut sur le temps | Synthé : « Maîtresse de cérémonie » / [Nom] · sous-titre : « Nous allons donner la parole à Docteur Gueye, pharmacien, coach et écrivain. » | SB4 17_53_44 [8,70–16,70] placé de 55,30 à 63,30 · hymne −15 dB | — | — |
 | 24 | 00:59:21 → 01:03:09 | 3,59 s | `17_54_21` [0,00 → 1,79] | 50 % | Dr Gueye, micro en main (portrait au ralenti) | Cut sur le temps | Synthé : « Dr Gueye Mame Cheikh » / « Pharmacien · Écrivain · Coach » + pastille « Gestion du stress » · sous-titre : « Il va nous parler de la gestion du stress. » | SB4 continue (L-cut : on le voit pendant qu'on l'annonce) | — | Ralenti 50 % sur [0,00–1,80], où il ne parle pas : pas de faux synchronisme labial. Stabilisation |
 | 25 | 01:03:09 → 01:05:07 | 1,92 s | `17_43_42` [0,90 → 2,82] | 100 % | Dépliant « Maison du Kiné » (rééducation périnéale, Thiès), si lien avec M. Folly confirmé | Cut sur le temps | Pastille verte : « Rééducation périnéale » | Hymne remonte | — | Rotation de 90° dans le sens horaire : le dépliant devient vertical et remplit le cadre 9:16. Poussée 100→110 %. Ne pas s'attarder sur les numéros de téléphone |
 | 26 | 01:05:07 → 01:07:29 | 2,76 s | `17_43_02` [6,10 → 7,48] | 50 % | Ralenti : la table des intervenants | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
@@ -84,9 +84,9 @@ La coupe musicale (32,13 s → 54,19 s, fondu de 40 ms) tombe **sous la voix de 
 | # | TC entrée → sortie | Durée | Source [in → out] | Vitesse | Image | Transition d'entrée | Texte animé / sous-titre | Son | Effets sonores | Effets image |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 27 | 01:07:29 → 01:10:22 | 2,76 s | `17_43_02` [13,00 → 14,38] | 50 % | Ralenti : panoramique sur l'assistance | Filé dans le sens du panoramique | Petit titre en haut : « ÉCHANGES » (Montserrat ExtraBold 40, or, interlettrage +300) | Hymne plein | Souffle (−22 dB) | Ralenti 50 % |
-| 28 | 01:10:22 → 01:14:16 | 3,81 s | `17_54_40` [2,14 → 5,95] | 100 % | Une participante prend la parole | Cut sur le temps | Sous-titre : « Je vous remercie pour cette initiative. » | SB5 17_54_40 [2,60–5,95] placé à 71,20 · hymne −18 dB | — | Retrait de la dominante magenta |
+| 28 | 01:10:22 → 01:14:16 | 3,81 s | `17_54_40` [2,14 → 5,95] | 100 % | Une participante prend la parole | Cut sur le temps | Sous-titre : « Je vous remercie pour cette initiative. » | SB5 17_54_40 [2,60–5,95] placé à 71,20 · hymne −14 dB | — | Retrait de la dominante magenta |
 | 29 | 01:14:16 → 01:16:08 | 1,70 s | `17_43_02` [20,50 → 21,35] | 50 % | Ralenti : participantes attentives | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
-| 30 | 01:16:08 → 01:19:00 | 2,76 s | `17_55_19` [2,00 → 4,76] | 100 % | Question d'une participante (gros plan) | Cut sur le temps | Pastille : « Questions – réponses » | Sa voix −24 dB sous l'hymne −10 dB (ambiance, sans sous-titre) | — | Retrait du magenta |
+| 30 | 01:16:08 → 01:19:00 | 2,76 s | `17_55_19` [2,00 → 4,76] | 100 % | Question d'une participante (gros plan) | Cut sur le temps | Pastille : « Questions – réponses » | Sa voix en ambiance sous l'hymne baissé de −5 dB (sans sous-titre) | — | Retrait du magenta |
 | 31 | 01:19:00 → 01:21:23 | 2,76 s | `17_32_51` [8,30 → 9,68] | 50 % | Ralenti : des participantes se lèvent | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
 | 32 | 01:21:23 → 01:24:16 | 2,76 s | `17_43_02` [23,50 → 24,88] | 50 % | Ralenti : rangée de participantes | Cut sur le temps | — | Hymne | — | Ralenti 50 % |
 | 33 | 01:24:16 → 01:27:08 | 2,75 s | `17_53_38` [2,20 → 3,58] | 50 % | Ralenti : applaudissements | Cut sur le temps | — | Applaudissements réels −20 dB sous l'hymne | — | Ralenti 50 % ; stabilisation forte |
@@ -126,14 +126,14 @@ Le synchronisme labial est respecté partout. Quand une voix continue sur un aut
 | Piste | Contenu | Traitement | Niveau |
 |---|---|---|---|
 | A1 Voix | SB1 à SB5 | Coupe-bas 90 Hz · débruitage spectral modéré (−10 dB ; −15 dB pour SB1 et SB3, sans micro) · réduction de réverbération 30 % · égaliseur −2 dB à 300 Hz, +2 dB à 3 kHz · compresseur 3:1 (seuil −24 dB) · fondus de 3 images à chaque coupe | **−16 LUFS** court terme |
-| A2 Son direct | Ambiance de salle, applaudissements (`17_53_38`), voix de la participante (`17_55_19`) | Coupe-bas 80 Hz | −30 à −20 dB |
-| A3 Musique | `sst/media/music/hymne_court_96s.wav` (version montée) | Égaliseur léger (+1,5 dB à 10 kHz, sa source est en mono à 72 kb/s), léger élargissement stéréo | −18 dB seule · **baisse automatique de −20 dB sous la voix** (attaque 120 ms, relâche 400 ms) |
+| A2 Son direct | Ambiance de salle (plan 6), voix en direct de Dr Ndiaye (plans 15 et 17), voix de la participante (`17_55_19`), applaudissements (`17_53_38`) | Coupe-bas 80 Hz | −34 à −21 LUFS |
+| A3 Musique | `sst/media/music/hymne_court_96s.wav` (version montée) | Égaliseur léger (+1,5 dB à 10 kHz, sa source est en mono à 72 kb/s), léger élargissement stéréo | −18 LUFS seule · **baisse automatique de −15 dB sous la voix** (attaque 120 ms, relâche 400 ms ; −14 dB sous SB5 ; −5 dB sous la question du plan 30, laissée en ambiance) |
 | A4 Effets | Voir le tableau suivant | — | −26 à −18 dB |
 | Master | — | Limiteur | **−14 LUFS intégrés, crête ≤ −1 dBTP** |
 
-*Premiere Pro* : Son essentiel → Musique → Atténuation (« Ducking ») sur la piste Voix, sensibilité 6, réduction −20 dB, fondus 400 ms.
+*Premiere Pro* : Son essentiel → Musique → Atténuation (« Ducking ») sur la piste Voix, sensibilité 6, réduction −15 dB, fondus 400 ms.
 *DaVinci Resolve* : Fairlight → compresseur de la piste Musique en « side-chain » sur la piste Voix.
-*CapCut* : réduire manuellement le volume de la musique à 15–20 % sur la durée de chaque extrait de voix.
+*CapCut* : réduire manuellement le volume de la musique à environ 18 % (−15 dB) sur la durée de chaque extrait de voix.
 
 ### Effets sonores
 
@@ -224,9 +224,9 @@ Pas de recadrage : on n'agrandit pas une vidéo verticale de ×1,78.
 
 | Livrable | Réglages |
 |---|---|
-| `SST_Aftermovie_2026_9x16.mp4` | 1080 × 1920, 30 i/s, H.264 High, débit variable 2 passes à 16 Mb/s (pointe 20), AAC 320 kb/s 48 kHz stéréo, −14 LUFS |
+| `SST_Aftermovie_2026_9x16.mp4` | 1080 × 1920, 30 i/s, H.264 High, débit variable 2 passes à 7,5 Mb/s (pointe 10 ; fichier de 94 Mo, sous la limite de 100 Mo de GitHub), AAC 320 kb/s 48 kHz stéréo, −14 LUFS. Master à 16 Mb/s possible avec `VBR=16M MAXR=20M BUF=32M bash scripts/encode.sh` |
 | `SST_Aftermovie_2026_16x9.mp4` | 1920 × 1080, mêmes réglages |
-| `SST_Aftermovie_2026_WhatsApp.mp4` | 720 × 1280, 4 Mb/s (moins de 16 Mo pour les statuts) |
+| `SST_Aftermovie_2026_WhatsApp.mp4` | 720 × 1280, environ 1,2 Mb/s vidéo + AAC 128 kb/s, pour rester sous 16 Mo (1 min 36 s) |
 
 ## 10. Ce qui manque, et la version longue de 1 min 58 s
 
@@ -245,3 +245,21 @@ Avec ces médias, le chapitre 4 passe à deux phrases musicales (44 s : une pour
 - Le dépliant « Maison du Kiné » est-il celui de M. Folly, et peut-on le montrer ?
 - Les mots de SB2 et SB3, à valider à l'écoute.
 - Les logos en haute définition, et l'affiche originale du graphiste.
+
+## 11. Rendu de la V1 (9:16)
+
+**Fichier :** `output/SST_Aftermovie_2026_9x16.mp4` (1080 × 1920, 30 i/s, 1 min 36 s), plus `output/SST_Aftermovie_2026_WhatsApp.mp4` (720 × 1280, moins de 16 Mo).
+
+| Étape | Script | Ce qu'il fait |
+|---|---|---|
+| 1. Prérendu des plans | `scripts/prerender_shots.py` | Pour chacun des 28 plans vidéo : extrait exact du rush avec 10 images de marge de chaque côté pour les transitions, rotation du dépliant, stabilisation vid.stab des plans 7, 24 et 33, correction primaire puis LUT SST, ralentis par interpolation de mouvement (compensation bidirectionnelle) |
+| 2. Habillage et montage image | `render/index.html` + `render/render.js` | Compositing image par image : cartons de l'affiche, vagues, flash, filés, fondus, poussées et recadrages, synthés, pastilles, titres, sous-titres, slogan, carton final, grain léger |
+| 3. Mixage | `scripts/mix_audio.py` | Voix SB1 → SB5 nettoyées, à −16 LUFS avant master, son direct, hymne avec baisse automatique de −15 dB sous les voix, effets synthétisés, master à −14 LUFS et −1 dBTP |
+| 4. Encodage | `scripts/encode.sh` | H.264 High en 2 passes (16 Mb/s), Rec.709, AAC 320 kb/s, version WhatsApp |
+
+Tout est rejouable dans l'ordre. Une correction (texte, nom, minutage) se fait dans `render/index.html` ou `edl_v1.json`, puis on relance les étapes 2 et 4. Seul un changement de plan vidéo demande l'étape 1.
+
+**Choix provisoires de la V1, à valider :**
+- Synthé du mot de bienvenue : « Mot de bienvenue · Alliance des Entrepreneures de Thiès », sans nom. Synthé « Maîtresse de cérémonie », sans nom.
+- Sous-titres de SB2 et SB3 : meilleure transcription disponible.
+- Dr Gueye (`17_54_21`) et le dépliant « Maison du Kiné » sont montrés comme prévu au plan.

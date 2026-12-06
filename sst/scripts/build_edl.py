@@ -47,7 +47,7 @@ add(C2, 17.66, 19.04, 'Participante attentive (foulard rose)', '17_29_11', 0.40,
     audio='Décalage audio (J-cut) : la voix de SB1 démarre à 18,50', fx='—')
 add(C2, 19.04, 21.11, 'Mot de bienvenue : l\'organisatrice', '17_23_28', 7.17,
     texte='Sous-titre : « Et tout d\'abord, je vous remercie. » · Synthé 19,30–21,00 : « Mot de bienvenue » / [Nom], Alliance des Entrepreneures de Thiès',
-    audio='SB1a 17_23_28 [6,63–8,94] placé à 18,50 (synchro) · hymne baissé de −20 dB', fx='—')
+    audio='SB1a 17_23_28 [6,63–8,94] placé à 18,50 (synchro) · hymne baissé de −15 dB', fx='—')
 add(C2, 21.11, 23.86, 'Organisatrice (suite), recadrée', '17_23_28', 29.60, trans='Coupe franche dans le même plan masquée par un recadrage ×1,15',
     texte='Sous-titre : « Nous vous remercions pour votre présence. »', audio='SB1b 17_23_28 [29,74–32,25] (synchro) · l\'hymne remonte à 23,6',
     fx='Recadrage ×1,15')
@@ -56,7 +56,7 @@ add(C3, 23.86, 26.62, 'Dr Ndiaye en plan large devant sa diapositive', '17_30_17
     texte='Synthé 24,20–29,30 : « Dr Ndèye Khoudia Ndiaye » (Montserrat Bold Italic 52) / « Pharmacienne · Coach en santé et bien-être » (or) + pastille « Présentation »',
     audio='Hymne plein', sfx='Bruissement doux (−24 dB)')
 add(C3, 26.62, 29.38, 'Dr Ndiaye au micro (début de SB2)', '17_30_32', 3.75,
-    texte='Sous-titres SB2 (texte à valider)', audio='SB2 17_30_32 [3,75–10,05] en continu de 26,62 à 32,92 · hymne −20 dB (la coupe musicale de 32,13 est masquée sous la voix)')
+    texte='Sous-titres SB2 (texte à valider)', audio='SB2 17_30_32 [3,75–10,05] en continu de 26,62 à 32,92 · hymne −15 dB (la coupe musicale de 32,13 est masquée sous la voix)')
 add(C3, 29.38, 30.76, 'Plan de coupe : participante en gilet vert', '17_29_39', 0.00, audio='SB2 continue (L-cut)')
 add(C3, 30.76, 32.92, 'Dr Ndiaye au micro (fin de SB2)', '17_30_32', 7.89, audio='SB2 (synchro)')
 add(C3, 32.92, 35.82, 'Dr Ndiaye en pied, geste vers l\'écran', '17_43_02', 0.10, audio='Hymne remonte · voix en direct −30 dB')
@@ -67,7 +67,7 @@ add(C3, 43.17, 45.92, 'Ralenti : de la salle vers l\'estrade', '17_32_51', 4.00,
     fx='Ralenti 50 % par interpolation de mouvement (optical flow)')
 # ---------------- 4. INTERVENANTS ----------------
 add(C4, 45.92, 48.68, 'Plan de coupe pendant que la voix de Dr Ndiaye remercie ses intervenants', '17_43_02', 21.35, speed=0.5, trans='Volet en vague',
-    texte='Sous-titre : « …d\'avoir accepté mon invitation : »', audio='SB3 17_26_23 [0,00–9,24] placé de 45,92 à 55,16 · hymne −20 dB',
+    texte='Sous-titre : « …d\'avoir accepté mon invitation : »', audio='SB3 17_26_23 [0,00–9,24] placé de 45,92 à 55,16 · hymne −15 dB',
     fx='Ralenti 50 %. On évite l\'image de 17_26_23 entre 0 et 2,5 s, où le vidéoprojecteur teinte Dr Ndiaye en vert : seule sa voix est utilisée')
 add(C4, 48.68, 51.44, 'Carte M. Folly (portrait de l\'affiche)', zone='folly', trans='Entrée latérale verte',
     texte='« M. Folly » / « Kinésithérapeute » + pastille « Rééducation périnéale » · sous-titre SB3 : « Monsieur Folly, qui est kinésithérapeute… » (à valider)',
@@ -77,7 +77,7 @@ add(C4, 51.44, 55.30, 'Carte Dr Gueye (portrait de l\'affiche)', zone='gueye', t
     audio='SB3 se termine à 55,16', fx='Fond bleu #102A84 → #477FE9')
 add(C4, 55.30, 59.71, 'La maîtresse de cérémonie annonce Dr Gueye', '17_53_44', 8.70,
     texte='Synthé : « Maîtresse de cérémonie » / [Nom] · sous-titre : « Nous allons donner la parole à Docteur Gueye, pharmacien, coach et écrivain. »',
-    audio='SB4 17_53_44 [8,70–16,70] placé de 55,30 à 63,30 · hymne −20 dB')
+    audio='SB4 17_53_44 [8,70–16,70] placé de 55,30 à 63,30 · hymne −15 dB')
 add(C4, 59.71, 63.30, 'Dr Gueye, micro en main (portrait au ralenti)', '17_54_21', 0.00, speed=0.5,
     texte='Synthé : « Dr Gueye Mame Cheikh » / « Pharmacien · Écrivain · Coach » + pastille « Gestion du stress » · sous-titre : « Il va nous parler de la gestion du stress. »',
     audio='SB4 continue (L-cut : on le voit pendant qu\'on l\'annonce)',
@@ -90,11 +90,11 @@ add(C4, 65.22, 67.98, 'Ralenti : la table des intervenants', '17_43_02', 6.10, s
 add(C5, 67.98, 70.74, 'Ralenti : panoramique sur l\'assistance', '17_43_02', 13.00, speed=0.5, trans='Filé dans le sens du panoramique',
     texte='Petit titre en haut : « ÉCHANGES » (Montserrat ExtraBold 40, or, interlettrage +300)', audio='Hymne plein', sfx='Souffle (−22 dB)', fx='Ralenti 50 %')
 add(C5, 70.74, 74.55, 'Une participante prend la parole', '17_54_40', 2.14,
-    texte='Sous-titre : « Je vous remercie pour cette initiative. »', audio='SB5 17_54_40 [2,60–5,95] placé à 71,20 · hymne −18 dB',
+    texte='Sous-titre : « Je vous remercie pour cette initiative. »', audio='SB5 17_54_40 [2,60–5,95] placé à 71,20 · hymne −14 dB',
     fx='Retrait de la dominante magenta')
 add(C5, 74.55, 76.25, 'Ralenti : participantes attentives', '17_43_02', 20.50, speed=0.5, audio='Hymne', fx='Ralenti 50 %')
 add(C5, 76.25, 79.01, 'Question d\'une participante (gros plan)', '17_55_19', 2.00,
-    texte='Pastille : « Questions – réponses »', audio='Sa voix −24 dB sous l\'hymne −10 dB (ambiance, sans sous-titre)', fx='Retrait du magenta')
+    texte='Pastille : « Questions – réponses »', audio='Sa voix en ambiance sous l\'hymne baissé de −5 dB (sans sous-titre)', fx='Retrait du magenta')
 add(C5, 79.01, 81.77, 'Ralenti : des participantes se lèvent', '17_32_51', 8.30, speed=0.5, audio='Hymne', fx='Ralenti 50 %')
 add(C5, 81.77, 84.53, 'Ralenti : rangée de participantes', '17_43_02', 23.50, speed=0.5, audio='Hymne', fx='Ralenti 50 %')
 add(C5, 84.53, 87.28, 'Ralenti : applaudissements', '17_53_38', 2.20, speed=0.5, audio='Applaudissements réels −20 dB sous l\'hymne',
