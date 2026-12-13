@@ -1,13 +1,15 @@
-# Facture client — vente de vêtements
+# Factures — vente de vêtements et shooting de lancement
 
-Modèle de facture à remplir pour la vente de vêtements (lancement de collection, précommandes, ventes en boutique).
+Deux modèles à remplir, dans le même style, à ouvrir dans un navigateur (Chrome, Safari, Edge…).
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | La facture à remplir : ouvrez-la dans un navigateur (Chrome, Safari, Edge…) |
-| `exemple-facture.pdf` | Exemple de PDF tel que le client le reçoit (client et articles fictifs) |
+| `index.html` | Facture client pour la vente de vêtements (lancement de collection, précommandes, boutique) |
+| `exemple-facture.pdf` | Exemple de PDF vêtements tel que le client le reçoit (client et articles fictifs) |
+| `shooting.html` | Facture, devis ou facture proforma pour les prestations d'un shooting photo / vidéo |
+| `exemple-facture-shooting.pdf` | Exemple de PDF shooting (client, prix et conditions fictifs) |
 
-## Ce que fait la facture
+## Facture vêtements (`index.html`)
 
 - **En-tête de la marque** : logo (bouton « Ajouter votre logo »), nom, adresse, téléphone / WhatsApp, Instagram, NINEA / RCCM.
   Ces informations restent enregistrées dans le navigateur pour les factures suivantes.
@@ -22,3 +24,17 @@ Modèle de facture à remplir pour la vente de vêtements (lancement de collecti
   « Imprimer », « Nouvelle facture ». Une suppression ou une nouvelle facture peut être annulée pendant quelques secondes.
 
 Le téléchargement du PDF a besoin d'une connexion internet (deux bibliothèques chargées depuis cdnjs : html2canvas 1.4.1 et jsPDF 2.5.1).
+
+## Facture shooting (`shooting.html`)
+
+- **Type de document** : Facture, Devis ou Facture proforma (« Arrêté le présent devis… » s'adapte).
+- **En-tête** : studio ou photographe (logo, coordonnées, NINEA / RCCM), numéro `SH-2026-001`, date du document,
+  date et lieu du shooting, objet.
+- **Client** : marque, contact, adresse.
+- **Prestations** : désignation, unité (jour, photo, personne, forfait…), quantité, prix unitaire.
+  Des boutons ajoutent en un clic les prestations courantes avec un prix indicatif à ajuster : photographe (journée ou demi-journée),
+  retouche photo, vidéo reel, mannequin, maquillage et coiffure, stylisme, location du lieu, transport, heure supplémentaire.
+- **Livrables et droits** : nombre de photos et vidéos livrées, délai de livraison, droits d'utilisation des images (supports, durée).
+- **Totaux en FCFA** : sous-total, remise (%), TVA 18 % optionnelle, total, acompte (bouton « 50 % ») et reste à payer, montant en lettres.
+- **Conditions** : texte modifiable (acompte, report, annulation, heures supplémentaires) et case « Bon pour accord » à signer.
+- Mêmes boutons que la facture vêtements : PDF A4, récapitulatif WhatsApp, impression, nouveau document avec annulation possible.

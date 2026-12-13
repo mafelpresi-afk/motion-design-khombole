@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facture shooting photo</title>
+<meta name="claude:search" content="Modèle de facture ou de devis à remplir pour un shooting photo et vidéo : studio ou photographe, client, date et lieu du shooting, prestations (photographe, retouches, vidéo, mannequins, maquillage, lieu) avec unité, quantité et prix en francs CFA, livrables, délai et droits d'utilisation des images. Remise, TVA, acompte de 50 % et reste à payer se calculent tout seuls, avec le montant en lettres, puis le document se télécharge en PDF ou se copie pour WhatsApp. Feuille blanche sur fond indigo avec bandeau à motifs inspiré du wax.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#23245f,#12123a);--soft:light-dark(#d9d8f0,#c4c3e4);--ind:#23245f;--acc:#e0336f;--ink:#17172b;--mute:#5f5e78;--line:#e4e2ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.5 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+.bar{max-width:calc(820px + 2 * max(3vw,12px));margin:0 auto;padding:clamp(24px,4vw,44px) max(3vw,12px) 22px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;justify-content:space-between}
+h1{font:600 clamp(32px,5vw,46px)/1.05 'Bodoni Moda',Georgia,serif;margin:0}
+.bar p{margin:8px 0 0;color:var(--soft);max-width:58ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #ffffff66;background:transparent;color:#fff;cursor:pointer}
+button:hover{background:#ffffff1a}
+button.pri{background:var(--acc);border-color:var(--acc);font-weight:700}
+button.pri:hover{background:#c92a60}
+button:disabled{opacity:.6;cursor:progress}
+:focus-visible{outline:3px solid #ff9fc0;outline-offset:2px}
+main{padding:0 max(3vw,12px) 40px}
+.note{max-width:820px;margin:14px auto 0;color:var(--soft);font-size:14px}
+#copybox{max-width:820px;margin:14px auto 0;display:none}
+#copybox textarea{width:100%;min-height:220px;font:15px/1.45 'DM Sans',sans-serif;border-radius:8px;padding:12px;border:0}
+#copybox.on{display:block}
+
+/* ——— La feuille (toujours papier blanc) ——— */
+#sheet{max-width:820px;margin:0 auto;background:#fff;color:var(--ink);border-radius:6px;box-shadow:0 30px 60px -24px #000a;overflow:hidden;color-scheme:light}
+.wax{display:block;width:100%;height:26px}
+.in{padding:28px clamp(16px,4.5vw,44px) 30px}
+#sheet input,#sheet select,#sheet textarea{font:inherit;font-size:16px;color:inherit;background:transparent;border:0;border-bottom:1px dashed transparent;border-radius:0;padding:3px 2px;width:100%;margin:0}
+#sheet input:hover,#sheet textarea:hover,#sheet select:hover{border-bottom-color:#c8c5da}
+#sheet input:focus,#sheet textarea:focus,#sheet select:focus{outline:2px solid var(--acc);outline-offset:1px;background:#fff3f7}
+#sheet ::placeholder{color:#a4a2b9}
+#sheet input[type=number]{-moz-appearance:textfield;appearance:textfield}
+#sheet input::-webkit-outer-spin-button,#sheet input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px 32px;align-items:start}
+.brand .ln{color:var(--mute);font-size:15px}
+.logo{width:76px;height:76px;border:1.5px dashed #c8c5da;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--mute);cursor:pointer;overflow:hidden;margin-bottom:8px;text-align:center;line-height:1.2}
+.logo.has{border:0;border-radius:8px}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.logo input{display:none}
+#rmlogo{min-height:30px;padding:0 12px;font-size:13px;color:var(--mute);border-color:#d8d6e6;margin:0 0 8px}
+#rmlogo[hidden]{display:none}
+#sheet .bname{font:600 28px/1.15 'Bodoni Moda',Georgia,serif;color:var(--ind)}
+.meta{text-align:right}
+#sheet .dtype{font:600 clamp(30px,5vw,40px)/1.1 'Bodoni Moda',Georgia,serif;color:var(--ind);appearance:none;-webkit-appearance:none;cursor:pointer;text-align:right;text-align-last:right;padding-right:0}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;margin-top:10px}
+.kv label{font-size:13px;color:var(--mute)}
+#sheet .kv input{text-align:right;font-weight:500}
+.cli{margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 28px;padding:14px 16px;background:#f5f4fa;border-radius:8px}
+h2{grid-column:1/-1;font-size:13px;font-weight:700;color:var(--acc);margin:0 0 2px}
+#sheet .cli .cname{font-weight:700;font-size:18px}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th{font-size:13px;font-weight:700;color:var(--ind);text-align:left;padding:8px 4px;border-bottom:2px solid var(--ind)}
+td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.r,#sheet .r{text-align:right}
+.c,#sheet .c{text-align:center}
+.amt{font-weight:500;white-space:nowrap}
+.w-u{width:96px}.w-q{width:56px}.w-p{width:110px}.w-m{width:124px}.w-x{width:44px}
+.del{width:36px;min-height:36px;padding:0;border-radius:50%;border:0;color:#9b98b4;font-size:22px;line-height:1}
+.del:hover{background:#fde6ee;color:var(--acc)}
+.adds{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.adds button{color:var(--ind);border:1.5px dashed #c8c5da;background:#fff;font-weight:700}
+.adds button.chip{font-weight:500;font-size:14px;min-height:38px;padding:0 14px}
+.adds button:hover{border-color:var(--ind);background:#f5f4fa}
+.livr{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:8px}
+.livr label{font-size:13px;color:var(--mute)}
+#sheet textarea.dsc{resize:none;overflow:hidden;field-sizing:content;line-height:1.4;display:block}
+.bot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px 36px;margin-top:24px;align-items:start}
+.tot{display:grid;gap:2px}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;font-size:15px}
+.tr>span:last-child{white-space:nowrap;font-weight:500;flex:none}
+.tr>label,.tr>span:first-child{flex:1 1 auto}
+#r-rem>label{white-space:nowrap}
+.tr .il{display:inline-block;width:48px;text-align:center;font-weight:700}
+#sheet .tr .il{width:48px;border-bottom-color:#c8c5da}
+#sheet .tr .ilw{width:100px;text-align:right}
+#sheet .tr input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);vertical-align:-4px;margin-right:6px}
+#half{min-height:30px;padding:0 10px;font-size:13px;color:var(--acc);border-color:#f3b3c8;margin-left:6px}
+#half:hover{background:#fde6ee}
+.big{background:var(--ind);color:#fff;border-radius:6px;padding:12px 14px;margin:6px 0 4px;font-size:16px}
+.big span:last-child{font:600 24px/1.1 'Bodoni Moda',Georgia,serif}
+.rest{font-weight:700;color:var(--acc);font-size:17px}
+.pay{display:grid;gap:6px}
+#sheet .pay select{border-bottom:1px solid #c8c5da;font-weight:500;max-width:260px}
+#sheet .pay textarea{resize:vertical;min-height:120px;field-sizing:content;color:var(--mute);font-size:15px;border:1px dashed #d9d7e6;border-radius:6px;padding:8px}
+.sign{margin-top:8px;height:92px;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;color:var(--mute);max-width:260px}
+.words{margin:22px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.words b{font-weight:700}
+
+/* Version figée pour le PDF */
+#host{position:fixed;left:0;top:0;width:794px;z-index:40}
+#host #sheet{width:794px;max-width:none;border-radius:0;box-shadow:none}
+.fz{display:block;padding:3px 2px;min-height:1.5em;white-space:pre-wrap}
+.tr .fz.il,.tr .fz{display:inline;padding:0;min-height:0;width:auto}
+#busy{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;place-items:center;font:600 24px 'Bodoni Moda',Georgia,serif;color:#fff}
+#busy.on{display:grid}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:999px;padding:8px 8px 8px 20px;display:none;align-items:center;gap:12px;box-shadow:0 12px 30px #0006;z-index:60;max-width:calc(100% - 32px);font-size:15px}
+#toast.on{display:flex}
+#toast button{color:var(--acc);border-color:var(--acc);min-height:36px;font-weight:700}
+#toast button[hidden]{display:none}
+
+@media(max-width:640px){
+ .top,.bot,.cli{grid-template-columns:minmax(0,1fr)}
+ .livr{grid-template-columns:minmax(0,1fr)}
+ .livr label{margin-top:6px}
+ .meta{text-align:left}
+ #sheet .dtype{text-align:left;text-align-last:left}
+ #sheet .kv input{text-align:left}
+ .sign,#sheet .pay select{max-width:none}
+}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-size:13px;color:var(--mute);padding-top:5px}.stack td:empty{display:none}#sheet .stack .r,#sheet .stack .c{text-align:left}.stack tr{position:relative}.stack td.w-x{position:absolute;top:6px;right:0;padding:0}.stack td:first-child{padding-inline-end:40px}.w-u,.w-q,.w-p,.w-m,.w-x{width:auto}}
+@media print{
+ body{background:#fff}
+ .bar,.note,.noprint,#toast,#copybox{display:none!important}
+ main{padding:0}
+ #sheet{box-shadow:none;max-width:none;border-radius:0}
+ #sheet ::placeholder{color:transparent}
+ .logo:not(.has){display:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="bar">
+ <div>
+  <h1>Facture shooting</h1>
+  <p>Prestations du shooting de lancement : remplissez la feuille, l'acompte, le reste à payer et la somme en lettres se calculent tout seuls.</p>
+ </div>
+ <div class="acts">
+  <button id="pdf" type="button" class="pri">Télécharger le PDF</button>
+  <button id="copy" type="button">Copier pour WhatsApp</button>
+  <button id="print" type="button" hidden>Imprimer</button>
+  <button id="new" type="button">Nouveau document</button>
+ </div>
+</header>
+
+<main>
+<article id="sheet">
+ <svg class="wax" aria-hidden="true"><defs><pattern id="wx" width="32" height="26" patternUnits="userSpaceOnUse"><rect width="32" height="26" fill="#23245f"/><path d="M16 2 L28 13 L16 24 L4 13Z" fill="none" stroke="#ffffff" stroke-width="2"/><circle cx="16" cy="13" r="4" fill="#e0336f"/><circle cx="0" cy="0" r="4" fill="#e0336f"/><circle cx="32" cy="0" r="4" fill="#e0336f"/><circle cx="0" cy="26" r="4" fill="#e0336f"/><circle cx="32" cy="26" r="4" fill="#e0336f"/></pattern></defs><rect width="100%" height="100%" fill="url(#wx)"/></svg>
+ <div class="in">
+  <div class="top">
+   <div class="brand">
+    <label class="logo" id="logo"><span id="logotxt">Ajouter votre logo</span><input id="logoin" type="file" accept="image/*"></label>
+    <button id="rmlogo" class="noprint" type="button" hidden>Retirer le logo</button>
+    <input id="b-name" class="bname" data-k="brand.name" data-opt placeholder="Nom du studio" aria-label="Nom du studio ou de la marque">
+    <div class="ln"><input id="b-addr" data-k="brand.addr" data-opt placeholder="Adresse" aria-label="Adresse"></div>
+    <div class="ln"><input id="b-tel" data-k="brand.tel" data-opt placeholder="Téléphone / WhatsApp" aria-label="Téléphone" inputmode="tel"></div>
+    <div class="ln"><input id="b-web" data-k="brand.web" data-opt placeholder="Portfolio, Instagram ou e-mail" aria-label="Portfolio, réseaux ou e-mail"></div>
+    <div class="ln"><input id="b-ids" data-k="brand.ids" data-opt placeholder="NINEA / RCCM (facultatif)" aria-label="NINEA ou RCCM"></div>
+   </div>
+   <div class="meta">
+    <select id="d-type" class="dtype" data-k="type" aria-label="Type de document"><option>Facture</option><option>Devis</option><option>Facture proforma</option></select>
+    <div class="kv">
+     <label for="d-num">N°</label><input id="d-num" data-k="num">
+     <label for="d-date">Date</label><input id="d-date" type="date" data-k="date">
+     <label for="d-shoot">Shooting</label><input id="d-shoot" type="date" data-k="shoot" data-opt>
+     <label for="d-lieu">Lieu</label><input id="d-lieu" data-k="lieu" data-opt placeholder="Studio, extérieur…">
+     <label for="d-obj">Objet</label><input id="d-obj" data-k="obj" data-opt placeholder="Shooting de lancement">
+    </div>
+   </div>
+  </div>
+
+  <section class="cli">
+   <h2>Client</h2>
+   <input id="c-name" class="cname" data-k="client.name" placeholder="Nom du client ou de la marque" aria-label="Nom du client">
+   <input id="c-contact" data-k="client.contact" data-opt placeholder="Contact : nom et téléphone" aria-label="Contact du client">
+   <input id="c-addr" data-k="client.addr" data-opt placeholder="Adresse du client" aria-label="Adresse du client" style="grid-column:1/-1">
+  </section>
+
+  <table class="stack" id="items">
+   <thead><tr><th>Prestation</th><th class="w-u">Unité</th><th class="w-q c">Qté</th><th class="w-p r">Prix unitaire</th><th class="w-m r">Montant</th><th class="w-x noprint"></th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+  <div class="adds noprint" id="adds">
+   <button id="add" type="button">+ Ajouter une prestation</button>
+  </div>
+
+  <section class="livr">
+   <h2>Livrables et droits</h2>
+   <label for="l-liv">Livrables</label><textarea class="dsc" rows="1" id="l-liv" data-k="livr" data-opt placeholder="Nombre de photos retouchées, vidéos…"></textarea>
+   <label for="l-del">Délai</label><input id="l-del" data-k="delai" data-opt placeholder="Délai de livraison des fichiers">
+   <label for="l-droits">Droits d'utilisation</label><textarea class="dsc" rows="1" id="l-droits" data-k="droits" data-opt placeholder="Supports et durée d'utilisation des images"></textarea>
+  </section>
+
+  <div class="bot">
+   <div class="pay">
+    <h2>Paiement et conditions</h2>
+    <select id="p-mode" data-k="pay" aria-label="Mode de paiement"><option>Wave</option><option>Orange Money</option><option>Free Money</option><option>Espèces</option><option>Virement bancaire</option><option>Chèque</option></select>
+    <textarea id="p-notes" data-k="notes" data-opt aria-label="Conditions" placeholder="Acompte, report, heures supplémentaires…"></textarea>
+    <div class="sign">Bon pour accord, date et signature</div>
+   </div>
+   <div class="tot">
+    <div class="tr"><span>Sous-total</span><span id="t-sub"></span></div>
+    <div class="tr" id="r-rem"><label for="t-remp">Remise (<input id="t-remp" class="il" type="number" min="0" max="100" step="1" inputmode="decimal" data-k="rem" data-n> %)</label><span id="t-rem"></span></div>
+    <div class="tr" id="r-tva"><label for="t-tvap"><input id="t-tvap" type="checkbox" data-k="tva"> TVA 18 %</label><span id="t-tva"></span></div>
+    <div class="tr big"><span id="t-lab">Total à payer</span><span id="t-tot"></span></div>
+    <div class="tr" id="r-acp"><label for="t-acpp">Acompte<button id="half" class="noprint" type="button">50 %</button></label><span><input id="t-acpp" class="il ilw" type="number" min="0" step="5000" inputmode="numeric" data-k="acp" data-n data-money> FCFA</span></div>
+    <div class="tr rest" id="r-rest"><span>Reste à payer</span><span id="t-rest"></span></div>
+   </div>
+  </div>
+  <p class="words" id="words"></p>
+ </div>
+ <svg class="wax" aria-hidden="true"><defs><pattern id="wx2" width="32" height="26" patternUnits="userSpaceOnUse"><rect width="32" height="26" fill="#23245f"/><path d="M16 2 L28 13 L16 24 L4 13Z" fill="none" stroke="#ffffff" stroke-width="2"/><circle cx="16" cy="13" r="4" fill="#e0336f"/><circle cx="0" cy="0" r="4" fill="#e0336f"/><circle cx="32" cy="0" r="4" fill="#e0336f"/><circle cx="0" cy="26" r="4" fill="#e0336f"/><circle cx="32" cy="26" r="4" fill="#e0336f"/></pattern></defs><rect width="100%" height="100%" fill="url(#wx2)"/></svg>
+</article>
+<p class="note">Client, prestations, prix et conditions d'exemple : adaptez-les à votre shooting. Le nom, le logo et les coordonnées restent enregistrés sur cet appareil pour les prochains documents.</p>
+<div id="copybox"><textarea id="copytxt" aria-label="Récapitulatif à copier" readonly></textarea></div>
+</main>
+
+<div id="host" aria-hidden="true"></div>
+<div id="busy" role="status">Préparation du PDF…</div>
+<div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="undo" type="button" hidden>Annuler</button></div>
+
+<script>
+{
+const K = 'facture-shooting-v1';
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => iso(new Date());
+const plus = (s, n) => { const [y, m, d] = s.split('-').map(Number); return iso(new Date(y, m - 1, d + n)); };
+const frDate = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return d + '/' + m + '/' + y; };
+const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+const num = n => nf.format(Math.round(n || 0)).replace(/ | /g, ' ');
+const F = n => num(n) + ' FCFA';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* Prestations courantes, ajoutées en un clic */
+const PRESETS = [
+  { d: 'Photographe — journée de shooting', u: 'Jour', q: 1, p: 150000 },
+  { d: 'Photographe — demi-journée', u: 'Demi-jour', q: 1, p: 90000 },
+  { d: 'Retouche photo haute définition', u: 'Photo', q: 20, p: 3000 },
+  { d: 'Vidéo reel vertical 30 s (tournage et montage)', u: 'Forfait', q: 1, p: 100000 },
+  { d: 'Mannequin', u: 'Personne', q: 1, p: 40000 },
+  { d: 'Maquillage et coiffure', u: 'Personne', q: 1, p: 15000 },
+  { d: 'Stylisme et direction artistique', u: 'Forfait', q: 1, p: 50000 },
+  { d: 'Location du studio ou du lieu', u: 'Jour', q: 1, p: 50000 },
+  { d: 'Transport et logistique', u: 'Forfait', q: 1, p: 20000 },
+  { d: 'Heure supplémentaire', u: 'Heure', q: 1, p: 20000 }
+];
+const short = d => d.replace(/ —.*| \(.*/, '');
+
+const sample = () => ({
+  brand: { name: '', addr: '', tel: '', web: '', ids: '', logo: '' },
+  type: 'Facture', num: 'SH-2026-001', date: today(), shoot: plus(today(), 10), lieu: 'Studio et extérieurs, Thiès', obj: 'Shooting de lancement',
+  client: { name: 'Maison Awa Création', contact: 'Awa Diop — 77 555 55 55', addr: '' },
+  items: [
+    { d: 'Photographe — journée de shooting (8 h)', u: 'Jour', q: 1, p: 150000 },
+    { d: 'Retouche photo haute définition', u: 'Photo', q: 30, p: 3000 },
+    { d: 'Vidéo reel vertical 30 s (tournage et montage)', u: 'Forfait', q: 1, p: 100000 },
+    { d: 'Mannequins', u: 'Personne', q: 2, p: 40000 },
+    { d: 'Maquillage et coiffure', u: 'Personne', q: 2, p: 15000 },
+    { d: 'Location du studio', u: 'Jour', q: 1, p: 50000 },
+    { d: 'Transport et logistique', u: 'Forfait', q: 1, p: 20000 }
+  ],
+  livr: '30 photos retouchées HD + 1 reel vertical 30 s, envoyés par lien de téléchargement',
+  delai: '10 jours après le shooting',
+  droits: 'Réseaux sociaux, site web et WhatsApp de la marque, durant 2 ans',
+  rem: 0, tva: false, acp: 260000, pay: 'Wave',
+  notes: 'Acompte de 50 % à la réservation, solde à la remise des photos.\nReport possible une fois sans frais si prévenu 72 h à l\'avance ; l\'acompte n\'est pas remboursé en cas d\'annulation.\nHeure supplémentaire : 20 000 FCFA.'
+});
+
+/* ——— Montant en lettres (francs CFA) ——— */
+const U = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+const T = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'soixante', 'quatre-vingt', 'quatre-vingt'];
+const w99 = n => {
+  if (n < 20) return U[n];
+  const t = Math.floor(n / 10), u = n % 10;
+  if (t === 7 || t === 9) return t === 7 && u === 1 ? 'soixante et onze' : T[t] + '-' + U[10 + u];
+  if (u === 0) return t === 8 ? 'quatre-vingts' : T[t];
+  if (u === 1 && t !== 8) return T[t] + ' et un';
+  return T[t] + '-' + U[u];
+};
+const w999 = n => {
+  const h = Math.floor(n / 100), r = n % 100;
+  let s = h ? (h === 1 ? 'cent' : U[h] + ' cent' + (r ? '' : 's')) : '';
+  if (r) s += (s ? ' ' : '') + w99(r);
+  return s;
+};
+const words = n => {
+  n = Math.round(n);
+  if (!n) return 'zéro';
+  const g = [Math.floor(n / 1e9), Math.floor(n / 1e6) % 1000, Math.floor(n / 1e3) % 1000, n % 1000], out = [];
+  if (g[0]) out.push(w999(g[0]) + ' milliard' + (g[0] > 1 ? 's' : ''));
+  if (g[1]) out.push(w999(g[1]) + ' million' + (g[1] > 1 ? 's' : ''));
+  if (g[2]) out.push(g[2] === 1 ? 'mille' : w999(g[2]).replace(/(cent|vingt)s$/, '$1') + ' mille');
+  if (g[3]) out.push(w999(g[3]));
+  return out.join(' ');
+};
+
+let state, undoState = null, tmr;
+const load = () => { try { const s = JSON.parse(localStorage.getItem(K)); return s && Array.isArray(s.items) ? s : null; } catch (e) { return null; } };
+const save = () => { try { localStorage.setItem(K, JSON.stringify(state)); } catch (e) {} };
+const get = p => p.split('.').reduce((o, k) => o?.[k], state);
+const set = (p, v) => { const ks = p.split('.'), last = ks.pop(); ks.reduce((o, k) => o[k] ??= {}, state)[last] = v; };
+
+const totals = () => {
+  const sub = state.items.reduce((a, it) => a + (+it.q || 0) * (+it.p || 0), 0);
+  const rem = Math.round(sub * Math.min(Math.max(+state.rem || 0, 0), 100) / 100);
+  const tva = state.tva ? Math.round((sub - rem) * 0.18) : 0;
+  const tot = sub - rem + tva;
+  const acp = Math.max(+state.acp || 0, 0);
+  return { sub, rem, tva, tot, acp, rest: Math.max(tot - acp, 0) };
+};
+
+const fit = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
+const fitAll = () => document.querySelectorAll('#sheet textarea.dsc').forEach(fit);
+const rowsEl = $('#rows');
+const renderItems = () => {
+  rowsEl.innerHTML = state.items.map((it, i) => `<tr>
+    <td><textarea class="dsc" rows="1" data-i="${i}" data-f="d" placeholder="Prestation" aria-label="Prestation ${i + 1}">${esc(it.d)}</textarea></td>
+    <td class="w-u"><input data-i="${i}" data-f="u" value="${esc(it.u)}" placeholder="Forfait" aria-label="Unité ${i + 1}"></td>
+    <td class="w-q c"><input class="c" type="number" min="0" step="1" inputmode="numeric" data-i="${i}" data-f="q" value="${esc(it.q)}" aria-label="Quantité ${i + 1}"></td>
+    <td class="w-p r"><input class="r" type="number" min="0" step="1000" inputmode="numeric" data-money data-i="${i}" data-f="p" value="${esc(it.p)}" aria-label="Prix unitaire ${i + 1}"></td>
+    <td class="w-m r amt" data-amt="${i}"></td>
+    <td class="w-x noprint"><button class="del" type="button" data-del="${i}" aria-label="Retirer la prestation ${i + 1}">×</button></td>
+  </tr>`).join('');
+};
+
+const calc = () => {
+  const t = totals();
+  state.items.forEach((it, i) => { const c = rowsEl.querySelector(`[data-amt="${i}"]`); if (c) c.textContent = F((+it.q || 0) * (+it.p || 0)); });
+  $('#t-sub').textContent = F(t.sub);
+  $('#t-rem').textContent = t.rem ? '− ' + F(t.rem) : F(0);
+  $('#t-tva').textContent = F(t.tva);
+  $('#t-tot').textContent = F(t.tot);
+  $('#t-rest').textContent = F(t.rest);
+  $('#t-lab').textContent = state.tva ? 'Total TTC' : 'Total à payer';
+  $('#r-rem').classList.toggle('z', !t.rem);
+  $('#r-tva').classList.toggle('z', !state.tva);
+  $('#r-acp').classList.toggle('z', !t.acp);
+  $('#r-rest').classList.toggle('z', !t.acp);
+  const doc = state.type === 'Devis' ? 'Arrêté le présent devis' : 'Arrêtée la présente ' + state.type.toLowerCase();
+  const w = words(t.tot);
+  const p = $('#words');
+  p.textContent = doc + ' à la somme de ';
+  const b = document.createElement('b');
+  b.textContent = w.charAt(0).toUpperCase() + w.slice(1) + ' francs CFA';
+  p.append(b, ' (' + F(t.tot) + ').');
+};
+
+const renderLogo = () => {
+  const box = $('#logo'), txt = $('#logotxt'), has = !!state.brand.logo;
+  box.classList.toggle('has', has);
+  box.querySelector('img')?.remove();
+  txt.hidden = has;
+  if (has) { const im = new Image(); im.alt = 'Logo'; im.src = state.brand.logo; box.prepend(im); }
+  $('#rmlogo').hidden = !has;
+};
+
+const render = () => {
+  document.querySelectorAll('#sheet [data-k]').forEach(el => {
+    const v = get(el.dataset.k);
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v ?? '';
+  });
+  renderItems(); renderLogo(); calc(); fitAll();
+};
+
+const toast = (msg, prev) => {
+  $('#tmsg').textContent = msg;
+  undoState = prev || null;
+  $('#undo').hidden = !prev;
+  $('#toast').classList.add('on');
+  clearTimeout(tmr); tmr = setTimeout(() => $('#toast').classList.remove('on'), prev ? 7000 : 3500);
+};
+const snap = () => JSON.parse(JSON.stringify(state));
+
+/* ——— Saisie ——— */
+const onInput = e => {
+  const el = e.target;
+  if (el.dataset.k) {
+    const v = el.type === 'checkbox' ? el.checked : el.dataset.n !== undefined ? (el.value === '' ? 0 : +el.value) : el.value;
+    set(el.dataset.k, v);
+  } else if (el.dataset.f) {
+    const it = state.items[+el.dataset.i]; if (!it) return;
+    it[el.dataset.f] = (el.dataset.f === 'q' || el.dataset.f === 'p') ? (el.value === '' ? 0 : +el.value) : el.value;
+  } else return;
+  if (el.classList.contains('dsc')) fit(el);
+  calc(); save();
+};
+$('#sheet').addEventListener('input', onInput);
+$('#sheet').addEventListener('change', onInput);
+
+$('#sheet').addEventListener('click', e => {
+  const d = e.target.closest('[data-del]'); if (!d) return;
+  const prev = snap();
+  state.items.splice(+d.dataset.del, 1);
+  if (!state.items.length) state.items.push({ d: '', u: '', q: 1, p: 0 });
+  renderItems(); calc(); save(); fitAll();
+  toast('Prestation retirée.', prev);
+});
+
+const addItem = it => {
+  state.items.push({ ...it });
+  renderItems(); calc(); save(); fitAll();
+  rowsEl.querySelector(`[data-i="${state.items.length - 1}"][data-f="${it.d ? 'q' : 'd'}"]`)?.focus();
+};
+$('#adds').insertAdjacentHTML('beforeend', PRESETS.map((p, i) => `<button class="chip" type="button" data-pre="${i}">+ ${esc(short(p.d))}${p.u === 'Demi-jour' ? ' (½ j)' : ''}</button>`).join(''));
+$('#adds').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'add') addItem({ d: '', u: '', q: 1, p: 0 });
+  else if (b.dataset.pre) addItem(PRESETS[+b.dataset.pre]);
+});
+
+$('#half').addEventListener('click', e => {
+  e.preventDefault();
+  state.acp = Math.round(totals().tot / 2);
+  $('#t-acpp').value = state.acp;
+  calc(); save();
+});
+
+const nextNum = s => /\d/.test(s) ? s.replace(/(\d+)(?!.*\d)/, m => String(+m + 1).padStart(m.length, '0')) : s + '-2';
+$('#new').addEventListener('click', () => {
+  const prev = snap();
+  state = { ...prev, num: nextNum(prev.num || 'SH-001'), date: today(), shoot: '', lieu: '', obj: prev.obj, client: { name: '', contact: '', addr: '' }, items: [{ d: '', u: '', q: 1, p: 0 }], acp: 0, rem: 0 };
+  render(); save();
+  $('#c-name').focus();
+  toast('Nouveau document N° ' + state.num + '.', prev);
+});
+
+$('#undo').addEventListener('click', () => {
+  if (!undoState) return;
+  state = undoState; undoState = null;
+  render(); save();
+  $('#toast').classList.remove('on');
+});
+
+/* ——— Logo ——— */
+$('#logoin').addEventListener('change', e => {
+  const f = e.target.files?.[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 320 / Math.max(im.width, im.height));
+      const cv = document.createElement('canvas');
+      cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      state.brand.logo = cv.toDataURL('image/png');
+      renderLogo(); save();
+    };
+    im.onerror = () => toast('Image illisible, essayez un PNG ou un JPEG.');
+    im.src = r.result;
+  };
+  r.readAsDataURL(f);
+  e.target.value = '';
+});
+$('#rmlogo').addEventListener('click', () => { const prev = snap(); state.brand.logo = ''; renderLogo(); save(); toast('Logo retiré.', prev); });
+
+/* ——— Récapitulatif WhatsApp ——— */
+$('#copy').addEventListener('click', async () => {
+  const t = totals(), L = [];
+  L.push('Bonjour' + (state.client.name ? ' ' + state.client.name : '') + ',');
+  L.push(state.type + ' N° ' + state.num + ' du ' + frDate(state.date) + (state.obj ? ' — ' + state.obj : ''));
+  if (state.shoot || state.lieu) L.push('Shooting' + (state.shoot ? ' le ' + frDate(state.shoot) : '') + (state.lieu ? ', ' + state.lieu : '') + '.');
+  state.items.filter(it => it.d || +it.p).forEach(it => L.push('• ' + (it.d || 'Prestation') + ' : ' + (+it.q || 0) + ' × ' + F(+it.p || 0) + ' = ' + F((+it.q || 0) * (+it.p || 0))));
+  if (t.rem) L.push('Remise ' + state.rem + ' % : − ' + F(t.rem));
+  if (t.tva) L.push('TVA 18 % : ' + F(t.tva));
+  L.push('Total : ' + F(t.tot));
+  if (t.acp) { L.push('Acompte : ' + F(t.acp)); L.push('Reste à payer : ' + F(t.rest) + ' (' + state.pay + ')'); }
+  else L.push('Paiement : ' + state.pay);
+  if (state.livr) L.push('Livrables : ' + state.livr + (state.delai ? ', ' + state.delai : '') + '.');
+  if (state.droits) L.push('Droits d\'utilisation : ' + state.droits + '.');
+  L.push('Merci pour votre confiance !' + (state.brand.name ? ' — ' + state.brand.name : ''));
+  const txt = L.join('\n');
+  try { await navigator.clipboard.writeText(txt); $('#copybox').classList.remove('on'); toast('Récapitulatif copié : collez-le dans WhatsApp.'); }
+  catch (e) { const ta = $('#copytxt'); ta.value = txt; $('#copybox').classList.add('on'); ta.focus(); ta.select(); toast('Copie automatique refusée : le texte est sélectionné ci-dessous.'); }
+});
+
+/* ——— PDF ——— */
+const dlP = window.claude?.use ? window.claude.use('downloads') : Promise.resolve(null);
+const local = () => !window.claude;
+if (local()) { $('#print').hidden = false; $('#print').addEventListener('click', () => window.print()); }
+else dlP.then(d => { if (!d) $('#pdf').hidden = true; }, () => { $('#pdf').hidden = true; });
+
+const libs = {};
+const lib = src => libs[src] ??= new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { delete libs[src]; ko(new Error('lib')); }; document.head.append(s); });
+
+const freeze = () => {
+  const src = $('#sheet'), c = src.cloneNode(true);
+  const a = [...src.querySelectorAll('input,select,textarea')], b = [...c.querySelectorAll('input,select,textarea')];
+  a.forEach((el, i) => {
+    const d = b[i];
+    if (el.type === 'checkbox' || el.type === 'file') { d.remove(); return; }
+    let v = el.tagName === 'SELECT' ? el.options[el.selectedIndex]?.text || ''
+      : el.type === 'date' ? frDate(el.value)
+      : el.dataset.money !== undefined ? num(+el.value || 0)
+      : el.value;
+    if (!String(v).trim() && el.hasAttribute('data-opt')) {
+      const lab = d.previousElementSibling;
+      if (lab?.tagName === 'LABEL' && lab.htmlFor === el.id) lab.remove();
+      (d.closest('.ln') || d).remove(); return;
+    }
+    const s = document.createElement(el.tagName === 'TEXTAREA' ? 'div' : 'span');
+    s.className = (d.className + ' fz').trim();
+    s.textContent = v;
+    d.replaceWith(s);
+  });
+  c.querySelectorAll('.noprint,.z').forEach(e => e.remove());
+  if (!state.brand.logo) c.querySelector('#logo')?.remove();
+  const lv = c.querySelector('.livr'); if (lv && !lv.querySelector('.fz')) lv.remove();
+  c.querySelectorAll('[id]').forEach(e => { if (e.id !== 'sheet' && e.id !== 'wx' && e.id !== 'wx2') e.removeAttribute('id'); });
+  return c;
+};
+
+const fileName = () => {
+  const clean = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '');
+  return [clean(state.type), 'shooting', clean(state.num), clean(state.client.name)].filter(Boolean).join('_') + '.pdf';
+};
+
+const pdfBtn = $('#pdf');
+pdfBtn.addEventListener('click', async () => {
+  pdfBtn.disabled = true;
+  $('#busy').classList.add('on');
+  const host = $('#host');
+  try {
+    await Promise.all([
+      lib('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),
+      lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')
+    ]);
+    await document.fonts.ready;
+    const c = freeze();
+    host.replaceChildren(c);
+    const cv = await window.html2canvas(c, { scale: 2, backgroundColor: '#ffffff', windowWidth: 1200, logging: false });
+    host.replaceChildren();
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
+    const img = cv.toDataURL('image/jpeg', 0.92);
+    let w = 210, h = cv.height * w / cv.width;
+    if (h <= 297) pdf.addImage(img, 'JPEG', 0, 0, w, h);
+    else if (h <= 297 * 1.3) { const k = 297 / h; pdf.addImage(img, 'JPEG', (210 - w * k) / 2, 0, w * k, 297); }
+    else { let y = 0; while (y < h) { if (y) pdf.addPage(); pdf.addImage(img, 'JPEG', 0, -y, w, h); y += 297; } }
+    const blob = pdf.output('blob'), name = fileName();
+    const dl = local() ? null : await dlP;
+    if (dl) { await dl.save({ filename: name, data: blob }); toast('PDF enregistré : ' + name); }
+    else if (local()) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('PDF téléchargé : ' + name); }
+    else { pdfBtn.hidden = true; toast('Le téléchargement n\'est pas disponible dans cette vue.'); }
+  } catch (e) {
+    host.replaceChildren();
+    const code = e?.code;
+    if (code === 'declined') toast('Téléchargement annulé.');
+    else if (code === 'rate_limited') toast('Une demande est déjà ouverte : réessayez dans un instant.');
+    else if (code === 'host_unavailable') toast('Ouvrez la page dans un navigateur ou sur ordinateur pour enregistrer le PDF.');
+    else if (code) { pdfBtn.hidden = true; toast('Le téléchargement n\'est pas disponible dans cette vue.'); }
+    else toast('Le PDF n\'a pas pu être créé (connexion ?). Réessayez.');
+  } finally {
+    $('#busy').classList.remove('on');
+    pdfBtn.disabled = false;
+  }
+});
+
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fitAll, 150); });
+
+/* ——— Démarrage ——— */
+const start = d => { state = (d && Array.isArray(d.items)) ? d : load() || sample(); render(); };
+window.claude?.hot?.snapshot?.(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

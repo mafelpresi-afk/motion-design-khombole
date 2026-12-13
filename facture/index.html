@@ -107,7 +107,7 @@ td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
  #sheet .kv input{text-align:left}
  .sign,#sheet .pay select{max-width:none}
 }
-@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-size:13px;color:var(--mute);padding-top:5px}.stack td:empty{display:none}#sheet .stack .r,#sheet .stack .c{text-align:left}.stack td.w-x{text-align:right;padding:0}.w-s,.w-q,.w-p,.w-m,.w-x{width:auto}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-size:13px;color:var(--mute);padding-top:5px}.stack td:empty{display:none}#sheet .stack .r,#sheet .stack .c{text-align:left}.stack tr{position:relative}.stack td.w-x{position:absolute;top:6px;right:0;padding:0}.stack td:first-child{padding-inline-end:40px}.w-s,.w-q,.w-p,.w-m,.w-x{width:auto}}
 @media print{
  body{background:#fff}
  .bar,.note,.noprint,#toast,#copybox{display:none!important}
@@ -438,7 +438,11 @@ const freeze = () => {
       : el.type === 'date' ? frDate(el.value)
       : el.dataset.money !== undefined ? num(+el.value || 0)
       : el.value;
-    if (!String(v).trim() && el.hasAttribute('data-opt')) { (d.closest('.ln') || d).remove(); return; }
+    if (!String(v).trim() && el.hasAttribute('data-opt')) {
+      const lab = d.previousElementSibling;
+      if (lab?.tagName === 'LABEL' && lab.htmlFor === el.id) lab.remove();
+      (d.closest('.ln') || d).remove(); return;
+    }
     const s = document.createElement(el.tagName === 'TEXTAREA' ? 'div' : 'span');
     s.className = (d.className + ' fz').trim();
     s.textContent = v;
